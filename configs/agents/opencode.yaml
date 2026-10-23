@@ -1,0 +1,5 @@
+model: served-model
+# Token-based cap policy (2026-07-28): wall clock is a hang-catcher; the proxy's
+# --run-token-budget 262144 is the real per-instance limiter. Sweep must pass --timeout 14400.
+timeout_s: 14400
+env: {}

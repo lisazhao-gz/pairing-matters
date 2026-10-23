@@ -1,0 +1,25 @@
+{
+ "model": "devstral",
+ "agent": "agentless",
+ "resolved_ids": [
+  "django__django-11099",
+  "django__django-11551",
+  "django__django-13109",
+  "django__django-14053",
+  "matplotlib__matplotlib-25287",
+  "pallets__flask-5014",
+  "psf__requests-1142",
+  "pydata__xarray-4075",
+  "pylint-dev__pylint-6903",
+  "pylint-dev__pylint-7277",
+  "pytest-dev__pytest-10051",
+  "pytest-dev__pytest-7432",
+  "scikit-learn__scikit-learn-12973",
+  "scikit-learn__scikit-learn-14141",
+  "scikit-learn__scikit-learn-14496",
+  "sphinx-doc__sphinx-9367",
+  "sympy__sympy-11618"
+ ],
+ "n_resolved_100": 17,
+ "graded": 100
+}

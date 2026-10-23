@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.egg-info/
+# Out-of-study records are retained only in a separate local archive.
+/supplemental/
+# Historical versions and change records are retained locally only.
+/history/
+# Operational screening list retained locally, outside the replication package.
+/configs/broken_tasks.txt
+# Figure exports are retained or regenerated locally, not published in Git.
+/figures/
+# Internal release-change notes are retained locally only.
+/RELEASE_NOTES_2026-09-29.md

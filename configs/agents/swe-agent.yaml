@@ -1,0 +1,33 @@
+# SWE-agent 1.x — the ACI archetype (purpose-built viewer/search/edit commands via
+# the SWE-ReX runtime). NOT loaded by the AgentAdapter/runner: SWE-agent is driven by
+# scripts/run_sweagent.py with its own CLI args (pattern-2, like ACR/openhands —
+# it brings its own sandbox container). This file documents the settings the runner
+# uses, for parity with the other agents' configs. See docs/NEW_AGENTS_PLAN_2026-08-04.md.
+model: served-model             # passed to sweagent as --agent.model.name=openai/served-model
+# CONFIGURATION TEMPLATE, not an attestation for every final run.
+# See ../PROVENANCE.md: the original Qwen cell used 500 calls/1,800 seconds;
+# one replacement used 200 calls. GLM/Devstral records indicate 200 calls.
+# The timeout below is a template value, not a verified all-run timeout.
+# The lane proxy's --run-token-budget 262144 is the shared completion-token
+# threshold; sweagent's own
+# --agent.model.per_instance_call_limit (200, passed by the runner as
+# --call-limit) and runner --timeout can also stop runs. Cost tracking is DISABLED
+# (--agent.model.per_instance_cost_limit=0 / total_cost_limit=0) because a local
+# vLLM model has no litellm price table (else litellm errors before running).
+timeout_s: 2400
+backend: openai                 # litellm openai-compatible -> --agent.model.api_base -> vLLM
+# Deployment: SWE-ReX docker deployment targets THIS task's era image
+#   --env.deployment.type=docker --env.deployment.image=effbench/oh-sweb:{iid}
+#   --env.deployment.pull=never   (use the locally-built tag; never hit a registry)
+# Repo: the era image's /testbed is an EMPTY runtime-mount symlink, so we do NOT use
+# it. run_sweagent.py copies ~/oh_work/{iid} (git repo at base_commit) and passes
+# --env.repo.path=<copy>; SWE-agent uploads it into the sandbox + resets to base.
+# Patch harvested from SWE-agent's native <iid>.patch (same diff that feeds preds.json).
+venv_python: /home/ubuntu/sweagent-venv/bin/python
+sweagent_bin: /home/ubuntu/sweagent-venv/bin/sweagent
+# GATES before a sweep (docs/NEW_AGENTS_PLAN_2026-08-04.md): (1) SWE-ReX docker boot
+# smoke on 1 instance (the runtime spawn is the fragile step, like openhands);
+# (2) tool-dialect probe x model — ACI commands are SWE-agent's own format, so
+# parse-death on a weak model is a REAL finding, not a bug; confirm >0 LLM calls
+# metered + a patch harvested; (3) harvest check: no env hunks, filter_source_only
+# clean; (4) HIDE_HISTORY parity verified in-sandbox.

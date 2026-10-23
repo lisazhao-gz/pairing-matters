@@ -1,0 +1,9 @@
+# AutoCodeRover — NOT loaded by the AgentAdapter/runner (ACR is driven by
+# scripts/run_acr.py with its own CLI args). This file is documentation of the
+# settings the runner script uses, for parity with the other agents' configs.
+model: served-model           # registered in ACR as litellm-openai/served-model
+timeout_s: 1200               # per-instance ACR budget (--timeout in run_acr.py)
+backend: openai               # litellm openai-compatible -> OPENAI_API_BASE_URL -> vLLM
+acr_dir: /workspace/auto-code-rover
+venv_python: /workspace/acr-venv/bin/python
+# Docker-free local-issue mode; patch read via get_final_patch_path.

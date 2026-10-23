@@ -1,0 +1,22 @@
+name: Verify study artifact
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the exact revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Test calculation and rejection rules
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - name: Verify data, telemetry, review records and checksums
+        run: python3 scripts/verify_release.py
+      - name: Regenerate local-result tables
+        run: python3 scripts/regen_tables.py

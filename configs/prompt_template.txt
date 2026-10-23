@@ -1,0 +1,8 @@
+You are working in a checkout of the repository {repo}. The following GitHub
+issue needs to be resolved. Investigate the codebase, implement a fix, and make
+sure existing behavior is preserved. Do not modify tests. When you are done,
+leave your changes in the working tree (committed or uncommitted).
+
+<issue>
+{problem_statement}
+</issue>

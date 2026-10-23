@@ -1,0 +1,19 @@
+# Agentless (OpenAutoCoder/Agentless) — the NON-AGENTIC baseline.
+# NOT driven by the AgentAdapter/runner: it's a fixed multi-stage pipeline
+# (localize -> repair), run via scripts/run_agentless.py, which mirrors the
+# runner's run_id sidecar + cell-dir + predictions/run_meta conventions.
+#
+# We run it Docker-free and greedy (see scripts/run_agentless.py header):
+#   file-level -> related -> edit-locations (1 sample, temp 0) -> repair (1 sample).
+# Embedding-retrieval combine + regression/reproduction validation are SKIPPED
+# (need an embedding endpoint / Docker; not what the efficiency study measures).
+#
+# Install (pod): git clone OpenAutoCoder/Agentless; uv pip install -r requirements.txt
+# into /workspace/agentless-venv. PATCH: --model has hardcoded argparse choices;
+# add "served-model" to the choices list in agentless/fl/localize.py +
+# agentless/repair/repair.py (sed). Routes to local vLLM via OPENAI_BASE_URL.
+model: served-model
+timeout_s: 600   # per pipeline STAGE (5 stages); ~4 LLM calls/instance total
+backend: openai
+agentless_dir: /workspace/Agentless
+venv_python: /workspace/agentless-venv/bin/python

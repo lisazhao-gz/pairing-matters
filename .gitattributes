@@ -1,0 +1,3 @@
+# Checksums cover exact released bytes, including historical CSV line endings.
+# Do not silently normalize files on checkout or add.
+* -text

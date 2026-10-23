@@ -1,0 +1,4069 @@
+{
+  "status": "counting-convention sensitivity analysis; study estimator is text_plus_tool_functions",
+  "method": "preceding-prefix replay at every assistant turn; characters / 4",
+  "task_file_sha256": "a86b4a1adcbc854fca1b715365ea564138dead1b206adcf49140cf72c6cd6bf7",
+  "submissions": [
+    {
+      "submission": "20250524_openhands_claude_4_sonnet",
+      "runs": 100,
+      "resolved": 68,
+      "text_only_M_tokens_per_solve_rounded": 2.27,
+      "input_hashes_match_source_fingerprints": true,
+      "assistant_messages": 6993,
+      "assistant_empty_text": 2359,
+      "methods": {
+        "text_only": {
+          "prompt_characters": 615961042,
+          "completion_characters": 1047670,
+          "M_tokens_per_solve": 2.2684143823529412
+        },
+        "text_plus_tool_functions": {
+          "prompt_characters": 745179603,
+          "completion_characters": 5093649,
+          "M_tokens_per_solve": 2.758357544117647
+        },
+        "full_message_json": {
+          "prompt_characters": 856695860,
+          "completion_characters": 6566752,
+          "M_tokens_per_solve": 3.1737596029411765
+        }
+      },
+      "inputs_sha256": {
+        "results/results.json": "14bc7bdfcf3201976fd39c15f23905b112d2ed35ecbebfe656368935e34895d8",
+        "trajs/astropy__astropy-12907.json": "5376c8a903a2b7c2328c5d197a852b565e05b76d970d4dd223ed8a3b23e3fbb3",
+        "trajs/astropy__astropy-13033.json": "db181c9977ff02f4b6aeb8fe2e47669eb863cfe3926fb50a275ad71cbc9cf921",
+        "trajs/astropy__astropy-13236.json": "6aabe2332b97654e2d6d0dfb79d40b2fdb614ddcbcc3d596228dd4fa745368d7",
+        "trajs/astropy__astropy-13398.json": "d0e80173d876c7b7a8df42ced362cfe467ff62004fc285dc2d95b14701fe4dee",
+        "trajs/astropy__astropy-13579.json": "e7d0bfc24ed88e103b721eabb4012cfffc14865b47217dcc10f63bb1549c9e3d",
+        "trajs/astropy__astropy-13977.json": "c959930fca8748bd3b4b41bf4f7d68582be0d43e906b6f1292b7454a363c9436",
+        "trajs/astropy__astropy-14365.json": "84791bb75fc8a2d0f814bc82d76b841886f155f0501ed2fec328921b79332797",
+        "trajs/django__django-10554.json": "546f7d2448124c22e8137f93d6cd2f9dc1f7afc475e0d118c977ea01b2b8429a",
+        "trajs/django__django-10914.json": "69ef8e9cf335202e58e91ac4767c657627eef58fc94e3f16bbe672efd639c226",
+        "trajs/django__django-11066.json": "d8ed6894a5fe2c1a08750b0357d1cc38f141f7945aaf1a2203ece89c22dfdfec",
+        "trajs/django__django-11099.json": "341853476d467dcc1f055b651253e0d2ec14f932a98592db0b5d5528442d2708",
+        "trajs/django__django-11433.json": "c6ecd8b4d8e48518025803c3ed496f54b906e55f5930efcef6f04b72235763ef",
+        "trajs/django__django-11477.json": "2b49c346748c47e52c9e7590ba3f4d16d02eff2a2c824514ec3124fb593ad656",
+        "trajs/django__django-11551.json": "339fe89a944456bf2804f3fe898cf3e29f2b97abf3b3ffbbcf89dd143bfd167a",
+        "trajs/django__django-11734.json": "706bb6a4d1ebe476b1419b8669e0496012dffea0523b06efc6a48f8ced44fbfc",
+        "trajs/django__django-11790.json": "187be294111f93798f1cea773b4711dd2292fbd7a029f97da4ce60a7a117efc9",
+        "trajs/django__django-12273.json": "67d95f7f8b2994fbb3541a6150685075c3ce06dd99eb0cac10c9e3ee115a5341",
+        "trajs/django__django-12304.json": "e76c4f767bd30c162c90e937658c7da432f4844538a14afca0f62f77d889b46f",
+        "trajs/django__django-12663.json": "7d274e29710280ca0a27d542fe8af511d0aa50c02bb99070ba8ba7c38ed951ec",
+        "trajs/django__django-12708.json": "a7b7c60dd3b33eb1f919ecd5776c8cf930bb543e92f492a92e221a23e70cd555",
+        "trajs/django__django-12754.json": "bf8aba9fe8eb99d3b1ff153c2f5e4e5ec46f3398ce0657f7d8b54f9b63b70a6e",
+        "trajs/django__django-12965.json": "9e1da199ba3b4095c0ab38afc236e6bb8ea95ec01c93f1f2d6cbcd2a1a4e3afc",
+        "trajs/django__django-13012.json": "4bea3bda5408068e7780c8b38ca98a43ec370b48a67e1a71d373c2534183ed7f",
+        "trajs/django__django-13023.json": "c2db8952592ca96535df07ca69b1dcb74d6f1b3a5589405f0638e56bb20e2923",
+        "trajs/django__django-13109.json": "9a91bbe46d8890da7c54e791738d01578ddce8d1bae1df8dbc3efd496788be93",
+        "trajs/django__django-13112.json": "91469ef9fdd398925b03b534b8a8e6da0e89928cb822bbe78cea7251b28696fa",
+        "trajs/django__django-13315.json": "8d9ee2bd93ac392bfd66eb8a60710896b1ac6278bfe30e675d4f43415ae510e4",
+        "trajs/django__django-13449.json": "3ce3f0435850304cc4fae1ce6760da880b59e53d8f43afba3ce34c140b01f66c",
+        "trajs/django__django-13670.json": "35deb3c4a4fa9141d5c67e65d93bd2fba32824bb8b396de214a4b598b095c01a",
+        "trajs/django__django-14053.json": "e11ebaca2daea50e64c451312be03b9b9c33d8450b0132ba1dfd45baccac6641",
+        "trajs/django__django-14787.json": "b2e5b529e31fff3cd8ea751d3d27216e369f4652086d3ff8f0ba8d010c1562b1",
+        "trajs/django__django-15022.json": "27cb0f923d7f257349a82e1ab980cd49221c8f10803f14f0be1aa965cfdf8b51",
+        "trajs/django__django-15103.json": "b20652051472cb6d86ac222f672ff73ac24a0d698469772047d19c2c012d52ed",
+        "trajs/django__django-15280.json": "73074f88df7709915e348e6ff8d79fa25ea2499dcf9a0211132be04d5d2e8b93",
+        "trajs/django__django-15380.json": "e875b75d72b39f4bcf56bf2e8a06adbfaa523985d21b4487a11a9244725e034a",
+        "trajs/django__django-15916.json": "ba306fe92408866ca4afbc98e2e7fca1da8d98d5fad656dc143ced04b9758675",
+        "trajs/django__django-15957.json": "8d31c2b04e3a1fc3f74d521d8efb407b76a508f6e0da7b237fedc7e92a257060",
+        "trajs/django__django-16454.json": "bf5b2cbcdf78cd8f281cfbb4dfb061eec9a49f6db424769ffce17e645a2a4ceb",
+        "trajs/django__django-16493.json": "3c42fbe48406e0039a7f7bb44c5f4adf784f4b05c85986aea46228c653adccb1",
+        "trajs/django__django-16938.json": "8b42b4c08abcf4104cf4f09af025fc4027e4ad91985f3167c6748bf998a9f2f3",
+        "trajs/matplotlib__matplotlib-14623.json": "c587289bfea1e4ca3e796e0cabededcba19b141917e9864352d803b0112bff29",
+        "trajs/matplotlib__matplotlib-20859.json": "2d1418ef5a28f0995c0724cca453381aa16ff1db3ca53ca18e1a67d44d349dcd",
+        "trajs/matplotlib__matplotlib-21568.json": "bb7ed2656583788081a1b191e4f952ba345e239798288bd37cd06a3d42997fd9",
+        "trajs/matplotlib__matplotlib-22865.json": "046fee07b8edd2e4bf2841e07a6e1542f52b7232af972635e6d669e38979a1d5",
+        "trajs/matplotlib__matplotlib-23314.json": "1f6c611a4e9ca496623f0f6f9603228ab3ca86ce4da1f8250426d006cf548232",
+        "trajs/matplotlib__matplotlib-24026.json": "c49edbf944a66d1e21afad45d933a5985fca353f19b8c01a20957b33a4d25d5f",
+        "trajs/matplotlib__matplotlib-24970.json": "f93093c8cf0137c479a345e34dc687ab19bc84261feb28285981cf2766f47911",
+        "trajs/matplotlib__matplotlib-25287.json": "50e3da30702a8856fc2274f3f89ed489d78158599ccdc1e8e1e43ecb2463e889",
+        "trajs/matplotlib__matplotlib-25960.json": "533ad2df31fb8861e0130d546bdd7f0e03ec804cf4dee64d657d1b96a3cf006a",
+        "trajs/mwaskom__seaborn-3069.json": "0012bafebca77dcf68dc294f64baa22cd4a20054634e8bfb137d0824c0e8d909",
+        "trajs/mwaskom__seaborn-3187.json": "bdedf0d54d6a1d67f4c4bf6edde312c87965179781e5091eadcc92cfafc4061d",
+        "trajs/pallets__flask-5014.json": "2c0caa66c8cfa5d8c009a5dba8d90283070875d96c1509766e715f4d8fc1f8d4",
+        "trajs/psf__requests-1142.json": "a464078e92bdd669823ae877913773c62a6c89030dca75060e8bbd7e68363625",
+        "trajs/psf__requests-2931.json": "18f801a7548678f73c633cdc41e772c9e0dc1ce7c8fddaed9b76037bc9ba5ae5",
+        "trajs/psf__requests-6028.json": "3d22bcf7c631138fa23398c1d5f37600d72c8959aff99a111d957d9f24966ea8",
+        "trajs/pydata__xarray-2905.json": "27473f3aa8ea4a3d42c4f3627bf74e02d1c147f76001d08be0fead075fe6666f",
+        "trajs/pydata__xarray-3095.json": "497902028de12769e8a1c3b5da3f6fe69c389188c30563b04359a3fec0ad4d85",
+        "trajs/pydata__xarray-3151.json": "00c69e9725de4c1e913f7c4fcb4fa8d0c33fb52dd02eb640b2880f6c1cee9c93",
+        "trajs/pydata__xarray-4075.json": "74d7e785f13a2e33abb38a5631f9e3cb3faf5ab4f67151876a10e1f5ca4a244e",
+        "trajs/pydata__xarray-4094.json": "ce86ed30a9fa2b0c42a3a323beb3fbb38c001765cd63b727f4dd2ba72d5754f5",
+        "trajs/pydata__xarray-6461.json": "272abe79527cad7f23bd3f446607bc7bf0f6fb41e3d7819cc4638ac138c2e88a",
+        "trajs/pydata__xarray-6938.json": "875b71973f70ed476815abb975194d9ec38258f114329f10ea5ffde292b6457d",
+        "trajs/pydata__xarray-7393.json": "3c05cb18f8cc0fe9b1de663dedea8b3f2ac7bb85871d4f611985533ff67b29ef",
+        "trajs/pylint-dev__pylint-4970.json": "10745207ffa91f2385b16f1395758e82539e5121f4c0330ee69f2c60652af10c",
+        "trajs/pylint-dev__pylint-6903.json": "bbf2591f99fad5c1fb9d943a18a41f0ec87a3ceab852553f2b038328ad4cc2c9",
+        "trajs/pylint-dev__pylint-7277.json": "75ad80c8e7a6488aeb9ddbe8411d09446dce59647ce592bb48ad3d850e7a00c5",
+        "trajs/pylint-dev__pylint-8898.json": "18e9349fd121c9246e91af742560a86e8d91b4fb7f31bba0e71e159f8ee400bb",
+        "trajs/pytest-dev__pytest-10051.json": "2258a409f8a626ffdf2223e07be819b77efa964ac0c3c296a25c34b29fb51fdb",
+        "trajs/pytest-dev__pytest-10081.json": "44b2ff17b83fea63adf413a1964ce1406e1c51a49689831b35a0f382d95c1a45",
+        "trajs/pytest-dev__pytest-6197.json": "36ae19986f5222d910e44c360f6272ac8d6845222031f9a6adcfc227831095c5",
+        "trajs/pytest-dev__pytest-7324.json": "6f21ffb1343160df51b0435032f003c1887e0a6aba99eb6eea332b8d5b8c94ee",
+        "trajs/pytest-dev__pytest-7432.json": "9b56f3d3de5ce55b593d001ebeffb6fa4e8e200505637e35b8cece50486964a1",
+        "trajs/pytest-dev__pytest-7571.json": "53cbf5a72d9537b6f91245b5c519bafdaaf45cb285537cbd6553579fe6fa3131",
+        "trajs/pytest-dev__pytest-7982.json": "4932dba629270d4a475ec2b5cf38c057298dd372a4c7a10dc04ff01638d56f42",
+        "trajs/scikit-learn__scikit-learn-12682.json": "6730f087fd8f1f013baafdf0c210a601b2843c162a6b87de9dcc6f3be460af06",
+        "trajs/scikit-learn__scikit-learn-12973.json": "90eae840b627180e662824223f31723ffca22df191cb0ceb24848c41e2ba030a",
+        "trajs/scikit-learn__scikit-learn-13439.json": "7917ec1f8c5a5d3b93c762eb4e10deaa1c8d4bfeb271e277267457b0cd21ca95",
+        "trajs/scikit-learn__scikit-learn-14141.json": "d1d755b5e9537cfb963fb317ec4ea2fbca1cd07f7b3ce3885e94dc84317114cc",
+        "trajs/scikit-learn__scikit-learn-14496.json": "c522f038827671843c9e5a2a2b7a205af523c6cd6122d9d67b22dca756242943",
+        "trajs/scikit-learn__scikit-learn-25747.json": "ae99f119a4497ed43cfe5128a8744fd86a1bf1b0a5e61ae2b67dc4c8361b26d9",
+        "trajs/scikit-learn__scikit-learn-25931.json": "19798d50382fedcfd6e27f6908834e571a721e2fa5d984f3c76bfee66b9c2869",
+        "trajs/scikit-learn__scikit-learn-26323.json": "82d010beeda6b76288f47ac644a9d9105e568251ae361143da0a2f88c9dc5e6b",
+        "trajs/sphinx-doc__sphinx-10323.json": "bf80603149cc78c52b1426d5a20d05ba82fc2e60f571d47227eee8d2f26b46fd",
+        "trajs/sphinx-doc__sphinx-7748.json": "8b57eaefadd50f540bb6f1a52f11715db38758cacb8c73e6f936b3f5c4f233be",
+        "trajs/sphinx-doc__sphinx-7889.json": "3078031fff14881dbd43c4b76f175a178c36a20b62ccd5b1039829e5570a0160",
+        "trajs/sphinx-doc__sphinx-8459.json": "ac15aa829950f1adee9954a71a49c3aedb45d492e8a14848f3bfe5375ad44c81",
+        "trajs/sphinx-doc__sphinx-8621.json": "a9728e00da8ae2932898672ea1d7871c5b4d1004588585bcdab17e9403eb96ee",
+        "trajs/sphinx-doc__sphinx-9281.json": "77a5bed49e66453de9676975e559bdc99e39b792ea6c42e8007fa05bc9add222",
+        "trajs/sphinx-doc__sphinx-9367.json": "a286df42dcdca5588320535900da5878201dd004b008db53b958195bd6afc7a9",
+        "trajs/sympy__sympy-11618.json": "6daa76651bb7a6b8f7b1c95c0cad3a7625563545cad2af5bbb89ebaf4aabbbe7",
+        "trajs/sympy__sympy-13852.json": "9de39cac051877b8f08eaed13d319bd451c87581acc63c9ea0ac46cf03e189b4",
+        "trajs/sympy__sympy-14711.json": "91361c91fd1b7eba56d0be963291ba4bbefc149060c0d306e532bf157d23e684",
+        "trajs/sympy__sympy-15345.json": "46a9f9b3a0c870adf1a2f7e988121c85271008e8aeb8a4a49f05eaba5fc6e84e",
+        "trajs/sympy__sympy-15349.json": "363890a4ddfb2ed79e5de49fd3a30282062089f8046b40d0a9ea747de7543b21",
+        "trajs/sympy__sympy-16450.json": "bb0a4129ed7df3a48416debccaa1df5b50aa995483e54b1f149854646aaec2bc",
+        "trajs/sympy__sympy-17318.json": "0892a106500870f130c11a50ec871766298366080fa10d3e2e65851f6ecd5ccc",
+        "trajs/sympy__sympy-19040.json": "5b1640aaf71951e4c9944e9b6df6a12803d22d51bc43660189f220802076003d",
+        "trajs/sympy__sympy-19346.json": "074491a72f69dc6e47fb74bbcb1bf406939c2244e01e9ae5d5f69e5f2fba1516",
+        "trajs/sympy__sympy-20438.json": "e7d53b47dcf8f3683bd23644065b94e575f8aeddd0606c977f277d0c45253ad9",
+        "trajs/sympy__sympy-21379.json": "a99d729c0aa43aedc32804de5fb74a9c1a48f23a8a0884a2f353147155a20d34"
+      },
+      "per_run": [
+        {
+          "instance": "astropy__astropy-12907",
+          "assistant_messages": 36,
+          "assistant_empty_text": 8,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2440922,
+              "completion_characters": 6691
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2763543,
+              "completion_characters": 27709
+            },
+            "full_message_json": {
+              "prompt_characters": 3052723,
+              "completion_characters": 35328
+            }
+          }
+        },
+        {
+          "instance": "astropy__astropy-13033",
+          "assistant_messages": 77,
+          "assistant_empty_text": 17,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 8135935,
+              "completion_characters": 9579
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 10203893,
+              "completion_characters": 72781
+            },
+            "full_message_json": {
+              "prompt_characters": 11424407,
+              "completion_characters": 90479
+            }
+          }
+        },
+        {
+          "instance": "astropy__astropy-13236",
+          "assistant_messages": 49,
+          "assistant_empty_text": 15,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2568928,
+              "completion_characters": 7470
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2994811,
+              "completion_characters": 39585
+            },
+            "full_message_json": {
+              "prompt_characters": 3455625,
+              "completion_characters": 50185
+            }
+          }
+        },
+        {
+          "instance": "astropy__astropy-13398",
+          "assistant_messages": 81,
+          "assistant_empty_text": 24,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 9477958,
+              "completion_characters": 12879
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 12033643,
+              "completion_characters": 81487
+            },
+            "full_message_json": {
+              "prompt_characters": 13481663,
+              "completion_characters": 99571
+            }
+          }
+        },
+        {
+          "instance": "astropy__astropy-13579",
+          "assistant_messages": 50,
+          "assistant_empty_text": 14,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 3735867,
+              "completion_characters": 8622
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 4484467,
+              "completion_characters": 45832
+            },
+            "full_message_json": {
+              "prompt_characters": 5015136,
+              "completion_characters": 56602
+            }
+          }
+        },
+        {
+          "instance": "astropy__astropy-13977",
+          "assistant_messages": 69,
+          "assistant_empty_text": 22,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 4453011,
+              "completion_characters": 8381
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 5663943,
+              "completion_characters": 45751
+            },
+            "full_message_json": {
+              "prompt_characters": 6585806,
+              "completion_characters": 60022
+            }
+          }
+        },
+        {
+          "instance": "astropy__astropy-14365",
+          "assistant_messages": 61,
+          "assistant_empty_text": 15,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 4838459,
+              "completion_characters": 11107
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 5609849,
+              "completion_characters": 39386
+            },
+            "full_message_json": {
+              "prompt_characters": 6372926,
+              "completion_characters": 52740
+            }
+          }
+        },
+        {
+          "instance": "django__django-10554",
+          "assistant_messages": 110,
+          "assistant_empty_text": 49,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 9754693,
+              "completion_characters": 13181
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 12003710,
+              "completion_characters": 74511
+            },
+            "full_message_json": {
+              "prompt_characters": 14254132,
+              "completion_characters": 96956
+            }
+          }
+        },
+        {
+          "instance": "django__django-10914",
+          "assistant_messages": 41,
+          "assistant_empty_text": 16,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2688512,
+              "completion_characters": 8006
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 3088731,
+              "completion_characters": 34854
+            },
+            "full_message_json": {
+              "prompt_characters": 3458870,
+              "completion_characters": 43832
+            }
+          }
+        },
+        {
+          "instance": "django__django-11066",
+          "assistant_messages": 34,
+          "assistant_empty_text": 11,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1267710,
+              "completion_characters": 6102
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1743484,
+              "completion_characters": 37443
+            },
+            "full_message_json": {
+              "prompt_characters": 1979633,
+              "completion_characters": 45119
+            }
+          }
+        },
+        {
+          "instance": "django__django-11099",
+          "assistant_messages": 26,
+          "assistant_empty_text": 9,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1165534,
+              "completion_characters": 5890
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1317846,
+              "completion_characters": 19773
+            },
+            "full_message_json": {
+              "prompt_characters": 1462682,
+              "completion_characters": 25424
+            }
+          }
+        },
+        {
+          "instance": "django__django-11433",
+          "assistant_messages": 86,
+          "assistant_empty_text": 28,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 7894803,
+              "completion_characters": 18262
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 9378010,
+              "completion_characters": 59038
+            },
+            "full_message_json": {
+              "prompt_characters": 10793369,
+              "completion_characters": 76502
+            }
+          }
+        },
+        {
+          "instance": "django__django-11477",
+          "assistant_messages": 84,
+          "assistant_empty_text": 23,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 8640803,
+              "completion_characters": 9807
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 10774898,
+              "completion_characters": 64295
+            },
+            "full_message_json": {
+              "prompt_characters": 12258490,
+              "completion_characters": 81474
+            }
+          }
+        },
+        {
+          "instance": "django__django-11551",
+          "assistant_messages": 55,
+          "assistant_empty_text": 19,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 3893094,
+              "completion_characters": 7327
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 4856382,
+              "completion_characters": 51960
+            },
+            "full_message_json": {
+              "prompt_characters": 5488935,
+              "completion_characters": 63951
+            }
+          }
+        },
+        {
+          "instance": "django__django-11734",
+          "assistant_messages": 107,
+          "assistant_empty_text": 38,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 15712720,
+              "completion_characters": 24838
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 19337649,
+              "completion_characters": 97541
+            },
+            "full_message_json": {
+              "prompt_characters": 21856559,
+              "completion_characters": 120409
+            }
+          }
+        },
+        {
+          "instance": "django__django-11790",
+          "assistant_messages": 56,
+          "assistant_empty_text": 18,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 4133797,
+              "completion_characters": 8403
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 4656763,
+              "completion_characters": 33478
+            },
+            "full_message_json": {
+              "prompt_characters": 5283859,
+              "completion_characters": 44874
+            }
+          }
+        },
+        {
+          "instance": "django__django-12273",
+          "assistant_messages": 101,
+          "assistant_empty_text": 40,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 9690024,
+              "completion_characters": 15883
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 12516766,
+              "completion_characters": 95727
+            },
+            "full_message_json": {
+              "prompt_characters": 14494749,
+              "completion_characters": 117085
+            }
+          }
+        },
+        {
+          "instance": "django__django-12304",
+          "assistant_messages": 54,
+          "assistant_empty_text": 21,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 3323238,
+              "completion_characters": 6439
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 4005780,
+              "completion_characters": 41451
+            },
+            "full_message_json": {
+              "prompt_characters": 4589501,
+              "completion_characters": 52890
+            }
+          }
+        },
+        {
+          "instance": "django__django-12663",
+          "assistant_messages": 96,
+          "assistant_empty_text": 34,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 8559827,
+              "completion_characters": 15073
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 10177350,
+              "completion_characters": 60287
+            },
+            "full_message_json": {
+              "prompt_characters": 11934443,
+              "completion_characters": 79839
+            }
+          }
+        },
+        {
+          "instance": "django__django-12708",
+          "assistant_messages": 56,
+          "assistant_empty_text": 24,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 4020574,
+              "completion_characters": 8032
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 4761835,
+              "completion_characters": 49148
+            },
+            "full_message_json": {
+              "prompt_characters": 5396903,
+              "completion_characters": 60822
+            }
+          }
+        },
+        {
+          "instance": "django__django-12754",
+          "assistant_messages": 115,
+          "assistant_empty_text": 52,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 12503232,
+              "completion_characters": 12615
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 16895318,
+              "completion_characters": 110872
+            },
+            "full_message_json": {
+              "prompt_characters": 19470530,
+              "completion_characters": 135094
+            }
+          }
+        },
+        {
+          "instance": "django__django-12965",
+          "assistant_messages": 78,
+          "assistant_empty_text": 36,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 5551111,
+              "completion_characters": 8845
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 6566489,
+              "completion_characters": 54815
+            },
+            "full_message_json": {
+              "prompt_characters": 7712076,
+              "completion_characters": 71180
+            }
+          }
+        },
+        {
+          "instance": "django__django-13012",
+          "assistant_messages": 81,
+          "assistant_empty_text": 28,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 7746326,
+              "completion_characters": 11314
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 9304672,
+              "completion_characters": 52730
+            },
+            "full_message_json": {
+              "prompt_characters": 10617585,
+              "completion_characters": 69140
+            }
+          }
+        },
+        {
+          "instance": "django__django-13023",
+          "assistant_messages": 42,
+          "assistant_empty_text": 12,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1508390,
+              "completion_characters": 5049
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1781796,
+              "completion_characters": 25918
+            },
+            "full_message_json": {
+              "prompt_characters": 2111673,
+              "completion_characters": 34511
+            }
+          }
+        },
+        {
+          "instance": "django__django-13109",
+          "assistant_messages": 54,
+          "assistant_empty_text": 18,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 3655432,
+              "completion_characters": 8724
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 4067164,
+              "completion_characters": 35131
+            },
+            "full_message_json": {
+              "prompt_characters": 4640824,
+              "completion_characters": 46163
+            }
+          }
+        },
+        {
+          "instance": "django__django-13112",
+          "assistant_messages": 85,
+          "assistant_empty_text": 30,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 8438997,
+              "completion_characters": 14748
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 9955600,
+              "completion_characters": 64148
+            },
+            "full_message_json": {
+              "prompt_characters": 11401020,
+              "completion_characters": 81751
+            }
+          }
+        },
+        {
+          "instance": "django__django-13315",
+          "assistant_messages": 39,
+          "assistant_empty_text": 9,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2187824,
+              "completion_characters": 6933
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2418774,
+              "completion_characters": 29323
+            },
+            "full_message_json": {
+              "prompt_characters": 2734522,
+              "completion_characters": 37557
+            }
+          }
+        },
+        {
+          "instance": "django__django-13449",
+          "assistant_messages": 57,
+          "assistant_empty_text": 22,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 3646744,
+              "completion_characters": 9404
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 4287804,
+              "completion_characters": 51707
+            },
+            "full_message_json": {
+              "prompt_characters": 4934039,
+              "completion_characters": 63702
+            }
+          }
+        },
+        {
+          "instance": "django__django-13670",
+          "assistant_messages": 47,
+          "assistant_empty_text": 17,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2870248,
+              "completion_characters": 5435
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 3229909,
+              "completion_characters": 23389
+            },
+            "full_message_json": {
+              "prompt_characters": 3680786,
+              "completion_characters": 32792
+            }
+          }
+        },
+        {
+          "instance": "django__django-14053",
+          "assistant_messages": 43,
+          "assistant_empty_text": 13,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2781902,
+              "completion_characters": 5061
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 3368565,
+              "completion_characters": 37752
+            },
+            "full_message_json": {
+              "prompt_characters": 3771794,
+              "completion_characters": 46794
+            }
+          }
+        },
+        {
+          "instance": "django__django-14787",
+          "assistant_messages": 37,
+          "assistant_empty_text": 14,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1986969,
+              "completion_characters": 5361
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2412743,
+              "completion_characters": 35123
+            },
+            "full_message_json": {
+              "prompt_characters": 2705534,
+              "completion_characters": 43640
+            }
+          }
+        },
+        {
+          "instance": "django__django-15022",
+          "assistant_messages": 60,
+          "assistant_empty_text": 24,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 4820984,
+              "completion_characters": 6831
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 5646634,
+              "completion_characters": 41767
+            },
+            "full_message_json": {
+              "prompt_characters": 6398514,
+              "completion_characters": 54328
+            }
+          }
+        },
+        {
+          "instance": "django__django-15103",
+          "assistant_messages": 46,
+          "assistant_empty_text": 17,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2515355,
+              "completion_characters": 7161
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2954644,
+              "completion_characters": 30621
+            },
+            "full_message_json": {
+              "prompt_characters": 3416153,
+              "completion_characters": 40584
+            }
+          }
+        },
+        {
+          "instance": "django__django-15280",
+          "assistant_messages": 134,
+          "assistant_empty_text": 58,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 16869617,
+              "completion_characters": 41820
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 21446322,
+              "completion_characters": 141294
+            },
+            "full_message_json": {
+              "prompt_characters": 24916570,
+              "completion_characters": 168960
+            }
+          }
+        },
+        {
+          "instance": "django__django-15380",
+          "assistant_messages": 56,
+          "assistant_empty_text": 16,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 4905694,
+              "completion_characters": 8468
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 5404809,
+              "completion_characters": 39018
+            },
+            "full_message_json": {
+              "prompt_characters": 6019342,
+              "completion_characters": 50877
+            }
+          }
+        },
+        {
+          "instance": "django__django-15916",
+          "assistant_messages": 87,
+          "assistant_empty_text": 31,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 7720046,
+              "completion_characters": 9908
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 9859996,
+              "completion_characters": 69077
+            },
+            "full_message_json": {
+              "prompt_characters": 11387468,
+              "completion_characters": 87647
+            }
+          }
+        },
+        {
+          "instance": "django__django-15957",
+          "assistant_messages": 125,
+          "assistant_empty_text": 37,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 14249416,
+              "completion_characters": 12125
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 17087389,
+              "completion_characters": 67785
+            },
+            "full_message_json": {
+              "prompt_characters": 20071674,
+              "completion_characters": 92741
+            }
+          }
+        },
+        {
+          "instance": "django__django-16454",
+          "assistant_messages": 37,
+          "assistant_empty_text": 13,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2274879,
+              "completion_characters": 8744
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2564529,
+              "completion_characters": 29829
+            },
+            "full_message_json": {
+              "prompt_characters": 2867927,
+              "completion_characters": 37733
+            }
+          }
+        },
+        {
+          "instance": "django__django-16493",
+          "assistant_messages": 50,
+          "assistant_empty_text": 14,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 3718656,
+              "completion_characters": 7243
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 4188512,
+              "completion_characters": 34220
+            },
+            "full_message_json": {
+              "prompt_characters": 4704275,
+              "completion_characters": 44591
+            }
+          }
+        },
+        {
+          "instance": "django__django-16938",
+          "assistant_messages": 74,
+          "assistant_empty_text": 30,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 6623980,
+              "completion_characters": 9657
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 7716635,
+              "completion_characters": 56705
+            },
+            "full_message_json": {
+              "prompt_characters": 8823076,
+              "completion_characters": 72189
+            }
+          }
+        },
+        {
+          "instance": "matplotlib__matplotlib-14623",
+          "assistant_messages": 90,
+          "assistant_empty_text": 35,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 6509792,
+              "completion_characters": 9196
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 8049120,
+              "completion_characters": 50009
+            },
+            "full_message_json": {
+              "prompt_characters": 9550642,
+              "completion_characters": 68066
+            }
+          }
+        },
+        {
+          "instance": "matplotlib__matplotlib-20859",
+          "assistant_messages": 61,
+          "assistant_empty_text": 18,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 3558909,
+              "completion_characters": 7510
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 4188417,
+              "completion_characters": 31711
+            },
+            "full_message_json": {
+              "prompt_characters": 4903762,
+              "completion_characters": 44090
+            }
+          }
+        },
+        {
+          "instance": "matplotlib__matplotlib-21568",
+          "assistant_messages": 118,
+          "assistant_empty_text": 24,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 14553170,
+              "completion_characters": 21905
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 18148656,
+              "completion_characters": 91083
+            },
+            "full_message_json": {
+              "prompt_characters": 20943050,
+              "completion_characters": 117221
+            }
+          }
+        },
+        {
+          "instance": "matplotlib__matplotlib-22865",
+          "assistant_messages": 93,
+          "assistant_empty_text": 34,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 9313411,
+              "completion_characters": 9227
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 11314315,
+              "completion_characters": 59765
+            },
+            "full_message_json": {
+              "prompt_characters": 13062674,
+              "completion_characters": 78585
+            }
+          }
+        },
+        {
+          "instance": "matplotlib__matplotlib-23314",
+          "assistant_messages": 69,
+          "assistant_empty_text": 30,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 3074659,
+              "completion_characters": 8616
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 4238281,
+              "completion_characters": 55120
+            },
+            "full_message_json": {
+              "prompt_characters": 5140250,
+              "completion_characters": 70018
+            }
+          }
+        },
+        {
+          "instance": "matplotlib__matplotlib-24026",
+          "assistant_messages": 83,
+          "assistant_empty_text": 39,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 4520238,
+              "completion_characters": 6951
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 5458804,
+              "completion_characters": 33174
+            },
+            "full_message_json": {
+              "prompt_characters": 6724813,
+              "completion_characters": 49224
+            }
+          }
+        },
+        {
+          "instance": "matplotlib__matplotlib-24970",
+          "assistant_messages": 53,
+          "assistant_empty_text": 16,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2876831,
+              "completion_characters": 8069
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 3446138,
+              "completion_characters": 32967
+            },
+            "full_message_json": {
+              "prompt_characters": 3980999,
+              "completion_characters": 43812
+            }
+          }
+        },
+        {
+          "instance": "matplotlib__matplotlib-25287",
+          "assistant_messages": 91,
+          "assistant_empty_text": 36,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 5132815,
+              "completion_characters": 10490
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 6698310,
+              "completion_characters": 48418
+            },
+            "full_message_json": {
+              "prompt_characters": 8204749,
+              "completion_characters": 66487
+            }
+          }
+        },
+        {
+          "instance": "matplotlib__matplotlib-25960",
+          "assistant_messages": 86,
+          "assistant_empty_text": 32,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 6214660,
+              "completion_characters": 14525
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 7813665,
+              "completion_characters": 62582
+            },
+            "full_message_json": {
+              "prompt_characters": 9244933,
+              "completion_characters": 80390
+            }
+          }
+        },
+        {
+          "instance": "mwaskom__seaborn-3069",
+          "assistant_messages": 62,
+          "assistant_empty_text": 23,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 4980313,
+              "completion_characters": 8654
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 5632529,
+              "completion_characters": 43690
+            },
+            "full_message_json": {
+              "prompt_characters": 6434442,
+              "completion_characters": 56968
+            }
+          }
+        },
+        {
+          "instance": "mwaskom__seaborn-3187",
+          "assistant_messages": 87,
+          "assistant_empty_text": 22,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 7669058,
+              "completion_characters": 11831
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 9680040,
+              "completion_characters": 64706
+            },
+            "full_message_json": {
+              "prompt_characters": 11153223,
+              "completion_characters": 83256
+            }
+          }
+        },
+        {
+          "instance": "pallets__flask-5014",
+          "assistant_messages": 47,
+          "assistant_empty_text": 12,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 4779276,
+              "completion_characters": 7395
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 5204796,
+              "completion_characters": 29125
+            },
+            "full_message_json": {
+              "prompt_characters": 5673774,
+              "completion_characters": 39369
+            }
+          }
+        },
+        {
+          "instance": "psf__requests-1142",
+          "assistant_messages": 64,
+          "assistant_empty_text": 20,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 6682674,
+              "completion_characters": 8199
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 7867226,
+              "completion_characters": 55395
+            },
+            "full_message_json": {
+              "prompt_characters": 8830254,
+              "completion_characters": 69584
+            }
+          }
+        },
+        {
+          "instance": "psf__requests-2931",
+          "assistant_messages": 50,
+          "assistant_empty_text": 14,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2663157,
+              "completion_characters": 6310
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 3134559,
+              "completion_characters": 30627
+            },
+            "full_message_json": {
+              "prompt_characters": 3631455,
+              "completion_characters": 41487
+            }
+          }
+        },
+        {
+          "instance": "psf__requests-6028",
+          "assistant_messages": 97,
+          "assistant_empty_text": 27,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 11203489,
+              "completion_characters": 20880
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 13863578,
+              "completion_characters": 91685
+            },
+            "full_message_json": {
+              "prompt_characters": 15785755,
+              "completion_characters": 113601
+            }
+          }
+        },
+        {
+          "instance": "pydata__xarray-2905",
+          "assistant_messages": 77,
+          "assistant_empty_text": 26,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 5966822,
+              "completion_characters": 9032
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 7214450,
+              "completion_characters": 49803
+            },
+            "full_message_json": {
+              "prompt_characters": 8363316,
+              "completion_characters": 66145
+            }
+          }
+        },
+        {
+          "instance": "pydata__xarray-3095",
+          "assistant_messages": 53,
+          "assistant_empty_text": 29,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 3500711,
+              "completion_characters": 5507
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 4008493,
+              "completion_characters": 32287
+            },
+            "full_message_json": {
+              "prompt_characters": 4538772,
+              "completion_characters": 43016
+            }
+          }
+        },
+        {
+          "instance": "pydata__xarray-3151",
+          "assistant_messages": 36,
+          "assistant_empty_text": 11,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2046743,
+              "completion_characters": 5066
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2376599,
+              "completion_characters": 25171
+            },
+            "full_message_json": {
+              "prompt_characters": 2660577,
+              "completion_characters": 32703
+            }
+          }
+        },
+        {
+          "instance": "pydata__xarray-4075",
+          "assistant_messages": 41,
+          "assistant_empty_text": 13,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2546800,
+              "completion_characters": 3563
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2948534,
+              "completion_characters": 31215
+            },
+            "full_message_json": {
+              "prompt_characters": 3318627,
+              "completion_characters": 39959
+            }
+          }
+        },
+        {
+          "instance": "pydata__xarray-4094",
+          "assistant_messages": 60,
+          "assistant_empty_text": 20,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 4089550,
+              "completion_characters": 10513
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 5373267,
+              "completion_characters": 58594
+            },
+            "full_message_json": {
+              "prompt_characters": 6135754,
+              "completion_characters": 72460
+            }
+          }
+        },
+        {
+          "instance": "pydata__xarray-6461",
+          "assistant_messages": 65,
+          "assistant_empty_text": 16,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 3509490,
+              "completion_characters": 14051
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 4712124,
+              "completion_characters": 63446
+            },
+            "full_message_json": {
+              "prompt_characters": 5534341,
+              "completion_characters": 78136
+            }
+          }
+        },
+        {
+          "instance": "pydata__xarray-6938",
+          "assistant_messages": 54,
+          "assistant_empty_text": 20,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 3164306,
+              "completion_characters": 6521
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 3878475,
+              "completion_characters": 37398
+            },
+            "full_message_json": {
+              "prompt_characters": 4473980,
+              "completion_characters": 49384
+            }
+          }
+        },
+        {
+          "instance": "pydata__xarray-7393",
+          "assistant_messages": 74,
+          "assistant_empty_text": 27,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 4741819,
+              "completion_characters": 10668
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 5793944,
+              "completion_characters": 47442
+            },
+            "full_message_json": {
+              "prompt_characters": 6855087,
+              "completion_characters": 62620
+            }
+          }
+        },
+        {
+          "instance": "pylint-dev__pylint-4970",
+          "assistant_messages": 62,
+          "assistant_empty_text": 25,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 6253848,
+              "completion_characters": 9554
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 7785978,
+              "completion_characters": 80373
+            },
+            "full_message_json": {
+              "prompt_characters": 8693852,
+              "completion_characters": 96205
+            }
+          }
+        },
+        {
+          "instance": "pylint-dev__pylint-6903",
+          "assistant_messages": 60,
+          "assistant_empty_text": 25,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 5489847,
+              "completion_characters": 5823
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 6674676,
+              "completion_characters": 52670
+            },
+            "full_message_json": {
+              "prompt_characters": 7486871,
+              "completion_characters": 66090
+            }
+          }
+        },
+        {
+          "instance": "pylint-dev__pylint-7277",
+          "assistant_messages": 56,
+          "assistant_empty_text": 15,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 9728050,
+              "completion_characters": 10157
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 10763805,
+              "completion_characters": 52357
+            },
+            "full_message_json": {
+              "prompt_characters": 11508983,
+              "completion_characters": 65346
+            }
+          }
+        },
+        {
+          "instance": "pylint-dev__pylint-8898",
+          "assistant_messages": 71,
+          "assistant_empty_text": 24,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 6558383,
+              "completion_characters": 8351
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 7692664,
+              "completion_characters": 50051
+            },
+            "full_message_json": {
+              "prompt_characters": 8788129,
+              "completion_characters": 65336
+            }
+          }
+        },
+        {
+          "instance": "pytest-dev__pytest-10051",
+          "assistant_messages": 81,
+          "assistant_empty_text": 27,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 11055113,
+              "completion_characters": 12788
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 12091838,
+              "completion_characters": 40123
+            },
+            "full_message_json": {
+              "prompt_characters": 13463714,
+              "completion_characters": 56297
+            }
+          }
+        },
+        {
+          "instance": "pytest-dev__pytest-10081",
+          "assistant_messages": 191,
+          "assistant_empty_text": 55,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 36883664,
+              "completion_characters": 43517
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 44172940,
+              "completion_characters": 114352
+            },
+            "full_message_json": {
+              "prompt_characters": 50998121,
+              "completion_characters": 152792
+            }
+          }
+        },
+        {
+          "instance": "pytest-dev__pytest-6197",
+          "assistant_messages": 122,
+          "assistant_empty_text": 46,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 15057306,
+              "completion_characters": 23841
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 17419913,
+              "completion_characters": 70564
+            },
+            "full_message_json": {
+              "prompt_characters": 20384628,
+              "completion_characters": 95473
+            }
+          }
+        },
+        {
+          "instance": "pytest-dev__pytest-7324",
+          "assistant_messages": 71,
+          "assistant_empty_text": 19,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 6069638,
+              "completion_characters": 10370
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 7481324,
+              "completion_characters": 56128
+            },
+            "full_message_json": {
+              "prompt_characters": 8539353,
+              "completion_characters": 71859
+            }
+          }
+        },
+        {
+          "instance": "pytest-dev__pytest-7432",
+          "assistant_messages": 104,
+          "assistant_empty_text": 40,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 14103548,
+              "completion_characters": 13901
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 15659863,
+              "completion_characters": 42828
+            },
+            "full_message_json": {
+              "prompt_characters": 17683270,
+              "completion_characters": 62300
+            }
+          }
+        },
+        {
+          "instance": "pytest-dev__pytest-7571",
+          "assistant_messages": 121,
+          "assistant_empty_text": 38,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 18274391,
+              "completion_characters": 15956
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 20706399,
+              "completion_characters": 55781
+            },
+            "full_message_json": {
+              "prompt_characters": 23536470,
+              "completion_characters": 79450
+            }
+          }
+        },
+        {
+          "instance": "pytest-dev__pytest-7982",
+          "assistant_messages": 75,
+          "assistant_empty_text": 20,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 5429088,
+              "completion_characters": 11098
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 6320145,
+              "completion_characters": 39704
+            },
+            "full_message_json": {
+              "prompt_characters": 7478819,
+              "completion_characters": 55119
+            }
+          }
+        },
+        {
+          "instance": "scikit-learn__scikit-learn-12682",
+          "assistant_messages": 101,
+          "assistant_empty_text": 41,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 7445104,
+              "completion_characters": 11724
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 10783208,
+              "completion_characters": 99844
+            },
+            "full_message_json": {
+              "prompt_characters": 12756902,
+              "completion_characters": 122333
+            }
+          }
+        },
+        {
+          "instance": "scikit-learn__scikit-learn-12973",
+          "assistant_messages": 57,
+          "assistant_empty_text": 14,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2865258,
+              "completion_characters": 6675
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 3820022,
+              "completion_characters": 48546
+            },
+            "full_message_json": {
+              "prompt_characters": 4457605,
+              "completion_characters": 60938
+            }
+          }
+        },
+        {
+          "instance": "scikit-learn__scikit-learn-13439",
+          "assistant_messages": 43,
+          "assistant_empty_text": 7,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2426562,
+              "completion_characters": 7286
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2823883,
+              "completion_characters": 30132
+            },
+            "full_message_json": {
+              "prompt_characters": 3197377,
+              "completion_characters": 39169
+            }
+          }
+        },
+        {
+          "instance": "scikit-learn__scikit-learn-14141",
+          "assistant_messages": 39,
+          "assistant_empty_text": 10,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1404485,
+              "completion_characters": 6509
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1701682,
+              "completion_characters": 24406
+            },
+            "full_message_json": {
+              "prompt_characters": 2002141,
+              "completion_characters": 32522
+            }
+          }
+        },
+        {
+          "instance": "scikit-learn__scikit-learn-14496",
+          "assistant_messages": 52,
+          "assistant_empty_text": 15,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2218574,
+              "completion_characters": 6549
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2597143,
+              "completion_characters": 26813
+            },
+            "full_message_json": {
+              "prompt_characters": 3094381,
+              "completion_characters": 37185
+            }
+          }
+        },
+        {
+          "instance": "scikit-learn__scikit-learn-25747",
+          "assistant_messages": 56,
+          "assistant_empty_text": 18,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 3884984,
+              "completion_characters": 6762
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 4615988,
+              "completion_characters": 41215
+            },
+            "full_message_json": {
+              "prompt_characters": 5268696,
+              "completion_characters": 53026
+            }
+          }
+        },
+        {
+          "instance": "scikit-learn__scikit-learn-25931",
+          "assistant_messages": 102,
+          "assistant_empty_text": 24,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 9680828,
+              "completion_characters": 17053
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 12556579,
+              "completion_characters": 76249
+            },
+            "full_message_json": {
+              "prompt_characters": 14720841,
+              "completion_characters": 98291
+            }
+          }
+        },
+        {
+          "instance": "scikit-learn__scikit-learn-26323",
+          "assistant_messages": 50,
+          "assistant_empty_text": 13,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2290016,
+              "completion_characters": 8321
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2800071,
+              "completion_characters": 33969
+            },
+            "full_message_json": {
+              "prompt_characters": 3300651,
+              "completion_characters": 44620
+            }
+          }
+        },
+        {
+          "instance": "sphinx-doc__sphinx-10323",
+          "assistant_messages": 67,
+          "assistant_empty_text": 26,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 6663944,
+              "completion_characters": 8901
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 7714749,
+              "completion_characters": 52709
+            },
+            "full_message_json": {
+              "prompt_characters": 8618594,
+              "completion_characters": 67315
+            }
+          }
+        },
+        {
+          "instance": "sphinx-doc__sphinx-7748",
+          "assistant_messages": 80,
+          "assistant_empty_text": 30,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 5626396,
+              "completion_characters": 14529
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 7899275,
+              "completion_characters": 81635
+            },
+            "full_message_json": {
+              "prompt_characters": 9163682,
+              "completion_characters": 99120
+            }
+          }
+        },
+        {
+          "instance": "sphinx-doc__sphinx-7889",
+          "assistant_messages": 38,
+          "assistant_empty_text": 7,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2194601,
+              "completion_characters": 3615
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2562524,
+              "completion_characters": 31051
+            },
+            "full_message_json": {
+              "prompt_characters": 2871145,
+              "completion_characters": 39778
+            }
+          }
+        },
+        {
+          "instance": "sphinx-doc__sphinx-8459",
+          "assistant_messages": 93,
+          "assistant_empty_text": 32,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 15817243,
+              "completion_characters": 22478
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 18623786,
+              "completion_characters": 92738
+            },
+            "full_message_json": {
+              "prompt_characters": 20454016,
+              "completion_characters": 112846
+            }
+          }
+        },
+        {
+          "instance": "sphinx-doc__sphinx-8621",
+          "assistant_messages": 97,
+          "assistant_empty_text": 33,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 10296172,
+              "completion_characters": 13305
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 12659526,
+              "completion_characters": 60803
+            },
+            "full_message_json": {
+              "prompt_characters": 14541994,
+              "completion_characters": 80308
+            }
+          }
+        },
+        {
+          "instance": "sphinx-doc__sphinx-9281",
+          "assistant_messages": 46,
+          "assistant_empty_text": 18,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 3604824,
+              "completion_characters": 8222
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 4014230,
+              "completion_characters": 35061
+            },
+            "full_message_json": {
+              "prompt_characters": 4446799,
+              "completion_characters": 45161
+            }
+          }
+        },
+        {
+          "instance": "sphinx-doc__sphinx-9367",
+          "assistant_messages": 38,
+          "assistant_empty_text": 11,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 3267770,
+              "completion_characters": 5421
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 3485052,
+              "completion_characters": 19746
+            },
+            "full_message_json": {
+              "prompt_characters": 3787055,
+              "completion_characters": 27443
+            }
+          }
+        },
+        {
+          "instance": "sympy__sympy-11618",
+          "assistant_messages": 44,
+          "assistant_empty_text": 13,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2016491,
+              "completion_characters": 5610
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2437986,
+              "completion_characters": 30744
+            },
+            "full_message_json": {
+              "prompt_characters": 2850524,
+              "completion_characters": 39930
+            }
+          }
+        },
+        {
+          "instance": "sympy__sympy-13852",
+          "assistant_messages": 63,
+          "assistant_empty_text": 13,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 5645036,
+              "completion_characters": 9588
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 6652944,
+              "completion_characters": 48502
+            },
+            "full_message_json": {
+              "prompt_characters": 7530325,
+              "completion_characters": 62236
+            }
+          }
+        },
+        {
+          "instance": "sympy__sympy-14711",
+          "assistant_messages": 66,
+          "assistant_empty_text": 25,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2491822,
+              "completion_characters": 6699
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 3000642,
+              "completion_characters": 28923
+            },
+            "full_message_json": {
+              "prompt_characters": 3771107,
+              "completion_characters": 42111
+            }
+          }
+        },
+        {
+          "instance": "sympy__sympy-15345",
+          "assistant_messages": 53,
+          "assistant_empty_text": 17,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2070796,
+              "completion_characters": 7418
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2493680,
+              "completion_characters": 28366
+            },
+            "full_message_json": {
+              "prompt_characters": 3033379,
+              "completion_characters": 38992
+            }
+          }
+        },
+        {
+          "instance": "sympy__sympy-15349",
+          "assistant_messages": 55,
+          "assistant_empty_text": 25,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2171458,
+              "completion_characters": 6754
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2895149,
+              "completion_characters": 36601
+            },
+            "full_message_json": {
+              "prompt_characters": 3464557,
+              "completion_characters": 48113
+            }
+          }
+        },
+        {
+          "instance": "sympy__sympy-16450",
+          "assistant_messages": 54,
+          "assistant_empty_text": 14,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2290787,
+              "completion_characters": 5844
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 3082363,
+              "completion_characters": 42603
+            },
+            "full_message_json": {
+              "prompt_characters": 3664115,
+              "completion_characters": 54574
+            }
+          }
+        },
+        {
+          "instance": "sympy__sympy-17318",
+          "assistant_messages": 75,
+          "assistant_empty_text": 24,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 3085654,
+              "completion_characters": 10203
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 4307661,
+              "completion_characters": 45125
+            },
+            "full_message_json": {
+              "prompt_characters": 5349597,
+              "completion_characters": 60696
+            }
+          }
+        },
+        {
+          "instance": "sympy__sympy-19040",
+          "assistant_messages": 97,
+          "assistant_empty_text": 49,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 7893026,
+              "completion_characters": 12339
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 9560007,
+              "completion_characters": 58320
+            },
+            "full_message_json": {
+              "prompt_characters": 11350428,
+              "completion_characters": 77980
+            }
+          }
+        },
+        {
+          "instance": "sympy__sympy-19346",
+          "assistant_messages": 83,
+          "assistant_empty_text": 24,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 6583669,
+              "completion_characters": 9081
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 8292112,
+              "completion_characters": 54805
+            },
+            "full_message_json": {
+              "prompt_characters": 9753816,
+              "completion_characters": 72664
+            }
+          }
+        },
+        {
+          "instance": "sympy__sympy-20438",
+          "assistant_messages": 72,
+          "assistant_empty_text": 21,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 4894953,
+              "completion_characters": 8989
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 5669917,
+              "completion_characters": 40440
+            },
+            "full_message_json": {
+              "prompt_characters": 6690870,
+              "completion_characters": 55253
+            }
+          }
+        },
+        {
+          "instance": "sympy__sympy-21379",
+          "assistant_messages": 71,
+          "assistant_empty_text": 21,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 5956809,
+              "completion_characters": 10342
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 6783902,
+              "completion_characters": 40698
+            },
+            "full_message_json": {
+              "prompt_characters": 7822031,
+              "completion_characters": 55222
+            }
+          }
+        }
+      ]
+    },
+    {
+      "submission": "20250807_openhands_gpt5",
+      "runs": 100,
+      "resolved": 70,
+      "text_only_M_tokens_per_solve_rounded": 0.99,
+      "input_hashes_match_source_fingerprints": true,
+      "assistant_messages": 3135,
+      "assistant_empty_text": 3042,
+      "methods": {
+        "text_only": {
+          "prompt_characters": 276541081,
+          "completion_characters": 477870,
+          "M_tokens_per_solve": 0.9893533964285715
+        },
+        "text_plus_tool_functions": {
+          "prompt_characters": 287583857,
+          "completion_characters": 1204754,
+          "M_tokens_per_solve": 1.0313878964285714
+        },
+        "full_message_json": {
+          "prompt_characters": 313520632,
+          "completion_characters": 1729085,
+          "M_tokens_per_solve": 1.1258918464285714
+        }
+      },
+      "inputs_sha256": {
+        "results/results.json": "4aba4bbf158e4cfb76d717cd617954749058cefecd364aec117bb45415f9b907",
+        "trajs/astropy__astropy-12907.json": "8670280ddf8e0fc228619b85cec1a06d8b289b05a8f336bb037d7781a5dda83c",
+        "trajs/astropy__astropy-13033.json": "c9440ce1f8e304c47846f6004958e82cfd780b30817e56ed098f65366bbae810",
+        "trajs/astropy__astropy-13236.json": "bc23de47743e42d5951ba2b02bf3a5dfd79597319d5c2180a7bdc19b02443121",
+        "trajs/astropy__astropy-13398.json": "f485ce79a71432cfe1e65a3eea6b660daeb5886c1adbe052b017a070f959a6be",
+        "trajs/astropy__astropy-13579.json": "7ace35d63e1351518d3b830b57937c735e52e89254c7e375c782f77be5bd7b48",
+        "trajs/astropy__astropy-13977.json": "5a298d910c7ef744e2a771b3db98c13842abaaf87e5892479a519f6f71eee0d1",
+        "trajs/astropy__astropy-14365.json": "9e9c127d5c296ffe3977f09263eb7f0fd1c84e995f7886a68453dbc92ec073e9",
+        "trajs/django__django-10554.json": "f4048d504207f430acdf047720c93cbdc6db775a46c731aa4df3de24b98c20cb",
+        "trajs/django__django-10914.json": "eea3082b1b0d7f34c1718c7c04101fd3b0490bb1cb04e0f75c2145a5ed3bf622",
+        "trajs/django__django-11066.json": "5b6b4f367a89d793487daec9aa732a63ce6af69b68d5fdb8e60dfe42d067fa8c",
+        "trajs/django__django-11099.json": "a3acec50719c9a2bc6ec4e4dcb3a0723b940d85dfa916efcbcf12f9abdd60b37",
+        "trajs/django__django-11433.json": "7b26c40f5143b9fd7e77c903168bfb5cfcc1000defe2ed89a47cd73a95fbf8fe",
+        "trajs/django__django-11477.json": "5a4699f4cc6fbf9ce50238a184f926cb02a57577bc7aab0928bb3f15fb85c1cf",
+        "trajs/django__django-11551.json": "1f09ef4d65db12e71c787cc440e3f8582c879eaa01f3040743e8ed1db2d60b79",
+        "trajs/django__django-11734.json": "3976a0184eee53001fe4f3c4ce1903616820743009b7a7d5ac971ab42996b9ac",
+        "trajs/django__django-11790.json": "f31e45471f692ff304c5afcae25e1ed37014f070d6d112ebdf743bcadf770d5f",
+        "trajs/django__django-12273.json": "aebaf23b23773e593a6aa81c8161aab5694c1d7a621791c22df5d4103dbede5f",
+        "trajs/django__django-12304.json": "1fccc83d0d19f99ece60e2cc348068d38353ff7391ee7f6c228ed2b286b0cffe",
+        "trajs/django__django-12663.json": "59a62ec9be872fc20d09a4edd33e58cf4ca3cca3c70a28edeaf4d53d3a9ecfe4",
+        "trajs/django__django-12708.json": "4e800aa7377fc30485187e6429b2840de7c2d73f21c5ab4e410b3bc2270920f4",
+        "trajs/django__django-12754.json": "6be5d16311ad2cb2a8a34f939814d12547f18b793805d88009d988428df1bd60",
+        "trajs/django__django-12965.json": "466747326ddd13d912e105d9f1af528e1212d494ea6b4d54529e17bda94bd5ea",
+        "trajs/django__django-13012.json": "76b75906b16a874ae71f9ae811b8635258548d8c72a0ee6e6abf30ca51f9c55f",
+        "trajs/django__django-13023.json": "21afdf0d1dbe9ebbfa2b6e22857732c47eced788684f3515d5c17f80cfa46dc0",
+        "trajs/django__django-13109.json": "b389651b0c38aef153395138bdfafc149194c4c4c82954befc54109b02daa1fd",
+        "trajs/django__django-13112.json": "f00da33528d953b629094354c674b9205e6cbb9d49e920c831403aec842e279d",
+        "trajs/django__django-13315.json": "266b7edbec315e9a8b4a1ceb95126c4bb5ebcb7b22ab871d4708400a5efd79fd",
+        "trajs/django__django-13449.json": "6aaee7c135570cf8d865301a022b1c5c2318c920df3d0a9fa9ba35792709d4a9",
+        "trajs/django__django-13670.json": "2f598d2ff9b81e7326e9108d56afa4517037cee89a93736752c009e362eb56ce",
+        "trajs/django__django-14053.json": "31ab563e9b057179bf23f8b595a21471ccd86fa1c8805c5298d58a865823c48e",
+        "trajs/django__django-14787.json": "8e1f37d56fa989a356036960230c962866c8b5c91beb0b12ca4ce6db3b307ba2",
+        "trajs/django__django-15022.json": "83cec683189e86b5b0278384bbef66cbe646b0e25745bcc2c1d00f0f7ef58036",
+        "trajs/django__django-15103.json": "861b6c0355d24c6510d276340987258dd09ff8c71d6efb1952e6e1ef79a3f49a",
+        "trajs/django__django-15280.json": "4134ee5cfb961b374b14505ea86aac8e38f34d70762650b1aa07b68f347a2107",
+        "trajs/django__django-15380.json": "75c6a77580accaeb8d77c455190b8f6cff672e9cdce8f87a22be5394ed7cc20c",
+        "trajs/django__django-15916.json": "a00e2f1e399eb89907ed9253ffaca18b2826452b75e781d9f4633a6ea6edaefc",
+        "trajs/django__django-15957.json": "e62b7c54edf3f6e39c283bc9d262ee92cefc0ba80253810ad796178806add879",
+        "trajs/django__django-16454.json": "feec26ae691e1915065f3533fc12fb44d7ed217092ee76439b6bbd06829df059",
+        "trajs/django__django-16493.json": "3f91a0ee1c61a95a06dc0de35e2e786e9f7c966d972540f7785d7e3fa42e2f26",
+        "trajs/django__django-16938.json": "41a626c09b775670dd0a1416e15f34f3e1b691fc58214cc724fd95970527a769",
+        "trajs/matplotlib__matplotlib-14623.json": "f8c7a5fa925cc6c2701a893e7c85e93d279e0baebc81f87bc1e0c99baa5ad6f6",
+        "trajs/matplotlib__matplotlib-20859.json": "0248439ca14648f758d9eb255bb0ea415efdb5429448024011356e2cb089e957",
+        "trajs/matplotlib__matplotlib-21568.json": "2bdcf340bddf3eee8592c5719af0b4b761f32813ee9ba2a37d7ea6b416a806e4",
+        "trajs/matplotlib__matplotlib-22865.json": "bd7442431def8fd1a76437fb8b0812257d92470ca2218bf60c88ce93c954cd2c",
+        "trajs/matplotlib__matplotlib-23314.json": "ed8adaa782e3c0054d57a10f656caa18b7598eafbdf0624198d02549522ed8dc",
+        "trajs/matplotlib__matplotlib-24026.json": "755eee9b25da83a709596a075b08cec3adbecb7af3abba1d24805ad6b0a6eaad",
+        "trajs/matplotlib__matplotlib-24970.json": "a3f939c1069aa275190ce5638856aae05acbbc037657c7a48a98195f35d59e39",
+        "trajs/matplotlib__matplotlib-25287.json": "980857cb6395ebf78d60f74814af31be4977d8abe0353803da5e054ba4a58a63",
+        "trajs/matplotlib__matplotlib-25960.json": "48866a038f080e57a391ca2b5e56c1ac0e36f2846fda24ae85083e8d3909402a",
+        "trajs/mwaskom__seaborn-3069.json": "43e4214501d29abbc354f20d2f031c07d942b3aa84125235b447fee8e7246b97",
+        "trajs/mwaskom__seaborn-3187.json": "a42de4f4556d8b97a492daa59fd77adf345fc53fad5f1e45179b7785e0db42a8",
+        "trajs/pallets__flask-5014.json": "238ecc4e6c75e8b344781c2a0b2183f7f4a07922d5a9f199be7ada08e3318a8f",
+        "trajs/psf__requests-1142.json": "024558f34ac3baf546be99f47295a6c4bcf40fa6f8eb1a3d7b5e957b225e0c4c",
+        "trajs/psf__requests-2931.json": "720e5a7afd59f3ab8f843bc94ce3b8dcd4dd858d124aaacf96f7a20fbdec0125",
+        "trajs/psf__requests-6028.json": "17dc3ccf9253c10caaf0c97935254a81a9bea89c3a9fcc2f9250de5d04bff004",
+        "trajs/pydata__xarray-2905.json": "8458dbe61d0fc7b9674928d31421848862ea39ffbdf47de4fa539de7d86f249a",
+        "trajs/pydata__xarray-3095.json": "7156cf763e80b270b8c7d4603d8d85fa37422c07172ef02ea076d061223ebc71",
+        "trajs/pydata__xarray-3151.json": "92b0887affed5d1a073435e4b8c6b1569feb7bc59b01b692cc0433e8eb281506",
+        "trajs/pydata__xarray-4075.json": "98ac7d64c3c7f41f0bee60203a0dd7c03c9f1c88c3e061557ba101443725d69a",
+        "trajs/pydata__xarray-4094.json": "edcfa019ad9b9ea431fce6726d89bf99dd896363549618fce39a55667bf74742",
+        "trajs/pydata__xarray-6461.json": "0b26bd433040921805c06c010b713438a7fff01ee71a32b6350822989e57ffe7",
+        "trajs/pydata__xarray-6938.json": "099e2698513d9e8b8af8c3e1c32343e5c5c8ce303a26878d549be9b1a32e5076",
+        "trajs/pydata__xarray-7393.json": "7261598adbce85d6824bd53c98cb3bb6463e97ec27c82eb6207f5aec3734098e",
+        "trajs/pylint-dev__pylint-4970.json": "589563dfe3a98e52b3a7fb457c278650e2d98251f91459116231afebfb878308",
+        "trajs/pylint-dev__pylint-6903.json": "c9c790442fc8fbc9559f1da16f47e9d64ac4c5b75d65a4805e25d050bebf906a",
+        "trajs/pylint-dev__pylint-7277.json": "d62fccbaa4ca8b1a9aa075381901e58962337f4cfb06d41d0ab80959a1da8823",
+        "trajs/pylint-dev__pylint-8898.json": "bef8da8e07a3bc44ec0441a02deadb004d42ecbfd041879ed117b8a5a5c985da",
+        "trajs/pytest-dev__pytest-10051.json": "a747c4c151620f8bca1659717ee1b7c078e2278fa0431a946d56e2d8cd0d9108",
+        "trajs/pytest-dev__pytest-10081.json": "2ca109f5b9b7341e3d5c027db35f36c320012529c107adb42f5089f4a8d1fc7f",
+        "trajs/pytest-dev__pytest-6197.json": "83486ce0c4b89aa3ab0fdcbae5801d3a29da7ccd07910a052a83384941ea59fb",
+        "trajs/pytest-dev__pytest-7324.json": "d3f2d1f77ec6634c8067cc9128e37eb123ffe93095e4db8db3761bb9dea71521",
+        "trajs/pytest-dev__pytest-7432.json": "8a0d02df1c71632e92184da5975a49549ad3c3533ec0a0478c0cbf22bb26a0d7",
+        "trajs/pytest-dev__pytest-7571.json": "64558c086088e3df2805a0c85461bde978e68940ad2594987265d199ded950ba",
+        "trajs/pytest-dev__pytest-7982.json": "cdbf1e100ba023948bf1fe49ca9878087a4c0fbbe108e2b6e108f4c886643fc2",
+        "trajs/scikit-learn__scikit-learn-12682.json": "1188272c4da0b59c1d172f3b7b7a5cc5ccc259249a90ca3ac2a7e2a7b3df4fac",
+        "trajs/scikit-learn__scikit-learn-12973.json": "c47f9170603ede60f3d180d7512d94442b7c22f01c6458346ce54cb8cab3d724",
+        "trajs/scikit-learn__scikit-learn-13439.json": "063289ac919fb5781dfdc86501dce71c31bbb0047bb8810cbdfb030e83b95273",
+        "trajs/scikit-learn__scikit-learn-14141.json": "7747ca0f9ae3ee8deb81887ac89b9111619f78d80d0edae1b4b1d243194b1bd4",
+        "trajs/scikit-learn__scikit-learn-14496.json": "651d7fe274e171e5c54bdf17ad8397d5e2226241b47cda7f7fdc84df0d08198c",
+        "trajs/scikit-learn__scikit-learn-25747.json": "6b3de58d3a9caea8d87979472d4690c0a322eb91673fce6f9477a522d0cd5f1f",
+        "trajs/scikit-learn__scikit-learn-25931.json": "8a49c66f916875fc8d15985d01f0420507f09dc608d31ba261a728ea25c2242e",
+        "trajs/scikit-learn__scikit-learn-26323.json": "0420b33ef506ae7238967b726fc19f0f3aab441a35afb665637a0819a95fc703",
+        "trajs/sphinx-doc__sphinx-10323.json": "637c7701b9654b53b4e5bc09f42c0f2cd2d8cf0576996f94e0e670631fde649b",
+        "trajs/sphinx-doc__sphinx-7748.json": "bc2f4098d2ee7a9fad12fae045207b397fe5fd45b61d4cb8c0c8a77aecc8a3d3",
+        "trajs/sphinx-doc__sphinx-7889.json": "3cc86593c6b051685ccb7c9a0ed91cd24fd301fbc6097929558bbf621ea5fc0f",
+        "trajs/sphinx-doc__sphinx-8459.json": "b79ae6fb7da94a363b8da1e38007b602e2b3f3b20bb25b079beaf4a609393263",
+        "trajs/sphinx-doc__sphinx-8621.json": "18e2ad58cfd85c0647da28f3240886c877bca4e5a09b7d5c451ccead49575672",
+        "trajs/sphinx-doc__sphinx-9281.json": "c6484fbc1bf775426802f661e6c945c6b9085f01783edc427d81772a09eac687",
+        "trajs/sphinx-doc__sphinx-9367.json": "f36cec11f53f1b2636729233bf6af37c898bc8fcf56d11451105300e341367a7",
+        "trajs/sympy__sympy-11618.json": "9019e345b18e2e1b9d12d343cfc1f1d17840b4b610233eec42de5c1f352a1615",
+        "trajs/sympy__sympy-13852.json": "e380bf8c3242f5eb150f655f74a70bb6eeeed9b314e5b46569cfe058fa1fcc43",
+        "trajs/sympy__sympy-14711.json": "fce59b16bfa4ce6fe828f36956d25db799f08a0f3473e5312ccd198763742125",
+        "trajs/sympy__sympy-15345.json": "92ddd9fa4e066c03377708cac68e1d5a42a930d4530f5b987c75efcd7c872f31",
+        "trajs/sympy__sympy-15349.json": "2b142dbcb0ba000917a3b602aa54c04d5fd5437c3a42d5586e587781c85672bc",
+        "trajs/sympy__sympy-16450.json": "9664c9deab47a444a006caedab72b3bbfdb035583e84c53120c4d72b0b5d1635",
+        "trajs/sympy__sympy-17318.json": "1b99e63f57ba7323bb89c376c06b1d5780a6fdb2a5d44db29b26f639ccdef4be",
+        "trajs/sympy__sympy-19040.json": "4fbce8d2f62989248b451a28316bb6867e221aafae7d4d5dd7a9eeb87ff724c7",
+        "trajs/sympy__sympy-19346.json": "f95a64e76a45383c67b9a980303c321f8aefc681c87475877fb9c9af5d0f9851",
+        "trajs/sympy__sympy-20438.json": "d2e1167af117b4975ad46ad205771ae35cb64533ee90d996dbc717589595b372",
+        "trajs/sympy__sympy-21379.json": "438e3931d7b010d7714a0a29dc2fc76156f09cdeb70fbf4f4141ecf27cdd4fdf"
+      },
+      "per_run": [
+        {
+          "instance": "astropy__astropy-12907",
+          "assistant_messages": 15,
+          "assistant_empty_text": 14,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 437637,
+              "completion_characters": 5637
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 455390,
+              "completion_characters": 8897
+            },
+            "full_message_json": {
+              "prompt_characters": 503784,
+              "completion_characters": 11378
+            }
+          }
+        },
+        {
+          "instance": "astropy__astropy-13033",
+          "assistant_messages": 18,
+          "assistant_empty_text": 17,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 684621,
+              "completion_characters": 5814
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 721148,
+              "completion_characters": 10673
+            },
+            "full_message_json": {
+              "prompt_characters": 788805,
+              "completion_characters": 13785
+            }
+          }
+        },
+        {
+          "instance": "astropy__astropy-13236",
+          "assistant_messages": 25,
+          "assistant_empty_text": 24,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 988383,
+              "completion_characters": 3690
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1025420,
+              "completion_characters": 7924
+            },
+            "full_message_json": {
+              "prompt_characters": 1138870,
+              "completion_characters": 12042
+            }
+          }
+        },
+        {
+          "instance": "astropy__astropy-13398",
+          "assistant_messages": 53,
+          "assistant_empty_text": 52,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 6857017,
+              "completion_characters": 6662
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 7207891,
+              "completion_characters": 20013
+            },
+            "full_message_json": {
+              "prompt_characters": 7791311,
+              "completion_characters": 28894
+            }
+          }
+        },
+        {
+          "instance": "astropy__astropy-13579",
+          "assistant_messages": 20,
+          "assistant_empty_text": 19,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 980289,
+              "completion_characters": 7685
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1062445,
+              "completion_characters": 14684
+            },
+            "full_message_json": {
+              "prompt_characters": 1155420,
+              "completion_characters": 18089
+            }
+          }
+        },
+        {
+          "instance": "astropy__astropy-13977",
+          "assistant_messages": 22,
+          "assistant_empty_text": 21,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1033782,
+              "completion_characters": 6555
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1074683,
+              "completion_characters": 12124
+            },
+            "full_message_json": {
+              "prompt_characters": 1178354,
+              "completion_characters": 15796
+            }
+          }
+        },
+        {
+          "instance": "astropy__astropy-14365",
+          "assistant_messages": 15,
+          "assistant_empty_text": 14,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 583476,
+              "completion_characters": 4225
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 598089,
+              "completion_characters": 6736
+            },
+            "full_message_json": {
+              "prompt_characters": 655064,
+              "completion_characters": 9295
+            }
+          }
+        },
+        {
+          "instance": "django__django-10554",
+          "assistant_messages": 55,
+          "assistant_empty_text": 54,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 7150302,
+              "completion_characters": 5191
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 7275495,
+              "completion_characters": 11342
+            },
+            "full_message_json": {
+              "prompt_characters": 7901692,
+              "completion_characters": 20269
+            }
+          }
+        },
+        {
+          "instance": "django__django-10914",
+          "assistant_messages": 20,
+          "assistant_empty_text": 19,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1132762,
+              "completion_characters": 5249
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1154415,
+              "completion_characters": 7444
+            },
+            "full_message_json": {
+              "prompt_characters": 1235893,
+              "completion_characters": 10659
+            }
+          }
+        },
+        {
+          "instance": "django__django-11066",
+          "assistant_messages": 18,
+          "assistant_empty_text": 17,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 495337,
+              "completion_characters": 3945
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 512746,
+              "completion_characters": 6603
+            },
+            "full_message_json": {
+              "prompt_characters": 570894,
+              "completion_characters": 9516
+            }
+          }
+        },
+        {
+          "instance": "django__django-11099",
+          "assistant_messages": 26,
+          "assistant_empty_text": 25,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 803205,
+              "completion_characters": 4676
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 856024,
+              "completion_characters": 11532
+            },
+            "full_message_json": {
+              "prompt_characters": 978134,
+              "completion_characters": 16020
+            }
+          }
+        },
+        {
+          "instance": "django__django-11433",
+          "assistant_messages": 38,
+          "assistant_empty_text": 37,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 3376142,
+              "completion_characters": 5249
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 3511853,
+              "completion_characters": 14472
+            },
+            "full_message_json": {
+              "prompt_characters": 3817816,
+              "completion_characters": 20685
+            }
+          }
+        },
+        {
+          "instance": "django__django-11477",
+          "assistant_messages": 24,
+          "assistant_empty_text": 24,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1463743,
+              "completion_characters": 0
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1518198,
+              "completion_characters": 4472
+            },
+            "full_message_json": {
+              "prompt_characters": 1645614,
+              "completion_characters": 8436
+            }
+          }
+        },
+        {
+          "instance": "django__django-11551",
+          "assistant_messages": 23,
+          "assistant_empty_text": 22,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 970912,
+              "completion_characters": 5083
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1006368,
+              "completion_characters": 10167
+            },
+            "full_message_json": {
+              "prompt_characters": 1108336,
+              "completion_characters": 14005
+            }
+          }
+        },
+        {
+          "instance": "django__django-11734",
+          "assistant_messages": 46,
+          "assistant_empty_text": 45,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 6785125,
+              "completion_characters": 5896
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 6914404,
+              "completion_characters": 15863
+            },
+            "full_message_json": {
+              "prompt_characters": 7411028,
+              "completion_characters": 23444
+            }
+          }
+        },
+        {
+          "instance": "django__django-11790",
+          "assistant_messages": 33,
+          "assistant_empty_text": 32,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 3395048,
+              "completion_characters": 5508
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 3467980,
+              "completion_characters": 10865
+            },
+            "full_message_json": {
+              "prompt_characters": 3730518,
+              "completion_characters": 16310
+            }
+          }
+        },
+        {
+          "instance": "django__django-12273",
+          "assistant_messages": 39,
+          "assistant_empty_text": 38,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2626706,
+              "completion_characters": 7761
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2811569,
+              "completion_characters": 25386
+            },
+            "full_message_json": {
+              "prompt_characters": 3101695,
+              "completion_characters": 32026
+            }
+          }
+        },
+        {
+          "instance": "django__django-12304",
+          "assistant_messages": 30,
+          "assistant_empty_text": 29,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1277608,
+              "completion_characters": 4692
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1362331,
+              "completion_characters": 12633
+            },
+            "full_message_json": {
+              "prompt_characters": 1532591,
+              "completion_characters": 17766
+            }
+          }
+        },
+        {
+          "instance": "django__django-12663",
+          "assistant_messages": 66,
+          "assistant_empty_text": 65,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 8531315,
+              "completion_characters": 7483
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 8847556,
+              "completion_characters": 23264
+            },
+            "full_message_json": {
+              "prompt_characters": 9731621,
+              "completion_characters": 34253
+            }
+          }
+        },
+        {
+          "instance": "django__django-12708",
+          "assistant_messages": 37,
+          "assistant_empty_text": 35,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 4472907,
+              "completion_characters": 9736
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 4536232,
+              "completion_characters": 14838
+            },
+            "full_message_json": {
+              "prompt_characters": 4859399,
+              "completion_characters": 20825
+            }
+          }
+        },
+        {
+          "instance": "django__django-12754",
+          "assistant_messages": 23,
+          "assistant_empty_text": 22,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2367735,
+              "completion_characters": 5765
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2454274,
+              "completion_characters": 15578
+            },
+            "full_message_json": {
+              "prompt_characters": 2595316,
+              "completion_characters": 19511
+            }
+          }
+        },
+        {
+          "instance": "django__django-12965",
+          "assistant_messages": 39,
+          "assistant_empty_text": 38,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 4546742,
+              "completion_characters": 5727
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 4624812,
+              "completion_characters": 10216
+            },
+            "full_message_json": {
+              "prompt_characters": 4957568,
+              "completion_characters": 16563
+            }
+          }
+        },
+        {
+          "instance": "django__django-13012",
+          "assistant_messages": 29,
+          "assistant_empty_text": 29,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1905726,
+              "completion_characters": 0
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1945392,
+              "completion_characters": 3535
+            },
+            "full_message_json": {
+              "prompt_characters": 2124441,
+              "completion_characters": 8304
+            }
+          }
+        },
+        {
+          "instance": "django__django-13023",
+          "assistant_messages": 30,
+          "assistant_empty_text": 29,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1340035,
+              "completion_characters": 4515
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1397979,
+              "completion_characters": 8438
+            },
+            "full_message_json": {
+              "prompt_characters": 1563571,
+              "completion_characters": 13354
+            }
+          }
+        },
+        {
+          "instance": "django__django-13109",
+          "assistant_messages": 22,
+          "assistant_empty_text": 21,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 766732,
+              "completion_characters": 5495
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 793781,
+              "completion_characters": 8303
+            },
+            "full_message_json": {
+              "prompt_characters": 882985,
+              "completion_characters": 11933
+            }
+          }
+        },
+        {
+          "instance": "django__django-13112",
+          "assistant_messages": 47,
+          "assistant_empty_text": 46,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 6343362,
+              "completion_characters": 6157
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 6448080,
+              "completion_characters": 11760
+            },
+            "full_message_json": {
+              "prompt_characters": 6945997,
+              "completion_characters": 19487
+            }
+          }
+        },
+        {
+          "instance": "django__django-13315",
+          "assistant_messages": 37,
+          "assistant_empty_text": 36,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 3079076,
+              "completion_characters": 5067
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 3174707,
+              "completion_characters": 11722
+            },
+            "full_message_json": {
+              "prompt_characters": 3461853,
+              "completion_characters": 17840
+            }
+          }
+        },
+        {
+          "instance": "django__django-13449",
+          "assistant_messages": 50,
+          "assistant_empty_text": 46,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 4331485,
+              "completion_characters": 13523
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 4643092,
+              "completion_characters": 31019
+            },
+            "full_message_json": {
+              "prompt_characters": 5154352,
+              "completion_characters": 39272
+            }
+          }
+        },
+        {
+          "instance": "django__django-13670",
+          "assistant_messages": 22,
+          "assistant_empty_text": 22,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 749233,
+              "completion_characters": 0
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 772803,
+              "completion_characters": 3032
+            },
+            "full_message_json": {
+              "prompt_characters": 862550,
+              "completion_characters": 6655
+            }
+          }
+        },
+        {
+          "instance": "django__django-14053",
+          "assistant_messages": 36,
+          "assistant_empty_text": 36,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2444613,
+              "completion_characters": 0
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2515179,
+              "completion_characters": 7173
+            },
+            "full_message_json": {
+              "prompt_characters": 2788225,
+              "completion_characters": 13126
+            }
+          }
+        },
+        {
+          "instance": "django__django-14787",
+          "assistant_messages": 19,
+          "assistant_empty_text": 18,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 940812,
+              "completion_characters": 5169
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 972523,
+              "completion_characters": 9150
+            },
+            "full_message_json": {
+              "prompt_characters": 1050334,
+              "completion_characters": 12261
+            }
+          }
+        },
+        {
+          "instance": "django__django-15022",
+          "assistant_messages": 21,
+          "assistant_empty_text": 20,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 642447,
+              "completion_characters": 3927
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 687293,
+              "completion_characters": 7601
+            },
+            "full_message_json": {
+              "prompt_characters": 770096,
+              "completion_characters": 11038
+            }
+          }
+        },
+        {
+          "instance": "django__django-15103",
+          "assistant_messages": 23,
+          "assistant_empty_text": 22,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1482512,
+              "completion_characters": 3425
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1534239,
+              "completion_characters": 7768
+            },
+            "full_message_json": {
+              "prompt_characters": 1680441,
+              "completion_characters": 11598
+            }
+          }
+        },
+        {
+          "instance": "django__django-15280",
+          "assistant_messages": 41,
+          "assistant_empty_text": 41,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 7685296,
+              "completion_characters": 0
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 7749088,
+              "completion_characters": 15137
+            },
+            "full_message_json": {
+              "prompt_characters": 8207956,
+              "completion_characters": 21810
+            }
+          }
+        },
+        {
+          "instance": "django__django-15380",
+          "assistant_messages": 37,
+          "assistant_empty_text": 36,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2086006,
+              "completion_characters": 4186
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2183021,
+              "completion_characters": 9200
+            },
+            "full_message_json": {
+              "prompt_characters": 2446318,
+              "completion_characters": 15221
+            }
+          }
+        },
+        {
+          "instance": "django__django-15916",
+          "assistant_messages": 40,
+          "assistant_empty_text": 39,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 4023792,
+              "completion_characters": 5867
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 4118105,
+              "completion_characters": 13639
+            },
+            "full_message_json": {
+              "prompt_characters": 4476867,
+              "completion_characters": 20177
+            }
+          }
+        },
+        {
+          "instance": "django__django-15957",
+          "assistant_messages": 37,
+          "assistant_empty_text": 37,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2840785,
+              "completion_characters": 0
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2895739,
+              "completion_characters": 5901
+            },
+            "full_message_json": {
+              "prompt_characters": 3179828,
+              "completion_characters": 11980
+            }
+          }
+        },
+        {
+          "instance": "django__django-16454",
+          "assistant_messages": 26,
+          "assistant_empty_text": 25,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1374101,
+              "completion_characters": 5120
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1413330,
+              "completion_characters": 8749
+            },
+            "full_message_json": {
+              "prompt_characters": 1562235,
+              "completion_characters": 12995
+            }
+          }
+        },
+        {
+          "instance": "django__django-16493",
+          "assistant_messages": 34,
+          "assistant_empty_text": 33,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2034216,
+              "completion_characters": 4337
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2100800,
+              "completion_characters": 8020
+            },
+            "full_message_json": {
+              "prompt_characters": 2334674,
+              "completion_characters": 13599
+            }
+          }
+        },
+        {
+          "instance": "django__django-16938",
+          "assistant_messages": 40,
+          "assistant_empty_text": 39,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 3406224,
+              "completion_characters": 5533
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 3534498,
+              "completion_characters": 13726
+            },
+            "full_message_json": {
+              "prompt_characters": 3884492,
+              "completion_characters": 20388
+            }
+          }
+        },
+        {
+          "instance": "matplotlib__matplotlib-14623",
+          "assistant_messages": 37,
+          "assistant_empty_text": 36,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 3588410,
+              "completion_characters": 5885
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 3708743,
+              "completion_characters": 13802
+            },
+            "full_message_json": {
+              "prompt_characters": 4045096,
+              "completion_characters": 19944
+            }
+          }
+        },
+        {
+          "instance": "matplotlib__matplotlib-20859",
+          "assistant_messages": 15,
+          "assistant_empty_text": 14,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1491750,
+              "completion_characters": 4521
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1510465,
+              "completion_characters": 8232
+            },
+            "full_message_json": {
+              "prompt_characters": 1590557,
+              "completion_characters": 10765
+            }
+          }
+        },
+        {
+          "instance": "matplotlib__matplotlib-21568",
+          "assistant_messages": 19,
+          "assistant_empty_text": 19,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1261838,
+              "completion_characters": 0
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1283163,
+              "completion_characters": 4642
+            },
+            "full_message_json": {
+              "prompt_characters": 1368173,
+              "completion_characters": 7780
+            }
+          }
+        },
+        {
+          "instance": "matplotlib__matplotlib-22865",
+          "assistant_messages": 17,
+          "assistant_empty_text": 16,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1123639,
+              "completion_characters": 6404
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1157574,
+              "completion_characters": 11986
+            },
+            "full_message_json": {
+              "prompt_characters": 1232084,
+              "completion_characters": 14873
+            }
+          }
+        },
+        {
+          "instance": "matplotlib__matplotlib-23314",
+          "assistant_messages": 30,
+          "assistant_empty_text": 29,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2445643,
+              "completion_characters": 5341
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2564691,
+              "completion_characters": 16558
+            },
+            "full_message_json": {
+              "prompt_characters": 2778259,
+              "completion_characters": 21684
+            }
+          }
+        },
+        {
+          "instance": "matplotlib__matplotlib-24026",
+          "assistant_messages": 23,
+          "assistant_empty_text": 22,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 726663,
+              "completion_characters": 5948
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 783725,
+              "completion_characters": 11423
+            },
+            "full_message_json": {
+              "prompt_characters": 880173,
+              "completion_characters": 15276
+            }
+          }
+        },
+        {
+          "instance": "matplotlib__matplotlib-24970",
+          "assistant_messages": 16,
+          "assistant_empty_text": 15,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 565601,
+              "completion_characters": 4867
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 609405,
+              "completion_characters": 11119
+            },
+            "full_message_json": {
+              "prompt_characters": 666674,
+              "completion_characters": 13881
+            }
+          }
+        },
+        {
+          "instance": "matplotlib__matplotlib-25287",
+          "assistant_messages": 23,
+          "assistant_empty_text": 22,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1406351,
+              "completion_characters": 5285
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1459981,
+              "completion_characters": 11080
+            },
+            "full_message_json": {
+              "prompt_characters": 1578363,
+              "completion_characters": 14931
+            }
+          }
+        },
+        {
+          "instance": "matplotlib__matplotlib-25960",
+          "assistant_messages": 52,
+          "assistant_empty_text": 52,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 6192441,
+              "completion_characters": 0
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 6661938,
+              "completion_characters": 20464
+            },
+            "full_message_json": {
+              "prompt_characters": 7305532,
+              "completion_characters": 29418
+            }
+          }
+        },
+        {
+          "instance": "mwaskom__seaborn-3069",
+          "assistant_messages": 86,
+          "assistant_empty_text": 85,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 17163064,
+              "completion_characters": 6823
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 17901809,
+              "completion_characters": 24716
+            },
+            "full_message_json": {
+              "prompt_characters": 19579435,
+              "completion_characters": 39123
+            }
+          }
+        },
+        {
+          "instance": "mwaskom__seaborn-3187",
+          "assistant_messages": 49,
+          "assistant_empty_text": 48,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 8772559,
+              "completion_characters": 7431
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 9025888,
+              "completion_characters": 18673
+            },
+            "full_message_json": {
+              "prompt_characters": 9694563,
+              "completion_characters": 26894
+            }
+          }
+        },
+        {
+          "instance": "pallets__flask-5014",
+          "assistant_messages": 44,
+          "assistant_empty_text": 43,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 5362582,
+              "completion_characters": 4698
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 5482738,
+              "completion_characters": 11855
+            },
+            "full_message_json": {
+              "prompt_characters": 5935814,
+              "completion_characters": 19138
+            }
+          }
+        },
+        {
+          "instance": "psf__requests-1142",
+          "assistant_messages": 24,
+          "assistant_empty_text": 23,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2358387,
+              "completion_characters": 6149
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2412484,
+              "completion_characters": 11349
+            },
+            "full_message_json": {
+              "prompt_characters": 2547437,
+              "completion_characters": 15359
+            }
+          }
+        },
+        {
+          "instance": "psf__requests-2931",
+          "assistant_messages": 26,
+          "assistant_empty_text": 25,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1942035,
+              "completion_characters": 4978
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2041801,
+              "completion_characters": 16934
+            },
+            "full_message_json": {
+              "prompt_characters": 2197576,
+              "completion_characters": 21399
+            }
+          }
+        },
+        {
+          "instance": "psf__requests-6028",
+          "assistant_messages": 38,
+          "assistant_empty_text": 37,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 3675628,
+              "completion_characters": 7571
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 3852677,
+              "completion_characters": 18078
+            },
+            "full_message_json": {
+              "prompt_characters": 4151700,
+              "completion_characters": 24585
+            }
+          }
+        },
+        {
+          "instance": "pydata__xarray-2905",
+          "assistant_messages": 22,
+          "assistant_empty_text": 21,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1734051,
+              "completion_characters": 5661
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1790999,
+              "completion_characters": 10269
+            },
+            "full_message_json": {
+              "prompt_characters": 1909908,
+              "completion_characters": 13948
+            }
+          }
+        },
+        {
+          "instance": "pydata__xarray-3095",
+          "assistant_messages": 24,
+          "assistant_empty_text": 23,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1971317,
+              "completion_characters": 3787
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1993516,
+              "completion_characters": 6359
+            },
+            "full_message_json": {
+              "prompt_characters": 2133394,
+              "completion_characters": 10235
+            }
+          }
+        },
+        {
+          "instance": "pydata__xarray-3151",
+          "assistant_messages": 16,
+          "assistant_empty_text": 16,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1123442,
+              "completion_characters": 0
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1147152,
+              "completion_characters": 3705
+            },
+            "full_message_json": {
+              "prompt_characters": 1207382,
+              "completion_characters": 6371
+            }
+          }
+        },
+        {
+          "instance": "pydata__xarray-4075",
+          "assistant_messages": 19,
+          "assistant_empty_text": 19,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 803011,
+              "completion_characters": 0
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 819563,
+              "completion_characters": 2275
+            },
+            "full_message_json": {
+              "prompt_characters": 905827,
+              "completion_characters": 5385
+            }
+          }
+        },
+        {
+          "instance": "pydata__xarray-4094",
+          "assistant_messages": 24,
+          "assistant_empty_text": 23,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1842813,
+              "completion_characters": 4934
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1888781,
+              "completion_characters": 9530
+            },
+            "full_message_json": {
+              "prompt_characters": 2030539,
+              "completion_characters": 13496
+            }
+          }
+        },
+        {
+          "instance": "pydata__xarray-6461",
+          "assistant_messages": 46,
+          "assistant_empty_text": 45,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 4630641,
+              "completion_characters": 5164
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 4757035,
+              "completion_characters": 14855
+            },
+            "full_message_json": {
+              "prompt_characters": 5231731,
+              "completion_characters": 22540
+            }
+          }
+        },
+        {
+          "instance": "pydata__xarray-6938",
+          "assistant_messages": 33,
+          "assistant_empty_text": 32,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 3222478,
+              "completion_characters": 4435
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 3293250,
+              "completion_characters": 10186
+            },
+            "full_message_json": {
+              "prompt_characters": 3538912,
+              "completion_characters": 15615
+            }
+          }
+        },
+        {
+          "instance": "pydata__xarray-7393",
+          "assistant_messages": 38,
+          "assistant_empty_text": 37,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 4154713,
+              "completion_characters": 5391
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 4257146,
+              "completion_characters": 13935
+            },
+            "full_message_json": {
+              "prompt_characters": 4629986,
+              "completion_characters": 20216
+            }
+          }
+        },
+        {
+          "instance": "pylint-dev__pylint-4970",
+          "assistant_messages": 57,
+          "assistant_empty_text": 56,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 6294636,
+              "completion_characters": 5723
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 6550621,
+              "completion_characters": 15572
+            },
+            "full_message_json": {
+              "prompt_characters": 7246594,
+              "completion_characters": 25074
+            }
+          }
+        },
+        {
+          "instance": "pylint-dev__pylint-6903",
+          "assistant_messages": 26,
+          "assistant_empty_text": 25,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1596822,
+              "completion_characters": 4820
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1645945,
+              "completion_characters": 9664
+            },
+            "full_message_json": {
+              "prompt_characters": 1775899,
+              "completion_characters": 13981
+            }
+          }
+        },
+        {
+          "instance": "pylint-dev__pylint-7277",
+          "assistant_messages": 48,
+          "assistant_empty_text": 47,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 5371783,
+              "completion_characters": 7317
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 5660487,
+              "completion_characters": 23168
+            },
+            "full_message_json": {
+              "prompt_characters": 6144420,
+              "completion_characters": 31673
+            }
+          }
+        },
+        {
+          "instance": "pylint-dev__pylint-8898",
+          "assistant_messages": 42,
+          "assistant_empty_text": 41,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 3558964,
+              "completion_characters": 6174
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 3740082,
+              "completion_characters": 14119
+            },
+            "full_message_json": {
+              "prompt_characters": 4143486,
+              "completion_characters": 21140
+            }
+          }
+        },
+        {
+          "instance": "pytest-dev__pytest-10051",
+          "assistant_messages": 40,
+          "assistant_empty_text": 40,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 3009184,
+              "completion_characters": 0
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 3204566,
+              "completion_characters": 12635
+            },
+            "full_message_json": {
+              "prompt_characters": 3531972,
+              "completion_characters": 19531
+            }
+          }
+        },
+        {
+          "instance": "pytest-dev__pytest-10081",
+          "assistant_messages": 23,
+          "assistant_empty_text": 22,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1259400,
+              "completion_characters": 3809
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1290871,
+              "completion_characters": 7269
+            },
+            "full_message_json": {
+              "prompt_characters": 1417837,
+              "completion_characters": 11044
+            }
+          }
+        },
+        {
+          "instance": "pytest-dev__pytest-6197",
+          "assistant_messages": 34,
+          "assistant_empty_text": 33,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 3107441,
+              "completion_characters": 5393
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 3207938,
+              "completion_characters": 11149
+            },
+            "full_message_json": {
+              "prompt_characters": 3505936,
+              "completion_characters": 16813
+            }
+          }
+        },
+        {
+          "instance": "pytest-dev__pytest-7324",
+          "assistant_messages": 40,
+          "assistant_empty_text": 39,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1862296,
+              "completion_characters": 5750
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2073045,
+              "completion_characters": 18733
+            },
+            "full_message_json": {
+              "prompt_characters": 2370875,
+              "completion_characters": 25950
+            }
+          }
+        },
+        {
+          "instance": "pytest-dev__pytest-7432",
+          "assistant_messages": 62,
+          "assistant_empty_text": 61,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 6286061,
+              "completion_characters": 5206
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 7047851,
+              "completion_characters": 29916
+            },
+            "full_message_json": {
+              "prompt_characters": 7908165,
+              "completion_characters": 40575
+            }
+          }
+        },
+        {
+          "instance": "pytest-dev__pytest-7571",
+          "assistant_messages": 20,
+          "assistant_empty_text": 20,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1096983,
+              "completion_characters": 0
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1146302,
+              "completion_characters": 6352
+            },
+            "full_message_json": {
+              "prompt_characters": 1246378,
+              "completion_characters": 9739
+            }
+          }
+        },
+        {
+          "instance": "pytest-dev__pytest-7982",
+          "assistant_messages": 32,
+          "assistant_empty_text": 31,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1551018,
+              "completion_characters": 4311
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1606029,
+              "completion_characters": 8042
+            },
+            "full_message_json": {
+              "prompt_characters": 1789943,
+              "completion_characters": 13266
+            }
+          }
+        },
+        {
+          "instance": "scikit-learn__scikit-learn-12682",
+          "assistant_messages": 35,
+          "assistant_empty_text": 34,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2624122,
+              "completion_characters": 5242
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2816562,
+              "completion_characters": 17361
+            },
+            "full_message_json": {
+              "prompt_characters": 3067328,
+              "completion_characters": 23289
+            }
+          }
+        },
+        {
+          "instance": "scikit-learn__scikit-learn-12973",
+          "assistant_messages": 20,
+          "assistant_empty_text": 19,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1558026,
+              "completion_characters": 4693
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1621759,
+              "completion_characters": 10799
+            },
+            "full_message_json": {
+              "prompt_characters": 1717547,
+              "completion_characters": 14159
+            }
+          }
+        },
+        {
+          "instance": "scikit-learn__scikit-learn-13439",
+          "assistant_messages": 22,
+          "assistant_empty_text": 21,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 942435,
+              "completion_characters": 2926
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1050682,
+              "completion_characters": 12601
+            },
+            "full_message_json": {
+              "prompt_characters": 1151984,
+              "completion_characters": 16450
+            }
+          }
+        },
+        {
+          "instance": "scikit-learn__scikit-learn-14141",
+          "assistant_messages": 14,
+          "assistant_empty_text": 13,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 469172,
+              "completion_characters": 3294
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 479076,
+              "completion_characters": 4915
+            },
+            "full_message_json": {
+              "prompt_characters": 517628,
+              "completion_characters": 7294
+            }
+          }
+        },
+        {
+          "instance": "scikit-learn__scikit-learn-14496",
+          "assistant_messages": 18,
+          "assistant_empty_text": 17,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 951541,
+              "completion_characters": 3861
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 976903,
+              "completion_characters": 6972
+            },
+            "full_message_json": {
+              "prompt_characters": 1050546,
+              "completion_characters": 9926
+            }
+          }
+        },
+        {
+          "instance": "scikit-learn__scikit-learn-25747",
+          "assistant_messages": 19,
+          "assistant_empty_text": 18,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1541341,
+              "completion_characters": 5654
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1580980,
+              "completion_characters": 12010
+            },
+            "full_message_json": {
+              "prompt_characters": 1694568,
+              "completion_characters": 15303
+            }
+          }
+        },
+        {
+          "instance": "scikit-learn__scikit-learn-25931",
+          "assistant_messages": 19,
+          "assistant_empty_text": 18,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 946280,
+              "completion_characters": 4737
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 978771,
+              "completion_characters": 9929
+            },
+            "full_message_json": {
+              "prompt_characters": 1062929,
+              "completion_characters": 13107
+            }
+          }
+        },
+        {
+          "instance": "scikit-learn__scikit-learn-26323",
+          "assistant_messages": 29,
+          "assistant_empty_text": 28,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2574283,
+              "completion_characters": 7498
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2641020,
+              "completion_characters": 15211
+            },
+            "full_message_json": {
+              "prompt_characters": 2851263,
+              "completion_characters": 20163
+            }
+          }
+        },
+        {
+          "instance": "sphinx-doc__sphinx-10323",
+          "assistant_messages": 21,
+          "assistant_empty_text": 20,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1320701,
+              "completion_characters": 4952
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1368717,
+              "completion_characters": 9207
+            },
+            "full_message_json": {
+              "prompt_characters": 1463934,
+              "completion_characters": 12648
+            }
+          }
+        },
+        {
+          "instance": "sphinx-doc__sphinx-7748",
+          "assistant_messages": 55,
+          "assistant_empty_text": 54,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 7404959,
+              "completion_characters": 7112
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 7819576,
+              "completion_characters": 20859
+            },
+            "full_message_json": {
+              "prompt_characters": 8490866,
+              "completion_characters": 30232
+            }
+          }
+        },
+        {
+          "instance": "sphinx-doc__sphinx-7889",
+          "assistant_messages": 17,
+          "assistant_empty_text": 16,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1087853,
+              "completion_characters": 4846
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1110447,
+              "completion_characters": 7875
+            },
+            "full_message_json": {
+              "prompt_characters": 1188727,
+              "completion_characters": 10709
+            }
+          }
+        },
+        {
+          "instance": "sphinx-doc__sphinx-8459",
+          "assistant_messages": 41,
+          "assistant_empty_text": 40,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 5317161,
+              "completion_characters": 4874
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 5494759,
+              "completion_characters": 17352
+            },
+            "full_message_json": {
+              "prompt_characters": 5959974,
+              "completion_characters": 24099
+            }
+          }
+        },
+        {
+          "instance": "sphinx-doc__sphinx-8621",
+          "assistant_messages": 32,
+          "assistant_empty_text": 31,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2334177,
+              "completion_characters": 7390
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2425842,
+              "completion_characters": 15038
+            },
+            "full_message_json": {
+              "prompt_characters": 2666307,
+              "completion_characters": 20481
+            }
+          }
+        },
+        {
+          "instance": "sphinx-doc__sphinx-9281",
+          "assistant_messages": 32,
+          "assistant_empty_text": 31,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2404034,
+              "completion_characters": 4723
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2485859,
+              "completion_characters": 11918
+            },
+            "full_message_json": {
+              "prompt_characters": 2714019,
+              "completion_characters": 17396
+            }
+          }
+        },
+        {
+          "instance": "sphinx-doc__sphinx-9367",
+          "assistant_messages": 13,
+          "assistant_empty_text": 11,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 687807,
+              "completion_characters": 3772
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 696784,
+              "completion_characters": 5389
+            },
+            "full_message_json": {
+              "prompt_characters": 736263,
+              "completion_characters": 7620
+            }
+          }
+        },
+        {
+          "instance": "sympy__sympy-11618",
+          "assistant_messages": 11,
+          "assistant_empty_text": 10,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 331119,
+              "completion_characters": 4329
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 338260,
+              "completion_characters": 5746
+            },
+            "full_message_json": {
+              "prompt_characters": 369875,
+              "completion_characters": 7527
+            }
+          }
+        },
+        {
+          "instance": "sympy__sympy-13852",
+          "assistant_messages": 31,
+          "assistant_empty_text": 30,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2774330,
+              "completion_characters": 4179
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2840346,
+              "completion_characters": 9316
+            },
+            "full_message_json": {
+              "prompt_characters": 3042611,
+              "completion_characters": 14448
+            }
+          }
+        },
+        {
+          "instance": "sympy__sympy-14711",
+          "assistant_messages": 16,
+          "assistant_empty_text": 15,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 643175,
+              "completion_characters": 3878
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 662455,
+              "completion_characters": 6593
+            },
+            "full_message_json": {
+              "prompt_characters": 718688,
+              "completion_characters": 9259
+            }
+          }
+        },
+        {
+          "instance": "sympy__sympy-15345",
+          "assistant_messages": 37,
+          "assistant_empty_text": 36,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 2360576,
+              "completion_characters": 5174
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 2503307,
+              "completion_characters": 12052
+            },
+            "full_message_json": {
+              "prompt_characters": 2782983,
+              "completion_characters": 18230
+            }
+          }
+        },
+        {
+          "instance": "sympy__sympy-15349",
+          "assistant_messages": 18,
+          "assistant_empty_text": 17,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 814142,
+              "completion_characters": 4541
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 841541,
+              "completion_characters": 7758
+            },
+            "full_message_json": {
+              "prompt_characters": 918024,
+              "completion_characters": 10723
+            }
+          }
+        },
+        {
+          "instance": "sympy__sympy-16450",
+          "assistant_messages": 22,
+          "assistant_empty_text": 21,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 923328,
+              "completion_characters": 4663
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 961930,
+              "completion_characters": 8936
+            },
+            "full_message_json": {
+              "prompt_characters": 1059297,
+              "completion_characters": 12585
+            }
+          }
+        },
+        {
+          "instance": "sympy__sympy-17318",
+          "assistant_messages": 30,
+          "assistant_empty_text": 29,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1568671,
+              "completion_characters": 4525
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1633580,
+              "completion_characters": 9093
+            },
+            "full_message_json": {
+              "prompt_characters": 1810653,
+              "completion_characters": 14022
+            }
+          }
+        },
+        {
+          "instance": "sympy__sympy-19040",
+          "assistant_messages": 70,
+          "assistant_empty_text": 69,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 6505081,
+              "completion_characters": 6194
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 7003775,
+              "completion_characters": 29258
+            },
+            "full_message_json": {
+              "prompt_characters": 7989570,
+              "completion_characters": 41201
+            }
+          }
+        },
+        {
+          "instance": "sympy__sympy-19346",
+          "assistant_messages": 27,
+          "assistant_empty_text": 26,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1722525,
+              "completion_characters": 4334
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1764949,
+              "completion_characters": 8070
+            },
+            "full_message_json": {
+              "prompt_characters": 1932721,
+              "completion_characters": 12564
+            }
+          }
+        },
+        {
+          "instance": "sympy__sympy-20438",
+          "assistant_messages": 39,
+          "assistant_empty_text": 38,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 4372563,
+              "completion_characters": 6952
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 4550426,
+              "completion_characters": 17383
+            },
+            "full_message_json": {
+              "prompt_characters": 4942435,
+              "completion_characters": 23991
+            }
+          }
+        },
+        {
+          "instance": "sympy__sympy-21379",
+          "assistant_messages": 26,
+          "assistant_empty_text": 25,
+          "methods": {
+            "text_only": {
+              "prompt_characters": 1370787,
+              "completion_characters": 5201
+            },
+            "text_plus_tool_functions": {
+              "prompt_characters": 1478318,
+              "completion_characters": 14870
+            },
+            "full_message_json": {
+              "prompt_characters": 1632334,
+              "completion_characters": 19412
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+ "model": "qwen",
+ "agent": "acr",
+ "resolved_ids": [
+  "astropy__astropy-12907",
+  "django__django-10914",
+  "django__django-11066",
+  "django__django-11099",
+  "django__django-13670",
+  "django__django-15103",
+  "pallets__flask-5014",
+  "psf__requests-1142",
+  "pydata__xarray-3151",
+  "pydata__xarray-4094",
+  "pylint-dev__pylint-6903",
+  "pylint-dev__pylint-7277",
+  "pylint-dev__pylint-8898",
+  "pytest-dev__pytest-7982",
+  "scikit-learn__scikit-learn-14141",
+  "scikit-learn__scikit-learn-26323",
+  "sphinx-doc__sphinx-9367",
+  "sympy__sympy-11618",
+  "sympy__sympy-19346"
+ ],
+ "n_resolved_100": 19,
+ "graded": 100
+}

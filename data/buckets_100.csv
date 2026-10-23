@@ -1,0 +1,10 @@
+model,bucket,n,share
+qwen,B1 interface,16,0.047
+qwen,B2 capability-ceiling,119,0.351
+qwen,B3 addressable-pairing,204,0.602
+glm,B1 interface,47,0.132
+glm,B2 capability-ceiling,202,0.567
+glm,B3 addressable-pairing,107,0.301
+devstral,B1 interface,19,0.047
+devstral,B2 capability-ceiling,206,0.509
+devstral,B3 addressable-pairing,180,0.444

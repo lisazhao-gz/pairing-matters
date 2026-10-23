@@ -1,0 +1,34 @@
+{
+ "protocol": "uniform dual-model review of all 1,100 unsuccessful study runs",
+ "rater_a": "claude-sonnet-5",
+ "rater_b": "claude-haiku-4-5-20251001",
+ "adjudicator": "claude-sonnet-5",
+ "model_identity_basis": "provider-returned message.model identifiers in the execution transcripts",
+ "reviewer_runner": "Claude Code 2.1.227",
+ "basis": "the shipped rating pairs in audit_records.csv: independent blind ratings after evidence enrichment of abstentions, before adjudication",
+ "exact_agreement": {
+  "agree": 784,
+  "pairs": 1100,
+  "rate": 0.713
+ },
+ "cohen_kappa": 0.600,
+ "cohen_kappa_details": {
+  "weighting": "unweighted",
+  "category_order": [1, 2, 3, 4, 5],
+  "rater_a_counts": [90, 377, 129, 142, 362],
+  "rater_b_counts": [33, 387, 157, 78, 445],
+  "expected_agreement": 0.282056198347,
+  "calculated_value": 0.599867389883,
+  "formula": "(observed_agreement - expected_agreement) / (1 - expected_agreement)",
+  "expected_agreement_basis": "sum of the products of the two raters' separate category proportions",
+  "reference_doi": "10.1177/001316446002000104"
+ },
+ "disagreements_adjudicated": 316,
+ "abstentions_resolved_via_enrichment_prior_to_this_measurement": 31,
+ "spot_check": {
+  "agreed_rows_checked": 48,
+  "overturned": 1
+ },
+ "sampling": "two stratified random batches under byte-identical frozen instructions (seeds 20260920, 20260921), together covering all 1,100 rows",
+ "initial_rating_completions_before_agreement": 1
+}

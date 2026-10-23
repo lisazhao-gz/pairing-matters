@@ -1,0 +1,32 @@
+model: served-model
+# Token-based cap policy (2026-07-28): wall clock is a hang-catcher; the proxy's
+# --run-token-budget 262144 is the real per-instance limiter. Sweep must pass --timeout 14400.
+timeout_s: 1800
+# mini-swe-agent (the maintained successor to SWE-agent). VALIDATED on
+# Qwen3-Coder-Next: bash/text-based control loop (no tool-call schema), runs in
+# the LOCAL environment (no Docker -> fits RunPod), edits the checkout directly.
+# It produced a correct flask-5014 patch where the tool-schema agents (openhands,
+# opencode) could not — Qwen drives a bash REPL far more reliably than JSON tools.
+#
+# Install: uv pip install mini-swe-agent into the bench venv (provides `mini`).
+# The adapter sets MSWEA_COST_TRACKING=ignore_errors (local model isn't in
+# litellm's price registry) and MSWEA_MODEL_NAME/MSWEA_CONFIGURED to skip the
+# first-run interactive wizard. Do NOT pass `-c` (it replaces the default config).
+#
+# CAVEAT: mini accumulates full bash history in-context, so long tasks can exceed
+# a 32k context. Raise vLLM --max-model-len for headroom on multi-step instances.
+env:
+  MINI_BIN: /opt/agents/bin/mini-python/bin/mini
+  # step_limit=60 truncated mini BELOW its ~76-step convergence point at 131072 ctx
+  # (empty patches: it explores but never edits). 150 gives room to converge AND edit.
+  # Validated 2026-06-27: flask 0->patch, full 10-set apply 9/10, resolve 9/10. Pairs
+  # with the base.py stdin=DEVNULL fix (mini's InteractiveAgent prompts "New step limit:"
+  # at the cap and hangs to the timeout when stdin is a tty).
+  MINI_STEP_LIMIT: "150"
+  # 2026-07-10 (docs/MINI_SWE_BEHAVIOR.md): the adapter now passes --exit-immediately —
+  # mini's finish prompt aborted the submit ceremony in 100% of headless runs (6 empties
+  # were post-verify git-hygiene erasing the tree inside that abort window). Serve Qwen at
+  # --max-model-len 262144 (launcher updated): mini's full-history replay overflowed 131k
+  # on django-15103. RE-RUN OBLIGATION before quoting Phase-A mini Gate-1 numbers: the 6
+  # abort-empties + django-15103 (ideally the whole cell) with these fixes;
+  # expected +3-6 resolved (~23 -> 26-29/50).

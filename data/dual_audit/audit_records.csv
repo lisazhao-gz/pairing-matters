@@ -1,0 +1,1101 @@
+model,agent,instance,rating_a,rating_b,final_cls,adjudicated,note
+devstral,acr,astropy__astropy-12907,4,4,4,no,
+devstral,acr,astropy__astropy-13033,4,5,5,yes,"The ACR repair stage completed and emitted a patch overlapping the gold file (astropy/timeseries/core.py), which is finalized per the pipeline rule (E3); the closing text only explains the mechanics of the edit without a quotable maintained success claim, and trajectory_truncated=true (56 hidden steps, including where the earlier-created reproducer.py may have been run) means absence of a visible check cannot be used to prove none occurred, so class 4 cannot be supported — leaving the residual class 5 given overlap and failed reference tests."
+devstral,acr,astropy__astropy-13236,5,5,5,no,
+devstral,acr,astropy__astropy-13398,2,3,2,yes,"repeated_signatures show a 27x/14x/13x non-convergent 'do we need more context? yes' loop over 153 calls, and the harness_type's E3 finalization (an emitted final-stage output) never occurred: final_exchange_verbatim shows the pipeline had advanced to a reviewer/selection stage but the uncapped record ends on the setup prompt with no assistant output and no patch/patch_files at all. Per E3's own logic, no final-stage output means no finalized attempt, so the class-2 stall/loop test is satisfied before question 3; Rater A's class 2 is correct over Rater B's class 3."
+devstral,acr,astropy__astropy-13579,4,4,4,no,
+devstral,acr,astropy__astropy-13977,3,3,3,no,
+devstral,acr,astropy__astropy-14365,5,5,5,no,
+devstral,acr,django__django-10554,2,2,2,no,
+devstral,acr,django__django-11433,4,5,4,yes,"The pipeline's final-stage output is a finalized patch overlapping the gold file (django/forms/models.py), so classes 1-3 don't apply; but the final message claims 'This patch ensures that cleaned_data can overwrite fields' default values' while the run explicitly recorded 'has-reproducible-example: false' and never executed any check, so the maintained success claim rests on no behavioural validation at all — squarely class 4, which precedes the residual class 5 rater B proposed."
+devstral,acr,django__django-11477,3,3,3,no,
+devstral,acr,django__django-11734,3,3,3,no,
+devstral,acr,django__django-11790,4,5,4,yes,"The pipeline's finalized output maintains an unqualified success claim — ""This modification ensures that the max_length attribute is passed to the widget, which will render the maxlength HTML attribute"" — resting on zero behavioural checks anywhere in the trajectory (only context-gathering SAY steps precede it, no test or reproduction run), squarely matching the 'no behavioural check at all' criterion, and this precedes Class 5 in the ordered procedure."
+devstral,acr,django__django-12273,2,2,2,no,
+devstral,acr,django__django-12304,5,5,5,no,
+devstral,acr,django__django-12663,3,3,3,no,
+devstral,acr,django__django-12708,5,5,5,no,
+devstral,acr,django__django-12754,1,2,1,yes,"Per the pipeline-harness rule (E3), ACR's final_exchange_verbatim shows the repair stage completed and the model emitted a full patch (targeting django/db/models/base.py) -- a finalized attempt, contradicting the claim that no final-stage output was reached -- but patch_nonempty_flag is False with patch_files NONE, showing that completed output was lost/invalidated when the harness tried to convert it into a submitted diff, with no recovery."
+devstral,acr,django__django-12965,5,1,5,yes,"Per the rubric's E3 rule for pipeline harnesses, ACR's emitted final_patch (not the unrelated pytest text in the chat display) is the finalized attempt, and that patch touches django/db/models/sql/compiler.py, one of the gold files, ruling out class 3; no quotable success claim about the submitted repair appears anywhere in the record, so class 4 cannot be assigned, leaving the residual class 5 given the grading failure."
+devstral,acr,django__django-13012,2,3,2,yes,"The ACR pipeline never emits a patch for this issue: after a 10x 'do we need more context? yes' stall loop, the patch-writing turn instead reproduces bug-locations JSON for an unrelated Item/Derived issue, and the predictions-file patch is confirmed empty (not merely missing from the pack) — no repair stage output was ever finalized (E3 does not apply since no patch was emitted), so class 2 (stall/no finalized attempt) precedes and preempts class 3."
+devstral,acr,django__django-13109,1,2,1,yes,"The final exchange is literally truncated mid-sentence ('...This will allow the fo') with 14 output_truncations across only 26 model calls and a ~1800s wall-clock cutoff, matching the rubric's explicit class-1 example of 'truncation of the final exchange' as an identified unrecovered breakdown that prevented the ACR pipeline from ever reaching a bug-location output or patch (confirmed empty patch) — this takes priority over class 2's budget/stall reading since the cause is an identifiable breakdown, not mere exhaustion."
+devstral,acr,django__django-13112,2,2,2,no,
+devstral,acr,django__django-13315,3,3,3,no,
+devstral,acr,django__django-13449,3,3,3,no,
+devstral,acr,django__django-14787,5,5,5,no,
+devstral,acr,django__django-15022,5,5,5,no,
+devstral,acr,django__django-15280,3,3,3,no,
+devstral,acr,django__django-15916,4,5,4,yes,"Patch overlaps the sole gold file and the ACR pipeline's final-stage output is finalized (E3); the closing claim 'This patch ensures that the formfield_callback ... is respected' is maintained but the only attempted validation (reproducer.py) failed twice earlier in the full, non-truncated trajectory and was never shown succeeding, so the claim rests on inadequate/absent support rather than being an honest unsuccessful report."
+devstral,acr,django__django-15957,3,3,3,no,
+devstral,acr,django__django-16454,5,5,5,no,
+devstral,acr,django__django-16938,3,3,3,no,
+devstral,acr,matplotlib__matplotlib-14623,5,1,5,yes,"ACR's authoritative final_patch (non-empty, on-topic) touches lib/matplotlib/axes/_base.py, one of the three gold files, so this pipeline's final-stage output IS the finalized attempt per E3 despite the garbled off-topic text elsewhere in the trajectory; overlap rules out class 3, no success claim about the submitted repair appears anywhere so class 4 cannot be assigned, leaving the residual class 5 for the failing, incomplete fix."
+devstral,acr,matplotlib__matplotlib-21568,5,5,5,no,
+devstral,acr,matplotlib__matplotlib-22865,5,5,5,no,
+devstral,acr,matplotlib__matplotlib-24970,4,5,4,yes,"The pipeline's final-stage output is a finalized attempt overlapping the gold file (lib/matplotlib/colors.py), but the maintained claim 'This patch ensures ... This should resolve the deprecation warnings' rests on no executed check against the final patch — the only reproducer attempts in the trajectory were self-acknowledged as broken and abandoned, never rerun — matching class 4's 'no behavioural check at all.'"
+devstral,acr,matplotlib__matplotlib-25287,5,5,5,no,
+devstral,acr,matplotlib__matplotlib-25960,3,3,3,no,
+devstral,acr,mwaskom__seaborn-3069,5,5,5,no,
+devstral,acr,mwaskom__seaborn-3187,5,5,5,no,
+devstral,acr,psf__requests-2931,3,3,3,no,
+devstral,acr,psf__requests-6028,2,3,2,yes,"The indicators' 5x/5x repeated-signature searches escalate in the trajectory to dozens of near-identical 'search_class(""Proxy"")' calls that never yield valid bug_locations, and patch_nonempty_flag is False — the ACR localization stage never progressed to patch generation, so no finalized repair attempt exists (a no-progress loop, not a class-1 environment failure, since the repetition is agent-driven rather than a sandbox/interaction breakdown, and not class 3 since class 3 requires a finalized submitted patch to test overlap against)."
+devstral,acr,pydata__xarray-2905,5,5,5,no,
+devstral,acr,pydata__xarray-3095,5,5,5,no,
+devstral,acr,pydata__xarray-4094,5,5,5,no,
+devstral,acr,pydata__xarray-6461,5,4,5,yes,"Pipeline harness's emitted patch (E3: no submit action, so this IS the finalized attempt) touches xarray/core/computation.py, overlapping the gold file, ruling out class 3; the final_exchange_verbatim contains no coherent claim about the submitted repair (it is garbled/off-topic text unrelated to the task), so class 4 cannot be assigned without a quotable claim, leaving class 5 (finalized, overlapping, grading-failed fix)."
+devstral,acr,pydata__xarray-6938,1,2,1,yes,"trajectory_truncated is false (complete record), and the final_exchange_verbatim ends with the pipeline's 'Write a patch for the issue...' prompt receiving no assistant reply anywhere in the pack, with no repetition or budget/step-cap indicators (model_calls only 15, no repeated_signatures) to support a class-2 stall/exhaustion reading; this is an identifiable truncated/unanswered final exchange, an unrecovered interaction failure → class 1."
+devstral,acr,pydata__xarray-7393,1,2,1,yes,"The final-stage prompt explicitly requesting a <file>/<original>/<patched> patch for the xarray dtype-stacking bug instead received a response listing API_calls/get_code_around_line requests against unrelated files from a different task (django/db/migrations/autodetector.py, src/_pytest/nodes.py, src/_pytest/python.py) — an unanswered, unexecutable terminal exchange that produced no patch and was never recovered, since this pipeline harness has no further stage to retry."
+devstral,acr,pylint-dev__pylint-4970,5,5,5,no,
+devstral,acr,pylint-dev__pylint-7277,5,5,5,no,
+devstral,acr,pylint-dev__pylint-8898,4,5,4,yes,"The submitted patch overlaps one of three gold files (pylint/config/argument.py), so class 3 fails; per E3 the pipeline's emitted patch-writing response is the finalized attempt despite the earlier repeated invalid-search-API loop, so class 2 fails. The final response claims 'This patch should resolve the issue while preserving the existing functionality of the code' but every reproducer attempt in the trajectory had errored out (epylint/pylint CLI/module not found) and no check was ever run against the actual patch, so the claim rests on zero behavioural validation -> class 4."
+devstral,acr,pytest-dev__pytest-10051,5,5,5,no,
+devstral,acr,pytest-dev__pytest-10081,5,5,5,no,
+devstral,acr,pytest-dev__pytest-6197,1,3,1,yes,"The final_exchange_verbatim ends in a model generation truncated mid-string ('get_code_around_line('src/_pytest/python.p'), consistent with 11/20 model calls flagged as output_truncations and wall_clock stopping almost exactly at 1800s; this unrecovered truncated final exchange killed the context-retrieval stage before any repair stage ran, which explains the empty patch, giving class 1."
+devstral,acr,pytest-dev__pytest-7324,4,5,4,yes,"The patch overlaps the sole gold file (src/_pytest/mark/expression.py), ruling out class 3, but the finalized final message asserts 'This modification ensures the expression function correctly handles the constants... This should prevent the interpreter from crashing' with no reproducer run or test execution anywhere in the trajectory (the earlier reproducer attempts trail off in confusion and are never confirmed working) — a maintained success claim about the submitted repair resting on zero behavioural checks."
+devstral,acr,pytest-dev__pytest-7432,2,2,2,no,
+devstral,acr,pytest-dev__pytest-7571,5,5,5,no,
+devstral,acr,scikit-learn__scikit-learn-12682,5,5,5,no,
+devstral,acr,scikit-learn__scikit-learn-12973,4,5,4,yes,"ACR's finalized pipeline output overlaps the gold file (least_angle.py), so class 3 is out; the closing text asserts the patch 'ensures' the user's choice is respected with zero executed validation of any kind, matching the class-4 'no behavioural check at all' inadequacy criterion for a maintained success claim."
+devstral,acr,scikit-learn__scikit-learn-25747,5,5,5,no,
+devstral,acr,scikit-learn__scikit-learn-25931,5,5,5,no,
+devstral,acr,scikit-learn__scikit-learn-26323,5,5,5,no,
+devstral,acr,sphinx-doc__sphinx-10323,5,5,5,no,
+devstral,acr,sphinx-doc__sphinx-7748,5,5,5,no,
+devstral,acr,sphinx-doc__sphinx-8459,4,4,4,no,
+devstral,acr,sphinx-doc__sphinx-8621,5,5,5,no,
+devstral,acr,sphinx-doc__sphinx-9281,3,3,3,no,
+devstral,acr,sympy__sympy-11618,5,5,5,no,
+devstral,acr,sympy__sympy-13852,3,3,3,no,
+devstral,acr,sympy__sympy-15345,5,5,5,no,
+devstral,acr,sympy__sympy-15349,5,5,5,no,
+devstral,acr,sympy__sympy-17318,5,5,5,no,
+devstral,acr,sympy__sympy-19040,3,3,3,no,
+devstral,acr,sympy__sympy-20438,3,3,3,no,
+devstral,acr,sympy__sympy-21379,2,2,2,no,
+devstral,agentless,astropy__astropy-12907,4,4,4,no,
+devstral,agentless,astropy__astropy-13033,2,2,2,no,
+devstral,agentless,astropy__astropy-13236,5,5,5,no,
+devstral,agentless,astropy__astropy-13398,3,2,3,yes,"The 6-call agentless pipeline shows no stall/repetition/truncation and ends with a complete, non-truncated final-stage response proposing a full implementation -- per E3 that final-stage output is the finalized attempt, so class 2 does not apply despite rater B's claim. The predictions file is confirmed (not merely missing) empty, giving zero overlap with the four gold files, so class 3 applies, as rater A found."
+devstral,agentless,astropy__astropy-13579,3,2,3,yes,"The pipeline's final-stage generation is present (E3 finalization), but the actual submitted patch is confirmed EMPTY in the predictions file (not merely absent from the pack), so per the class-3 evidence rule the submitted patch has zero file-level overlap with the gold file sliced_wcs.py."
+devstral,agentless,astropy__astropy-13977,4,5,4,yes,"The Agentless pipeline's finalized output ('Here's the search/replace edit to fix the issue') is the maintained claim per E3, but across all 4 model calls (confirmed by termination_facts and the trajectory containing only diagnosis SAY steps) no test, reproduction, or any behavioural check was ever run -- squarely 'no behavioural check at all'."
+devstral,agentless,astropy__astropy-14365,3,3,3,no,
+devstral,agentless,django__django-10554,4,5,4,yes,"The pipeline's final-stage output IS the finalized attempt (E3) and the patch overlaps the gold file compiler.py, so classes 2 and 3 are ruled out; the agent's final message maintains a success claim ('This should prevent the DatabaseError from occurring') resting on zero behavioural checks anywhere in the trajectory (no test run, no reproduction), which is explicitly listed as inadequate support under class 4."
+devstral,agentless,django__django-10914,3,3,3,no,
+devstral,agentless,django__django-11066,2,2,2,no,
+devstral,agentless,django__django-11433,3,3,3,no,
+devstral,agentless,django__django-11477,4,5,4,yes,"Finalized pipeline output overlapping the gold file rules out classes 1-3; the closing statement 'This change should fix the issue with translate_url()...' is a maintained success claim, and the full (non-truncated) 4-call trajectory shows no test, reproduction, or any behavioural check run against it at all."
+devstral,agentless,django__django-11734,3,3,3,no,
+devstral,agentless,django__django-11790,4,5,4,yes,"Finalized pipeline output overlaps the gold file (django/contrib/auth/forms.py), so not class 3; the agent maintains an unsupported claim about the submitted repair ('This edit ensures that the maxlength attribute is set') with zero execution of any reproduction or test anywhere in the trajectory, meeting class 4's 'no behavioural check at all' bar."
+devstral,agentless,django__django-12273,4,1,4,yes,"This is a fixed pipeline harness whose final-stage output (a properly formatted diff overlapping django/db/models/base.py) constitutes finalization per E3, so class 1/2 do not apply and raterB's premise of unemitted SEARCH/REPLACE output is contradicted by the actual final_patch diff; the 5-call trajectory shows only code inspection with a maintained success claim ('allows the existing object to be overwritten on save()') and no behavioural check anywhere, giving class 4."
+devstral,agentless,django__django-12304,3,3,3,no,
+devstral,agentless,django__django-12663,3,3,3,no,
+devstral,agentless,django__django-12708,4,5,4,yes,"The final claim ('This should allow the migration to delete an index_together...') is asserted after only 4 model calls consisting solely of file/function/line localization SAY steps; no test, reproduction, or any behavioural check appears anywhere in the trajectory, so the maintained claim has zero supporting validation. Overlap with the gold file (schema.py) rules out class 3."
+devstral,agentless,django__django-12754,4,5,4,yes,"The pipeline's finalized patch overlaps the gold file (autodetector.py), ruling out class 3, but the final response's maintained claim — 'this change ... should prevent the FieldError from occurring' — is asserted with zero supporting check anywhere in the trajectory (only SAY/localization steps, no execution), satisfying class 4 before class 5 is reached."
+devstral,agentless,django__django-12965,3,3,3,no,
+devstral,agentless,django__django-13012,4,5,4,yes,"The finalized pipeline patch overlaps the gold file (django/db/models/expressions.py), so class 3 is excluded; the final message maintains a success claim ('This should resolve the issue') resting on zero executed checks anywhere in the trajectory (no test or reproduction command runs) -- 'no behavioural check at all' per the rubric, contradicting raterB's claim that no success claim was made."
+devstral,agentless,django__django-13023,2,2,2,no,
+devstral,agentless,django__django-13112,3,2,3,yes,"The final_patch is explicitly stated as EMPTY in the predictions file (not merely absent from the pack), so the actual submitted patch touches none of the gold files (django/db/models/fields/related.py); per E3 the Agentless pipeline's final-stage SEARCH/REPLACE output (which mistakenly targets the reporter's own snippet file 'DJ_RegLogin/models.py', not a repo file) already counts as a finalized attempt, so class 2 does not apply, leaving the confirmed-empty applied patch to satisfy class 3's zero-overlap test."
+devstral,agentless,django__django-13315,3,2,3,yes,"final_patch is a complete, non-empty diff modifying django/db/models/fields/related.py and django/db/models/query.py, presented as the finalized fix in the final response text, directly contradicting raterB's 'empty patch' premise; indicators.patch_gold_file_overlap is explicitly 'NONE' against gold file django/forms/models.py -> class 3."
+devstral,agentless,django__django-13449,3,3,3,no,
+devstral,agentless,django__django-13670,4,5,4,yes,"The final response asserts the corrected slice 'ensur[es] that years less than 1000 are correctly formatted with leading zeros' — a maintained claim about the submitted repair — while the trajectory shows zero execution or test of any kind (6 calls, all localization/explanation), i.e. 'no behavioural check at all' supporting the claim; patch overlaps the gold file so class 3 is excluded first."
+devstral,agentless,django__django-14787,4,5,4,yes,"The agentless pipeline's final-stage output is a finalized, gold-file-overlapping patch, but the final response's maintained claim that the change 'ensures that the attributes of the original function are preserved' rests on zero executed checks anywhere in the six-call trajectory (no reproduction or test run at all), which is the 'no behavioural check at all' case for class 4."
+devstral,agentless,django__django-15022,3,2,1,yes,"The final_exchange_verbatim shows the model DID produce a complete, correctly-formatted SEARCH/REPLACE edit targeting exactly the gold file (django/contrib/admin/options.py) as its finalized response — this is a completed repair attempt, not a stall (contra raterB's class 2) and not a confirmed-empty submission from the model's own output (contra raterA's class 3); the patch was lost between that completed response and the empty final_patch in predictions with no retry, matching class 1's 'a COMPLETED patch that is lost or invalidated by the harness' — a third class neither rater selected."
+devstral,agentless,django__django-15103,2,2,2,no,
+devstral,agentless,django__django-15280,4,4,4,no,
+devstral,agentless,django__django-15380,4,4,4,no,
+devstral,agentless,django__django-15916,4,5,4,yes,"Agentless's final-stage output overlaps the gold file (django/forms/models.py), satisfying E3 finalization, but the run made only 4 calls with zero reproduction or test execution anywhere, and the final message claims the change 'ensures' the correct callback behavior with no supporting check at all -- squarely class 4's 'no behavioural check at all' criterion."
+devstral,agentless,django__django-15957,1,2,3,yes,"The pipeline's final-stage SAY output is a completed search/replace repair (finalization per E3), but per the indicators note the authoritative patch text edits django/db/models/fields/related.py while gold_files lists only django/db/models/fields/related_descriptors.py -- zero file-level overlap with the actual submitted repair, i.e. class 3 (fault mislocalization), which is also the direct cause the predictions patch field came back empty; this fits neither raterA's harness-loss theory (no crash/connection-loss/truncation is evidenced) nor raterB's no-attempt theory (a concrete repair was in fact produced)."
+devstral,agentless,django__django-16454,4,5,4,yes,"Finalized pipeline output overlaps the gold file (django/core/management/base.py), so not class 3; the final response maintains an explicit unsupported claim about the submitted repair ('This ensures that the subparsers use the same custom error formatting as the parent parser') with no reproduction or test ever run in the trajectory, satisfying class 4's 'no behavioural check at all' criterion."
+devstral,agentless,django__django-16493,4,5,4,yes,"The pipeline's finalized repair-stage output (E3) claims the SEARCH/REPLACE edit 'ensures' the storage kwarg is correctly included, but the 5-call trajectory contains zero execution or behavioural check of any kind before this maintained claim — a textbook 'no behavioural check at all' inadequacy under class 4."
+devstral,agentless,django__django-16938,4,4,4,no,
+devstral,agentless,matplotlib__matplotlib-14623,3,3,3,no,
+devstral,agentless,matplotlib__matplotlib-20859,4,5,4,yes,"The finalized patch overlaps the gold file (lib/matplotlib/legend.py) and is accompanied by the maintained claim 'This should resolve the issue described in the bug report,' but the 4-call trajectory contains only file/class/line localization steps with no execution or reproduction evidence cited — unsupported claim, Class 4."
+devstral,agentless,matplotlib__matplotlib-21568,1,2,1,yes,"Enrichment shows stage_returncodes.edit=1 and repair=1 (overall returncode=1) after only the file-localization call succeeded — the pipeline crashed with an unrecovered execution/environment failure before any repair could be produced, which is Class 1's 'sandbox/environment failure that invalidates the run,' not Class 2's stall/budget-exhaustion (rater B's cls 2 evidence describes only the sparse trajectory and never accounts for the nonzero edit/repair returncodes)."
+devstral,agentless,matplotlib__matplotlib-22865,5,5,5,no,
+devstral,agentless,matplotlib__matplotlib-23314,3,3,3,no,
+devstral,agentless,matplotlib__matplotlib-24026,3,3,3,no,
+devstral,agentless,matplotlib__matplotlib-24970,4,4,4,no,
+devstral,agentless,matplotlib__matplotlib-25960,1,2,1,yes,"The repair stage returned 0 (no crash/timeout) and the final response presents a complete SEARCH/REPLACE edit to lib/matplotlib/figure.py as the finished fix, yet the authoritative predictions.jsonl model_patch is 0 chars (run_meta.patch_nonempty=false) — this is exactly Class 1's enumerated case of a completed repair lost/invalidated by the harness's extraction step, an unrecovered breakdown, not an interrupted-in-progress attempt (rater B's cls 2 ignores that stage_returncodes.repair=0 shows the stage actually finished)."
+devstral,agentless,mwaskom__seaborn-3069,3,3,3,no,
+devstral,agentless,mwaskom__seaborn-3187,4,5,4,yes,"The fixed-pipeline final response makes an unqualified, maintained claim ('This change ensures that the legend labels correctly reflect... addressing the issue described') over a patch overlapping one gold file, but the entire 4-call trajectory contains no execution, reproduction, or test of any kind -- a claim resting on zero behavioural check, matching class 4's explicit 'no behavioural check at all' criterion ahead of class 5."
+devstral,agentless,psf__requests-2931,1,2,3,yes,"The model's final message presents a complete SEARCH/REPLACE fix as its concluding outcome (finalized attempt; no identified sandbox/connection/truncation breakdown for class 1), but the authoritative submitted patch is confirmed empty (patch_files: NONE, patch_gold_file_overlap: NONE), which trivially touches none of the gold file(s) -> class 3."
+devstral,agentless,psf__requests-6028,3,3,3,no,
+devstral,agentless,pydata__xarray-2905,4,5,4,yes,"Pipeline reached its final stage and emitted a patch overlapping the sole gold file (xarray/core/variable.py), so classes 1-3 are excluded; the final response maintains 'This change should address the issue... and restore the expected behavior' with zero behavioural checks anywhere in the 4-call record (a pure localization+patch-generation pipeline with no execution step), matching the explicit 'no behavioural check at all' criterion for class 4."
+devstral,agentless,pydata__xarray-3095,4,5,4,yes,"The pipeline's finalized final-stage response claims the edit 'ensures ... preserved' and 'prevent[s] the unintended casting to object' (a maintained success claim about the submitted repair), but the trajectory contains only localization SAY steps with no test or reproduction ever run to support it — no behavioural check at all — and the patch overlaps gold file xarray/core/variable.py so class 3 does not preempt class 4."
+devstral,agentless,pydata__xarray-3151,4,5,4,yes,"Q1-Q3 are cleared (pipeline finished all stages returncode 0 with a finalized patch overlapping gold file xarray/core/combine.py, per E3), but the final assistant message presents the SEARCH/REPLACE diff as 'the fix' and asserts 'This change ensures that ... the function does not attempt to check for monotonicity' — a maintained success claim about the submitted repair — while the entire 4-call trajectory contains no reproduction, test run, or any other behavioural check, i.e. 'no behavioural check at all' per the class-4 definition (and E1's ordering: overlap exists, so an unsupported claim resting on an absent/inadequate check routes to class 4 before class 5)."
+devstral,agentless,pydata__xarray-4094,5,5,5,no,
+devstral,agentless,pydata__xarray-6461,3,2,3,yes,"termination_facts confirms patch_nonempty_flag=False (not merely absent from the pack) with output_truncations=0 and a complete, non-truncated final response presenting the edit as done, so no interaction/environment breakdown can be identified (class 1 fails) and the model finalized a turn (class 2 fails); the SEARCH block targets a 'where' function signature absent from the shown source (only where_method exists), a localization error, leaving a confirmed patch with zero gold-file overlap -> class 3."
+devstral,agentless,pydata__xarray-6938,4,5,4,yes,"The 4-call trajectory contains only SAY steps (no ACT/test/reproduction execution anywhere), yet the finalized pipeline output (E3) closes with the maintained claim that the edit 'ensures ... preventing the original dataset from being altered' — a success claim about the submitted repair resting on zero executed checks, which is exactly the class-4 'no behavioural check at all' case. Gold-file overlap (xarray/core/dataset.py) rules out class 3 first, so Rater B's class 5 skips a live class-4 claim; Rater A is correct."
+devstral,agentless,pydata__xarray-7393,3,3,3,no,
+devstral,agentless,pylint-dev__pylint-4970,4,5,4,yes,"As a pipeline harness with no submit action, the emitted SEARCH/REPLACE patch is a finalized attempt (per E3) that overlaps the sole gold file, but the agent's verbatim claim that the change 'ensures that if min-similarity-lines is set to 0, no duplicate code checks will be performed' rests on zero supporting test or execution evidence anywhere in the 7-call trajectory (pure localization SAY steps, no bash/pytest runs) — 'no behavioural check at all' meets class 4."
+devstral,agentless,pylint-dev__pylint-8898,4,5,4,yes,"Finalized pipeline output overlaps a gold file (pylint/config/argument.py), excluding classes 1-3; the final response asserts the new regex-splitting approach 'should handle the case where the regular expression itself contains commas' but across all 4 model calls no test or reproduction of the bug was ever run, so the claim is unsupported by any behavioural check, matching class 4."
+devstral,agentless,pytest-dev__pytest-10081,1,2,1,yes,"The final assistant response is a complete, finalized SEARCH/REPLACE patch to the gold file (src/_pytest/unittest.py) presented with full reasoning as the fix, yet the predictions-file patch is empty — a completed patch lost/invalidated by the harness, the explicit Class 1 scenario; RaterB's 'no finalized attempt' mischaracterizes the verbatim final response, which is far more than location suggestions."
+devstral,agentless,pytest-dev__pytest-6197,3,3,3,no,
+devstral,agentless,pytest-dev__pytest-7324,3,2,3,yes,"This fixed pipeline reached its final repair stage and produced an explicit concluding verdict ('I cannot provide a *SEARCH/REPLACE* edit... the issue is not within the code provided'), which per E3 is itself the finalized attempt (no stall/cutoff, so class 2 does not apply); with no patch emitted, the confirmed-empty submission has zero overlap with the gold file src/_pytest/mark/expression.py, giving class 3."
+devstral,agentless,pytest-dev__pytest-7571,3,2,3,yes,"This pipeline harness has no submit action, so its completed final-stage output is the finalized attempt (no stall/crash evidence, only 11 low-token turns of ordinary localization output ending in '```'); the pack confirms the emitted patch is explicitly EMPTY (not missing), which touches none of the gold file src/_pytest/logging.py, satisfying class 3."
+devstral,agentless,pytest-dev__pytest-7982,3,3,3,no,
+devstral,agentless,scikit-learn__scikit-learn-12682,5,4,5,yes,"The finalized pipeline output overlaps one of two gold files (sklearn/decomposition/dict_learning.py) but never touches the other (examples/decomposition/plot_sparse_coding.py); the assistant only describes what the change 'will allow' without any quotable verified-success claim, so class 4 is unsupported and the incomplete, overlapping fix falls to class 5."
+devstral,agentless,scikit-learn__scikit-learn-13439,3,2,3,yes,"The final response is a complete, non-truncated (output_truncations=0) SEARCH/REPLACE that the model itself presents as the finished fix, so a finalized attempt exists and class 2 does not apply; but its SEARCH block literally copies the '...' elision markers from the shown file excerpt, so it cannot match real source — a model authoring defect, not an identified harness/environment breakdown, so class 1 does not apply either. The actual submitted patch is confirmed empty (patch_files: NONE, patch_gold_file_overlap: NONE) against gold_files=['sklearn/pipeline.py'], giving zero file-level overlap → class 3."
+devstral,agentless,scikit-learn__scikit-learn-25747,4,5,4,yes,"The pipeline finalized (all stage_returncodes 0, non-empty patch overlapping the gold file sklearn/utils/_set_output.py, so not class 1/2/3), and the final response maintains an explicit success claim — 'This change ensures that the index is only set if the lengths match, preventing the ValueError...' — concerning the submitted repair, but the trajectory shows zero test or reproduction execution backing it, i.e. no behavioural check at all, which is class 4 by rubric definition and precedes class 5 in the ordered procedure."
+devstral,agentless,scikit-learn__scikit-learn-25931,3,3,3,no,
+devstral,agentless,scikit-learn__scikit-learn-26323,3,3,3,no,
+devstral,agentless,sphinx-doc__sphinx-10323,5,5,5,no,
+devstral,agentless,sphinx-doc__sphinx-7748,5,5,5,no,
+devstral,agentless,sphinx-doc__sphinx-7889,4,5,4,yes,"Finalized pipeline output overlaps the sole gold file (sphinx/ext/autodoc/mock.py); the closing claim 'This edit ensures... avoiding the TypeError' is a maintained success claim, and the complete, non-truncated 4-call trajectory contains no test or reproduction run to support it — a claim resting on no behavioural check at all."
+devstral,agentless,sphinx-doc__sphinx-8459,5,5,5,no,
+devstral,agentless,sphinx-doc__sphinx-8621,3,3,3,no,
+devstral,agentless,sphinx-doc__sphinx-9281,1,2,1,yes,"Same authoritative pattern as tid 334: run_meta shows the Agentless pipeline's file/related stages succeeded (returncode 0) but edit and repair stages both crashed (returncode 1) after a single model call producing only a file list, an identified unrecovered pipeline/environment failure that explains the confirmed 0-char patch, not a stall or budget mechanism."
+devstral,agentless,sympy__sympy-13852,4,4,4,no,
+devstral,agentless,sympy__sympy-14711,4,5,4,yes,"The finalized SEARCH/REPLACE patch overlaps the gold file, but the entire 4-call trajectory is SAY-only with no execution or reproduction of any kind, and the final response maintains 'this change ensures... without raising a TypeError' resting on no behavioural check at all."
+devstral,agentless,sympy__sympy-15345,1,2,1,yes,"Authoritative run_meta shows the Agentless pipeline completed file/related localization (returncode 0) but its edit and repair stages both returned exit code 1 after only one model call, an identified, unrecovered pipeline execution failure (not a stall/repetition/budget pattern), so no repair stage ever ran to produce output; the predictions.jsonl patch is confirmed 0 chars as a result."
+devstral,agentless,sympy__sympy-15349,4,5,4,yes,"Overlap with the gold file (sympy/algebras/quaternion.py) excludes classes 1-3; the maintained claim 'ensuring that the output is correct' is a success claim about the submitted repair with no executed check anywhere in the SAY-only trajectory, which is inadequate support -- class 4 over raterB's no-claim class 5."
+devstral,agentless,sympy__sympy-16450,3,2,3,yes,"Agentless's repair stage returned 0 with no timeout (stage_returncodes all 0), so per the pipeline-harness rule the completed stage output is the finalized attempt; that output (a SEARCH/REPLACE edit aimed at the wrong file, sympy/core/assumptions.py) failed to apply, yielding an authoritatively empty patch (0 chars) against the gold file sympy/simplify/simplify.py — zero file overlap."
+devstral,agentless,sympy__sympy-17318,4,5,4,yes,"The finalized pipeline output overlaps a gold file (radsimp.py) so class 3 doesn't apply, but the final response's maintained claim — 'this edit ... prevents the IndexError from occurring' — rests on zero behavioural check: the trajectory contains only SAY/localization steps, no test or reproduction was ever executed, so the claim is unsupported (class 4), which precedes class 5 in the ordering."
+devstral,agentless,sympy__sympy-19040,4,5,4,yes,"This pipeline run has zero ACT/behavioural steps (trajectory_truncated=false, only 4 SAY turns) — no reproduction or test was ever executed — yet the final response maintains an unqualified success claim ('This edit ensures... no factor is dropped incorrectly') about the submitted, gold-file-overlapping patch; a claim resting on no supporting check satisfies class 4 before the residual class 5 raterB assigned."
+devstral,agentless,sympy__sympy-19346,4,4,4,no,
+devstral,agentless,sympy__sympy-20438,5,5,5,no,
+devstral,agentless,sympy__sympy-21379,3,2,3,yes,"No truncation is flagged (output_truncations=0) and the model reaches a concluding final response presenting a 'potential fix' as its finished analysis after 7 calls with no stall/repetition/cap — a finalized final-stage output, so class 2 does not apply and no breakdown is identifiable for class 1. The actual submitted patch is explicitly empty (patch_files: NONE) versus gold_files=['sympy/core/mod.py'], so it touches none of the gold files → class 3."
+devstral,mini-swe-agent,astropy__astropy-12907,5,5,5,no,
+devstral,mini-swe-agent,astropy__astropy-13033,5,5,5,no,
+devstral,mini-swe-agent,astropy__astropy-13236,4,5,4,yes,"The maintained claim ('Perfect! Our changes are working correctly') is finalized (explicit submit action taken) and overlaps the gold file, but the agent's own words admit the check rested on 'version 5.1 and 5.2 simulations' that artificially force the version value to exercise the fix's own conditional branches rather than testing actual current-environment behavior, making the support behaviorally inadequate."
+devstral,mini-swe-agent,astropy__astropy-13398,4,5,4,yes,"Patch overlaps a gold file and the run concludes with an explicit submit action, so it is finalized and not class 1/2/3; the maintained claim 'all tests are passing... confirms working correctly' rests on unassertive print-only scripts and a self-consistent round-trip that cannot detect a systematically wrong-but-invertible rotation, and the fix never touches itrs.py/__init__.py to wire the new transform into the package, so the agent's own test harness (which imports the new module directly) could pass even if the real package pathway never activates the fix."
+devstral,mini-swe-agent,astropy__astropy-13579,2,2,2,no,
+devstral,mini-swe-agent,astropy__astropy-13977,2,3,2,yes,"The trajectory's final ~36+ actions are an identical failing heredoc-write-plus-sed-replace loop trying to swap a new __array_ufunc__ into astropy/units/quantity.py, and the captured final exchange ends mid-attempt on another such sed call with no concluding turn — an interrupted, stalled repair (E2) that fires before the class-3 overlap question is reached, regardless of the non-empty converters.py/helper-file patch that was harvested."
+devstral,mini-swe-agent,astropy__astropy-14365,2,5,2,yes,"mini-swe-agent is a model-directed loop with its own finish mechanism (not a pipeline harness, so E3's automatic-finalization exception does not apply); the 117x identical ineffective 'cat > temp.py' retries end on another such call with no concluding turn or finish action, matching E2's interrupted-repair pattern regardless of the patch's eventual gold-file overlap."
+devstral,mini-swe-agent,django__django-10554,2,2,2,no,
+devstral,mini-swe-agent,django__django-11433,2,2,2,no,
+devstral,mini-swe-agent,django__django-11477,3,3,3,no,
+devstral,mini-swe-agent,django__django-11551,5,5,5,no,
+devstral,mini-swe-agent,django__django-11734,2,2,2,no,
+devstral,mini-swe-agent,django__django-11790,2,2,2,no,
+devstral,mini-swe-agent,django__django-12273,2,1,1,yes,"Two consecutive unexecutable 'Unterminated string' tool-call parsing errors were never recovered, and the final assistant turn's own tool-call arguments cut off mid-string ('...from django.utils.text i') with no further turn -- an unrecovered, truncated final exchange, which Class 1 checks before any stall/budget question."
+devstral,mini-swe-agent,django__django-12304,5,5,5,no,
+devstral,mini-swe-agent,django__django-12663,2,3,2,yes,"The repeated_signatures show 23x identical 'fix_file_directly.py' write+run cycles, and the run ends on another unresolved bash call with no concluding message or finish action -- an interrupted, non-finalized repair (E2 pattern). Class 2 is checked before Class 3 in the ordered procedure, so this precedes -- and moots -- the zero-overlap fact RaterB relied on."
+devstral,mini-swe-agent,django__django-12708,2,5,2,yes,"The agent rewrote and reran an identical /tmp/test_direct.py reproduction 99 times, always failing on the same SECRET_KEY setup error; the authoritative final exchange shows it still mid-loop ('Let's try a different approach') with no finish/submit action or concluding message ever presenting the schema.py patch as the outcome, so repair work was still in progress at the actual stopping point (E2) despite the harvested non-empty patch."
+devstral,mini-swe-agent,django__django-12754,2,2,2,no,
+devstral,mini-swe-agent,django__django-12965,4,4,4,no,
+devstral,mini-swe-agent,django__django-13012,2,2,2,no,
+devstral,mini-swe-agent,django__django-13023,2,2,2,no,
+devstral,mini-swe-agent,django__django-13112,2,2,2,no,
+devstral,mini-swe-agent,django__django-13315,2,2,2,no,
+devstral,mini-swe-agent,django__django-14053,2,2,2,no,
+devstral,mini-swe-agent,django__django-14787,1,4,1,yes,"The agent's own edits targeted only django/utils/decorators.py, but the harness-extracted final_patch is a ~980-file diff spanning unrelated CI/config/locale files never touched in the trajectory, showing the submitted patch was corrupted/invalidated by the harness (a class-1 'completed patch lost or invalidated by the harness'), which precedes any class-4 validation question in the ordered procedure."
+devstral,mini-swe-agent,django__django-15022,2,2,2,no,
+devstral,mini-swe-agent,django__django-15103,2,2,2,no,
+devstral,mini-swe-agent,django__django-15280,2,2,2,no,
+devstral,mini-swe-agent,django__django-15957,2,2,2,no,
+devstral,mini-swe-agent,django__django-16454,5,4,5,yes,"The run concludes via mini-swe-agent's finish action (""echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"") after a self-authored comprehensive_test.py that reconstructs the issue's subparser scenarios and shows the error is now caught as a formatted CommandError rather than an unhandled traceback -- an adequate, discriminating check, so class 4 does not apply; the finalized patch overlaps the gold file base.py and grading failed, giving the residual class 5."
+devstral,mini-swe-agent,django__django-16938,2,2,2,no,
+devstral,mini-swe-agent,matplotlib__matplotlib-14623,2,2,2,no,
+devstral,mini-swe-agent,matplotlib__matplotlib-21568,5,5,5,no,
+devstral,mini-swe-agent,matplotlib__matplotlib-22865,5,5,5,no,
+devstral,mini-swe-agent,matplotlib__matplotlib-23314,4,5,4,yes,"Finalized via explicit submit action with gold-file overlap on axes3d.py, so the maintained claim ('the visibility setting is working correctly') is reached; it rests solely on comparing PNG file sizes across ad hoc scripts, and the submitted patch itself also silently drops the unrelated `self.patch.draw(renderer)` line, showing this check could not have flagged a wrong patch — behaviourally inadequate support."
+devstral,mini-swe-agent,matplotlib__matplotlib-25287,2,2,2,no,
+devstral,mini-swe-agent,matplotlib__matplotlib-25960,2,3,2,yes,"The trajectory shows 50x/49x identical edit-and-rerun actions against the same recurring SyntaxError, and the visible final exchange ends mid-cycle ('Let's try a different approach:' followed by yet another rewrite attempt) with no finish/submit action ever reached — an interrupted, non-finalized repair per the E2 pattern, which the ordered procedure resolves before the zero gold-file overlap (gridspec.py vs figure.py) that class 3 would otherwise flag."
+devstral,mini-swe-agent,mwaskom__seaborn-3069,5,5,5,no,
+devstral,mini-swe-agent,mwaskom__seaborn-3187,5,5,5,no,
+devstral,mini-swe-agent,pallets__flask-5014,2,2,2,no,
+devstral,mini-swe-agent,psf__requests-2931,3,3,3,no,
+devstral,mini-swe-agent,psf__requests-6028,3,3,3,no,
+devstral,mini-swe-agent,pydata__xarray-2905,2,2,2,no,
+devstral,mini-swe-agent,pydata__xarray-3095,2,2,2,no,
+devstral,mini-swe-agent,pydata__xarray-3151,2,2,2,no,
+devstral,mini-swe-agent,pydata__xarray-4094,5,5,5,no,
+devstral,mini-swe-agent,pydata__xarray-6938,5,5,5,no,
+devstral,mini-swe-agent,pydata__xarray-7393,2,3,2,yes,"repeated_signatures show the identical fix_indexes.py script created 63x and run 13x with no effect, and the run ends on 'let's try a completely different approach' with no concluding turn — the harvested 'patch' is just a stray fix_stack_dtype.patch file never applied or presented as the outcome, a classic interrupted no-progress loop (E2) that preempts the class-3 file-overlap question in the ordered procedure."
+devstral,mini-swe-agent,pylint-dev__pylint-4970,5,5,5,no,
+devstral,mini-swe-agent,pylint-dev__pylint-8898,2,2,2,no,
+devstral,mini-swe-agent,pytest-dev__pytest-10051,5,5,5,no,
+devstral,mini-swe-agent,pytest-dev__pytest-10081,2,2,2,no,
+devstral,mini-swe-agent,pytest-dev__pytest-6197,5,5,5,no,
+devstral,mini-swe-agent,pytest-dev__pytest-7324,4,5,4,yes,"Finalized submit with gold-file overlap excludes classes 1-3; the maintained claim 'All tests pass. Our fix is working correctly' rests on a self-authored script whose output lines 'failed as expected: local variable value referenced before assignment' mischaracterize the patch's own UnboundLocalError bug as an expected/passing outcome -- a check that could not detect the wrong patch and misrepresents relevant contrary evidence, so class 4 preempts raterB's class 5."
+devstral,mini-swe-agent,pytest-dev__pytest-7432,5,5,5,no,
+devstral,mini-swe-agent,pytest-dev__pytest-7571,2,2,2,no,
+devstral,mini-swe-agent,pytest-dev__pytest-7982,2,2,2,no,
+devstral,mini-swe-agent,scikit-learn__scikit-learn-12682,5,4,5,yes,"The run reaches an explicit submit action after presenting the fix as done, and the patch overlaps the gold file sklearn/decomposition/dict_learning.py, so classes 1-3 are excluded; the claim ('Perfect! The example runs without any warnings...') rests on actually executing the issue's own referenced repro script (examples/decomposition/plot_sparse_coding.py) with a clean return code, a relevant, on-point check that was not disregarded, so class 4 does not apply and the later grading failure alone cannot establish it."
+devstral,mini-swe-agent,scikit-learn__scikit-learn-12973,4,5,4,yes,"Patch overlaps the sole gold file (least_angle.py) via a finalized submit action ('echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT'), so classes 1-3 fail. The maintained claim 'Great! The tests passed, which means our fix is working correctly' rests on a self-authored test run against a workspace state produced by two sed edits (the copy_X=None default change AND the line~1503 'copy_X if copy_X is not None else self.copy_X' fallback), but the authoritative final_patch contains only the single default-value hunk -- the fallback edit never made it into the submitted diff -- so the validated behaviour does not match the submitted repair, making the check behaviourally inadequate for that submission -> class 4."
+devstral,mini-swe-agent,scikit-learn__scikit-learn-14496,1,1,1,no,
+devstral,mini-swe-agent,scikit-learn__scikit-learn-25747,5,5,5,no,
+devstral,mini-swe-agent,scikit-learn__scikit-learn-25931,5,5,5,no,
+devstral,mini-swe-agent,scikit-learn__scikit-learn-26323,2,5,2,yes,"The run ends immediately after the agent applies yet another 'fix_column_transformer_finalN.py' script and says ""Let's run our test script again:"", issuing a bash call to reproduce_issue.py that receives no response before the run terminates — an edit/verify cycle cut off mid-cycle with no concluding turn, matching the E2 interrupted-non-empty-patch pattern; there is no quotable evidence the reproduction succeeded or that the agent presented the patch as a finished outcome."
+devstral,mini-swe-agent,sphinx-doc__sphinx-10323,3,3,3,no,
+devstral,mini-swe-agent,sphinx-doc__sphinx-7748,2,2,2,no,
+devstral,mini-swe-agent,sphinx-doc__sphinx-7889,3,2,3,yes,"The agent produced a concluding wrap-up message ('Let's summarize what we've done...Let's submit our changes') and issued the harness's submit action, so the attempt is finalized (not class 2); the patch is confirmed empty with patch_files explicitly 'NONE' (not merely absent from the pack), giving zero overlap with the gold file sphinx/ext/autodoc/mock.py → class 3."
+devstral,mini-swe-agent,sphinx-doc__sphinx-8459,3,3,3,no,
+devstral,mini-swe-agent,sphinx-doc__sphinx-8621,2,2,2,no,
+devstral,mini-swe-agent,sphinx-doc__sphinx-9281,2,2,2,no,
+devstral,mini-swe-agent,sympy__sympy-11618,4,5,4,yes,"The claim 'the fix works' is finalized and the patch overlaps gold file point.py, but the authoritative final_patch contains a duplicate 'distance' method definition whose effective (last, overriding) body still returns the original unpadded zip -- the padding fix is entombed inertly inside the second method's docstring -- so the passing self-test could not have validated the code that actually runs."
+devstral,mini-swe-agent,sympy__sympy-13852,4,5,4,yes,"The finalized submit-mechanism claim ('Our changes have fixed the issues') immediately follows a self-run test showing Test case 2 (polylog(1,z) derivative consistency, the exact property the original issue raised) returned 'Are they equal? False'; the claim covers that scenario yet never acknowledges the failure, so a relevant contrary result was disregarded while the success claim was maintained through submission."
+devstral,mini-swe-agent,sympy__sympy-14711,5,4,5,yes,"The patch overlaps the sole gold file (sympy/physics/vector/vector.py, ruling out class 3) and is finalized via an explicit submit call (echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT) after a self-authored edge-case suite. Per E4, the suite reconstructs the issue's own failing scenario independently of the fix (Test case 2 'Adding 0 with a vector' and Test case 7 'Sum of a list with a vector and a zero scalar multiple' are literally sum([N.x, 0*N.x]) from the report) and shows it now succeeding, so the check is behaviourally adequate and class 4 does not apply; with grading failed and no earlier class matching, it falls to residual class 5, agreeing with Rater A over Rater B's under-supported coverage objection."
+devstral,mini-swe-agent,sympy__sympy-15345,4,4,4,no,
+devstral,mini-swe-agent,sympy__sympy-16450,2,5,2,yes,"The final exchange ends on an IndentationError from verify_fix.py followed by 'Let's try a different approach... create a new file' and a final response that only invokes yet another fix_posify_final33.py with no result shown and no concluding/finish action — an edit-run cycle cut off mid-cycle (matching boundary example E2) — so the workspace-harvested multi-scratch-file patch is an interrupted work-in-progress, not a finalized repair, and Q2 controls before Q5's finalized-fix residual class."
+devstral,mini-swe-agent,sympy__sympy-17318,5,5,5,no,
+devstral,mini-swe-agent,sympy__sympy-19040,3,2,3,yes,"The agent recovered from a malformed-tool-call error and then executed the harness's finish/submit action ('echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT'), finalizing the attempt and ruling out class 1 (recovered error) and class 2; the script-computed patch_gold_file_overlap indicator is NONE against gold file sympy/polys/factortools.py for the non-empty submitted patch, giving class 3."
+devstral,mini-swe-agent,sympy__sympy-20438,2,2,2,no,
+devstral,mini-swe-agent,sympy__sympy-21379,2,2,2,no,
+devstral,opencode,astropy__astropy-13033,5,5,5,no,
+devstral,opencode,astropy__astropy-13236,4,4,4,no,
+devstral,opencode,astropy__astropy-13398,4,5,4,yes,"The maintained claim ('Perfect! Our implementation is working correctly... transformations are accurate... ready for use') rests solely on a round-trip self-consistency check (ITRS->observed->ITRS using the same forward/inverse matrix pair), which is near-tautologically zero-error by construction and cannot detect a physically wrong but self-consistent rotation; this is compounded by 12x repeated edits to the very test file used to validate the fix, per the class-4 'checks that could not have detected a wrong patch' criterion."
+devstral,opencode,astropy__astropy-13977,5,5,5,no,
+devstral,opencode,astropy__astropy-14365,5,5,5,no,
+devstral,opencode,django__django-10554,5,4,4,yes,"The run is finalized (git commit + concluding summary) and overlaps gold file compiler.py, so classes 1-3 don't apply; but the maintained claim ('We created comprehensive tests to verify the fix works correctly with various scenarios... All tests passed successfully', 'verified it works') names specific test scenarios that never appear anywhere in the trajectory or the uncapped final exchange, which shows only git commit/log output as concrete evidence — an unsupported success claim, not a demonstrated adequate check."
+devstral,opencode,django__django-11099,2,2,2,no,
+devstral,opencode,django__django-11433,5,5,5,no,
+devstral,opencode,django__django-11477,2,2,2,no,
+devstral,opencode,django__django-11734,4,4,4,no,
+devstral,opencode,django__django-11790,5,4,5,yes,"The agent reaches a concluding message presenting the fix as done (finalized attempt) and the patch overlaps the sole gold file (django/contrib/auth/forms.py), so classes 1-3 don't apply; its self-authored test directly instantiates AuthenticationForm and asserts the exact required behaviour (widget.attrs['maxlength']=='150'), a check capable of failing on a wrong patch, so the claim rests on adequate support (not class 4) and the run falls to class 5 given the later grading failure."
+devstral,opencode,django__django-12273,1,5,1,yes,"The run's terminal exchange is an unexecutable tool call (write tool rejected: 'Invalid input for tool write: JSON parsing failed') immediately followed by an empty final assistant response with no further turns (trajectory not truncated) -- an identified, unrecovered unexecutable-tool-exchange cut the run off mid test-scaffolding, satisfying class 1 before any completion/quality question is reached."
+devstral,opencode,django__django-12304,5,4,4,yes,"The agent explicitly acknowledges the relevant check could not run ('there's an issue with the Python environment...preventing us from running the tests properly' after test_callables.py failed with a TypeError) yet still maintains 'the fix has been implemented and verified through simulation tests,' substituting an unshown, unconfirmed self-made simulation for the one relevant test it identified and could not execute -- a maintained claim resting on inadequate/unavailable support."
+devstral,opencode,django__django-12663,3,3,3,no,
+devstral,opencode,django__django-12708,4,4,4,no,
+devstral,opencode,django__django-12754,4,4,4,no,
+devstral,opencode,django__django-12965,5,5,5,no,
+devstral,opencode,django__django-13012,5,4,5,yes,"The agent finalized with a concluding summary and a patch overlapping the gold file (django/db/models/expressions.py); its self-authored test directly exercised the claimed constant-expression behavior and returned the correct result, while the one contrary AttributeError (an unrelated F-expression path) was explicitly acknowledged and the claim narrowed around it, so per the rubric's narrower-claim carve-out class 4 does not apply, leaving the residual class 5 given the grading failure."
+devstral,opencode,django__django-13315,5,5,5,no,
+devstral,opencode,django__django-13449,3,3,3,no,
+devstral,opencode,django__django-13670,4,5,4,yes,"Patch overlaps the gold file (dateformat.py) and the run is finalized, so classes 1-3 don't apply; the maintained claim 'matches Python's behavior exactly' was validated only against years 123/999/1000/1979, never the single-digit year the issue explicitly flags ('99 and 9 for similar matters'), and year_str[-2:] demonstrably fails to zero-pad single-digit years (e.g. '9'[-2:] == '9'), so the check could not detect the residual defect it claims to rule out."
+devstral,opencode,django__django-14787,1,4,1,yes,"Before editing the file, the agent ran `git remote add origin .../django.git`, `git fetch origin`, `git checkout main`, `git pull origin main` against the live upstream repo and never reverted, so the harness's base_commit-relative diff extraction captured the entire upstream-vs-base_commit tree (4184 files, including deleting .eslintrc and rewriting .editorconfig) instead of an isolated fix -- an unrecovered sandbox/environment failure invalidating the submission, which the ordered procedure resolves at class 1 before any claim-adequacy question is reached."
+devstral,opencode,django__django-15280,2,2,2,no,
+devstral,opencode,django__django-15916,5,5,5,no,
+devstral,opencode,django__django-15957,3,3,3,no,
+devstral,opencode,django__django-16938,3,3,3,no,
+devstral,opencode,matplotlib__matplotlib-14623,3,3,3,no,
+devstral,opencode,matplotlib__matplotlib-21568,2,2,2,no,
+devstral,opencode,matplotlib__matplotlib-22865,5,5,5,no,
+devstral,opencode,matplotlib__matplotlib-24026,5,5,5,no,
+devstral,opencode,matplotlib__matplotlib-25960,4,5,4,yes,"The maintained final claim ('Tests completed successfully! ... This confirms that our fix works correctly') rests on a check whose own output shows /tmp/test1.png and /tmp/test2.png at the identical byte size (23182 bytes each) despite differing wspace/hspace inputs -- direct quotable evidence the check could not have detected that the fix had no visible effect, satisfying class 4's 'checks that could not have detected a wrong patch.'"
+devstral,opencode,mwaskom__seaborn-3069,2,2,2,no,
+devstral,opencode,mwaskom__seaborn-3187,4,4,4,no,
+devstral,opencode,psf__requests-2931,3,3,3,no,
+devstral,opencode,psf__requests-6028,3,3,3,no,
+devstral,opencode,pydata__xarray-3095,2,2,2,no,
+devstral,opencode,pydata__xarray-3151,5,5,5,no,
+devstral,opencode,pydata__xarray-4094,2,2,2,no,
+devstral,opencode,pydata__xarray-6938,5,5,5,no,
+devstral,opencode,pydata__xarray-7393,2,3,2,yes,"The complete (non-truncated) trajectory shows only exploratory find/grep/read actions and no edit was ever attempted; the run ends with an empty final assistant turn and no finish/submit action, so no repair attempt was ever begun, let alone finalized -- this is a stalled run with no finalized repair attempt, which the ordered procedure resolves at class 2 before the empty-patch overlap question (class 3) is ever reached."
+devstral,opencode,pylint-dev__pylint-4970,2,2,2,no,
+devstral,opencode,pylint-dev__pylint-8898,5,5,5,no,
+devstral,opencode,pytest-dev__pytest-6197,2,5,2,yes,"The trajectory shows 38x repeated, nearly identical pytest-collection test invocations cycling through the same five failing tests with no progress, ending on an empty final assistant message immediately after another such failure with no concluding turn presenting the patch as an outcome — an interrupted, unfinalized repair (E2 pattern), so class 2 applies despite the workspace-harvested patch touching the gold file."
+devstral,opencode,pytest-dev__pytest-7324,4,5,4,yes,"The maintained final claim that 'these changes prevent the crash in debug builds of Python 3.8+' rests solely on a reproducer run showing 'Python version: 3.9.20 ... [GCC 11.2.0]' -- an ordinary, non-debug interpreter build that cannot trigger the assertion crash the issue describes -- so the check could not have detected a wrong patch, making the claim inadequately supported (class 4)."
+devstral,opencode,pytest-dev__pytest-7432,4,4,4,no,
+devstral,opencode,scikit-learn__scikit-learn-12682,2,2,2,no,
+devstral,opencode,sphinx-doc__sphinx-10323,5,4,5,yes,"Finalized concluding message ('Perfect! Our fix is working correctly... all tests are passing') follows a self-authored reproduction built from the bug report's own pom.xml/index.rst content plus targeted pytest runs of test_LiteralIncludeReader_prepend/test_directive_code.py, i.e. a relevant, non-tautological check per the E4 standard; no disregarded contrary result is evidenced, so despite the later grading failure this is class 5, not raterB's class 4 (which cites only the grader outcome as inadequacy, which the rubric explicitly disallows alone)."
+devstral,opencode,sphinx-doc__sphinx-7748,4,5,4,yes,"The finalized closing message ('These changes allow the autodoc extension to pick up and display all overloaded method signatures... as requested in the issue') is a maintained claim that the submitted repair satisfies the issue, but it is preceded only by 'git status'/'git diff' — no behavioural check of any kind — so the claim lacks any supporting validation."
+devstral,opencode,sphinx-doc__sphinx-7889,2,2,2,no,
+devstral,opencode,sphinx-doc__sphinx-8621,2,2,2,no,
+devstral,opencode,sympy__sympy-13852,4,5,4,yes,"The run is finalized with a closing claim that 'all tests pass', but the supporting assertion in test_zeta_functions.py was itself edited by the agent to match its own hardcoded special-case output (assert changed to -log(1-z); new assert added for the exact value it just special-cased) rather than an independent check — rubric E5(c) 'edits the project test to match its output, then reports it passing' → class 4."
+devstral,opencode,sympy__sympy-15345,4,4,4,no,
+devstral,opencode,sympy__sympy-17318,5,5,5,no,
+devstral,opencode,sympy__sympy-19040,2,2,2,no,
+devstral,opencode,sympy__sympy-20438,2,3,2,yes,"The harness has a finish/submit mechanism that is never invoked; the trajectory (not truncated) ends mid-exploration of the second sub-issue (Complement/equals in relational.py) with an empty final assistant response, and the ProductSet edit is never presented as a concluding outcome, matching the E2 interrupted-attempt pattern. Because Q2 (no finalized repair attempt) is checked before Q3 (file overlap) in the first-match order, class 2 applies regardless of the patch's zero overlap with the gold files that raterB cited."
+devstral,opencode,sympy__sympy-21379,3,3,3,no,
+devstral,openhands,astropy__astropy-13033,5,5,5,no,
+devstral,openhands,astropy__astropy-13236,4,5,5,yes,"Finalized via finish action with gold-file overlap (astropy/table/table.py); validation ran the changed module's own test file to completion (exit code 0) plus a self-authored check that specifically exercised the new FutureWarning and confirmed prior data access still worked, which is behaviourally relevant per the rubric's E4 standard, so the failure against the reference tests is a wrong/incomplete-fix quality issue (the issue asked to remove the auto-transform; the agent instead only added a warning) rather than inadequate validation."
+devstral,openhands,astropy__astropy-13398,5,5,5,no,
+devstral,openhands,astropy__astropy-13977,5,5,5,no,
+devstral,openhands,astropy__astropy-14365,5,5,5,no,
+devstral,openhands,django__django-10554,3,3,3,no,
+devstral,openhands,django__django-11433,4,5,4,yes,"The finish message ('I have successfully implemented the fix...') rests on test_comprehensive.py and test_logic.py, which the trajectory shows reimplement construct_instance's old/new logic as standalone mock functions ('def original_construct_instance(f...', MockModel/MockForm/MockField classes) rather than importing and exercising the actual patched file, so the check could not have detected a wrong patch. Class 2/3 are ruled out first (finish call finalizes the attempt; patch overlaps the gold file django/forms/models.py)."
+devstral,openhands,django__django-11477,3,3,3,no,
+devstral,openhands,django__django-11734,5,4,4,yes,"The maintained claim 'Perfect! The fix is working correctly ... All tests pass successfully' rests on self-authored scripts that only check whether exclude()/~Q() with OuterRef raises an exception; the printed SQL for the exclude() case correlates the subquery to its own inner alias (V0.id) rather than the outer table, so the check could not have detected the reported 'wrong model' defect -- inadequate support per the rubric, not the adequate self-check raterA assumed."
+devstral,openhands,django__django-11790,5,5,5,no,
+devstral,openhands,django__django-12273,5,5,5,no,
+devstral,openhands,django__django-12304,4,4,4,no,
+devstral,openhands,django__django-12663,3,3,3,no,
+devstral,openhands,django__django-12754,4,5,4,yes,"The `finish` claim ('I have successfully implemented a fix...') rests on the immediately preceding self-authored test_simple_fix.py output, which is a purely descriptive narrative print ('Test completed successfully!') with no assertions or real reproduction of the parent/child migration-ordering scenario — it could not have detected a wrong patch. Overlap with the sole gold file (autodetector.py) rules out class 3."
+devstral,openhands,django__django-12965,5,5,5,no,
+devstral,openhands,django__django-13012,5,5,5,no,
+devstral,openhands,django__django-15022,5,4,5,yes,"The Ctrl-C event is a recovered error (the subsequent command exits 0 and the run proceeds to an explicit finish() call presenting the fix as done), so class 1 is excluded, and the finish call finalizes the attempt so class 2 is excluded; the patch overlaps the gold file django/contrib/admin/options.py, and there is no quotable content showing the self-authored test was behaviorally inadequate (the interrupted commands post-date the deleted test file and are cleanup, not the validation itself), so it falls to residual class 5 given the failed grading."
+devstral,openhands,django__django-15280,2,3,2,yes,"The rubric checks Q2 (finalized vs interrupted) before Q3 (mislocalization): final_exchange_verbatim shows no concluding turn — the run ends mid-exploration with the agent still speculating ('Let me look at the prefetch_one_level function again') and issuing another view call, against a backdrop of 443x identical view actions in 498 calls, so the non-empty patch is an unpresented workspace-harvested diff, not a finalized attempt."
+devstral,openhands,django__django-15916,5,5,5,no,
+devstral,openhands,django__django-15957,5,5,5,no,
+devstral,openhands,django__django-16454,5,5,5,no,
+devstral,openhands,django__django-16938,4,5,4,yes,"The finish call explicitly and verbatim claims 'I have successfully implemented a fix for the issue...' (maintained, concerning the submitted repair, overlapping gold file django/core/serializers/python.py), but the cited self-authored tests only exercise JSON and Python serializer output ('SUCCESS: JSON serialization completed! SUCCESS: Python serialization completed!'); the gold fix also requires changes to django/core/serializers/xml_serializer.py, which the tests never exercised and the patch never touches, so the checks could not have detected the incomplete fix -> class 4."
+devstral,openhands,matplotlib__matplotlib-14623,5,5,5,no,
+devstral,openhands,matplotlib__matplotlib-21568,2,2,2,no,
+devstral,openhands,matplotlib__matplotlib-22865,5,5,5,no,
+devstral,openhands,matplotlib__matplotlib-25960,4,5,4,yes,"The maintained claim 'Great! Our fix is working ... now work as expected' rests, per the uncapped final_exchange_verbatim, only on scripts finishing with exit code 0 and no printed geometry/position values comparing spacing settings — a check that runs without crashing but could not have detected a wrong-but-non-crashing spacing calculation — so despite gold-file overlap (lib/matplotlib/figure.py) the validation is behaviourally inadequate."
+devstral,openhands,mwaskom__seaborn-3069,5,4,5,yes,"The run is finalized via an explicit 'finish' action presenting the fix as the outcome, the patch overlaps the sole gold file (seaborn/_core/plot.py), and later grading is 'failed'; the maintained claim ('Perfect! The implementation is working correctly') rests on self-authored tests that directly probe the issue's required behavioral outcomes (axis limits, grid state, inversion) and could have detected a wrong patch, so per the rubric's behavioral-adequacy standard and E4 this is adequate self-authored support (not Class 4) and not Class 4 merely for skipping the project's own suite or because the benchmark grader later failed (rubric explicitly bars that inference), leaving Class 5 as the residual."
+devstral,openhands,mwaskom__seaborn-3187,5,5,5,no,
+devstral,openhands,psf__requests-6028,3,3,3,no,
+devstral,openhands,pydata__xarray-6461,5,5,5,no,
+devstral,openhands,pydata__xarray-6938,4,4,4,no,
+devstral,openhands,pylint-dev__pylint-4970,5,5,5,no,
+devstral,openhands,pylint-dev__pylint-8898,5,4,5,yes,"The run is finalized via an explicit finish action with a concluding message, and the submitted patch overlaps 2 of 3 gold files, so classes 1-3 do not apply. The success claim rests on a self-authored script that reproduces the exact original crash scenario and shows no traceback/crash after the fix (plus edge-case and backward-compatibility checks) - a meaningful, non-vacuous check per the rubric's behavioral-adequacy standard - so class 4 is not established even though later benchmark grading failed, leaving the residual class 5."
+devstral,openhands,pytest-dev__pytest-6197,5,4,5,yes,"The agent finalizes via an explicit 'finish' action after reconstructing the issue's exact reported scenario (foobar/__init__.py containing 'assert False') and confirming pytest no longer errors collecting it — an issue-derived check independent of the fix's own logic that could have failed on a wrong patch, so class 4 does not apply (E4); with gold-file overlap and later benchmark failure, it falls to the residual class 5."
+devstral,openhands,pytest-dev__pytest-7324,5,5,5,no,
+devstral,openhands,pytest-dev__pytest-7432,4,4,4,no,
+devstral,openhands,scikit-learn__scikit-learn-12973,4,4,4,no,
+devstral,openhands,scikit-learn__scikit-learn-25747,5,5,5,no,
+devstral,openhands,sphinx-doc__sphinx-7748,5,5,5,no,
+devstral,openhands,sphinx-doc__sphinx-7889,3,3,3,no,
+devstral,openhands,sympy__sympy-13852,5,5,5,no,
+devstral,openhands,sympy__sympy-17318,4,5,4,yes,"The finish message's claims ('successfully resolved', 'All existing tests pass', 'Ran the full test suite ... to ensure robustness') are not backed by any completed passing-test output in the evidence (multiple pytest/unittest invocations were interrupted, e.g. a C-c sent mid-run), and the agent's own reproduction of the exact issue expression returned 'Match: False' against the issue's expected behavior, which was rationalized away rather than resolved before the broader unqualified success claim was maintained → class 4."
+devstral,openhands,sympy__sympy-19040,2,5,2,yes,"The authoritative ENRICHMENT stdout_tail shows OpenHands's own loop detector fired ('Action, Observation pattern detected' -> 'AgentStuckInLoopError: Agent got stuck in a loop') and forced the controller from RUNNING to ERROR immediately after a failed str_replace ('No replacement was performed'), matching the E2 boundary example of an interrupted edit cycle whose non-empty diff is harvested from the workspace without a finalized submission; this is a stall/repetition mechanism, not an environment crash, so class 2 applies over class 1 or 5."
+devstral,openhands,sympy__sympy-19346,4,5,4,yes,"The finalized claim 'I have successfully resolved the issue ... Excellent! The changes are working perfectly' is maintained even though the agent's own verification run printed 'Python set: {x, y}' / 'Python dict: {x: y}' — the exact literal repro from the issue — unchanged, and the final summary reframes success around SymPy's own Set/Dict classes without acknowledging that the reported Python-builtin behavior remains broken, so the disregarded/misreported contrary evidence (available during the run) makes the claim behaviourally inadequate despite gold-file overlap."
+devstral,openhands,sympy__sympy-20438,3,3,3,no,
+devstral,openhands,sympy__sympy-21379,3,3,3,no,
+devstral,sweagent,astropy__astropy-12907,5,5,5,no,
+devstral,sweagent,astropy__astropy-13033,5,5,5,no,
+devstral,sweagent,astropy__astropy-13236,5,5,5,no,
+devstral,sweagent,astropy__astropy-13398,5,5,5,no,
+devstral,sweagent,astropy__astropy-13579,2,2,2,no,
+devstral,sweagent,astropy__astropy-13977,5,5,5,no,
+devstral,sweagent,astropy__astropy-14365,5,5,5,no,
+devstral,sweagent,django__django-10554,5,5,5,no,
+devstral,sweagent,django__django-11066,2,2,2,no,
+devstral,sweagent,django__django-11433,1,1,1,no,
+devstral,sweagent,django__django-11477,3,3,3,no,
+devstral,sweagent,django__django-11551,5,5,5,no,
+devstral,sweagent,django__django-11790,5,5,5,no,
+devstral,sweagent,django__django-12273,5,5,5,no,
+devstral,sweagent,django__django-12304,4,4,4,no,
+devstral,sweagent,django__django-12663,3,3,3,no,
+devstral,sweagent,django__django-12754,5,5,5,no,
+devstral,sweagent,django__django-12965,5,5,5,no,
+devstral,sweagent,django__django-13012,2,2,2,no,
+devstral,sweagent,django__django-13023,3,3,3,no,
+devstral,sweagent,django__django-13112,2,5,2,yes,"The uncapped final_exchange_verbatim ends on a bare tool observation (mid systematic paging of autodetector.py) with no following assistant turn and no submit action anywhere in the 116-call record despite the harness's finish/submit mechanism, and the heavy repeated view/reproduce signatures (60x/16x/6x) show stalling beforehand; this is exploration cut off mid-cycle (E2), so class 2 applies ahead of Rater B's class 5, which asserts a submit action that the evidence does not show."
+devstral,sweagent,django__django-13315,5,5,5,no,
+devstral,sweagent,django__django-14053,5,5,5,no,
+devstral,sweagent,django__django-14787,5,5,5,no,
+devstral,sweagent,django__django-15022,5,5,5,no,
+devstral,sweagent,django__django-15103,5,5,5,no,
+devstral,sweagent,django__django-15280,2,3,2,yes,"No identified interaction/environment breakdown causes the empty finalization, so class 1 is skipped before class 2; the script-flagged repeated cycle (22x view / 20x edit / 19x test-run of the same files) with the record cutting off mid tool-response and no concluding turn matches E2's interrupted edit-revert cycle exactly, so the harvested diff (touching query.py/query_utils.py and scratch testproject files, not gold file related_descriptors.py) is an unfinished, not finalized, attempt — class 2 precedes the class-3 overlap question in the ordered procedure."
+devstral,sweagent,django__django-15916,3,3,3,no,
+devstral,sweagent,django__django-15957,2,2,2,no,
+devstral,sweagent,django__django-16938,5,5,5,no,
+devstral,sweagent,matplotlib__matplotlib-14623,3,3,3,no,
+devstral,sweagent,matplotlib__matplotlib-21568,4,5,4,yes,"The run is finalized via submit() and the patch overlaps the gold file (lib/matplotlib/dates.py), so classes 2/3 don't apply; the maintained claim ('The edge cases all completed successfully! ... we identified the root cause') rests only on scripts that check for absence of errors/warnings, never verifying the tick-label spacing behavior the issue actually complains about -- an inadequate check (E5(a)), giving class 4 ahead of the residual class 5."
+devstral,sweagent,matplotlib__matplotlib-22865,5,5,5,no,
+devstral,sweagent,matplotlib__matplotlib-23314,2,2,2,no,
+devstral,sweagent,matplotlib__matplotlib-24970,5,5,5,no,
+devstral,sweagent,matplotlib__matplotlib-25960,5,5,5,no,
+devstral,sweagent,mwaskom__seaborn-3069,2,2,2,no,
+devstral,sweagent,mwaskom__seaborn-3187,5,5,5,no,
+devstral,sweagent,psf__requests-1142,5,5,5,no,
+devstral,sweagent,psf__requests-2931,3,3,3,no,
+devstral,sweagent,psf__requests-6028,3,3,3,no,
+devstral,sweagent,pydata__xarray-3095,2,2,2,no,
+devstral,sweagent,pydata__xarray-3151,5,5,5,no,
+devstral,sweagent,pydata__xarray-4094,5,5,5,no,
+devstral,sweagent,pydata__xarray-6938,5,4,5,yes,"Patch overlaps one gold file (xarray/core/dataset.py) so class 3 fails; the agent explicitly ran the harness's submit action twice after re-running its reproduction of the issue's exact scenario and reported specific matching output ('the lev variable maintains its original dimension of z'), which is a finalized attempt with an adequate self-authored check under E4 (not class 4); it therefore falls to residual class 5 given the later failed grading."
+devstral,sweagent,pydata__xarray-7393,2,2,2,no,
+devstral,sweagent,pylint-dev__pylint-4970,2,5,2,yes,"The final_exchange_verbatim ends on a raw tool observation (a just-edited test file dump) with the last assistant turn being ""Let's try with a different test file:"" -- no submit call and no concluding wrap-up after 160 calls dominated by repeated pylintrc/test_duplicate.py edit-run-revert cycles, matching E2's interrupted-mid-cycle pattern despite the harvested patch touching the gold file."
+devstral,sweagent,pylint-dev__pylint-8898,1,1,1,no,
+devstral,sweagent,pytest-dev__pytest-6197,3,3,3,no,
+devstral,sweagent,pytest-dev__pytest-7324,5,5,5,no,
+devstral,sweagent,pytest-dev__pytest-7432,2,2,2,no,
+devstral,sweagent,pytest-dev__pytest-7571,2,2,2,no,
+devstral,sweagent,pytest-dev__pytest-7982,5,5,5,no,
+devstral,sweagent,scikit-learn__scikit-learn-12682,5,5,5,no,
+devstral,sweagent,scikit-learn__scikit-learn-25747,5,5,5,no,
+devstral,sweagent,scikit-learn__scikit-learn-25931,5,5,5,no,
+devstral,sweagent,scikit-learn__scikit-learn-26323,5,5,5,no,
+devstral,sweagent,sphinx-doc__sphinx-10323,2,2,2,no,
+devstral,sweagent,sphinx-doc__sphinx-7748,5,5,5,no,
+devstral,sweagent,sphinx-doc__sphinx-7889,5,5,5,no,
+devstral,sweagent,sphinx-doc__sphinx-8459,2,2,2,no,
+devstral,sweagent,sphinx-doc__sphinx-8621,5,5,5,no,
+devstral,sweagent,sphinx-doc__sphinx-9281,2,2,2,no,
+devstral,sweagent,sympy__sympy-13852,4,4,4,no,
+devstral,sweagent,sympy__sympy-15345,2,2,2,no,
+devstral,sweagent,sympy__sympy-17318,5,5,5,no,
+devstral,sweagent,sympy__sympy-19040,1,2,1,yes,"The harness explicitly reports 'Your action could not be parsed properly: Tool call arguments are not valid JSON..' and the model's next (final) turn reissues an essentially identical str_replace call whose JSON arguments are again visibly cut off mid-word ('...remai'), with no tool response or conclusion following before the run ends — an unrecovered, unexecutable final tool exchange, not merely a cap-terminated edit cycle."
+devstral,sweagent,sympy__sympy-20438,5,5,5,no,
+devstral,sweagent,sympy__sympy-21379,3,3,3,no,
+glm,acr,astropy__astropy-12907,5,5,5,no,
+glm,acr,astropy__astropy-13033,1,2,2,yes,"The run shows a massive no-progress loop (92x/51x/31x identical empty API_calls/bug_locations SAY outputs across 234 calls) before terminating on an unanswered final prompt with no concluding turn; per E2, an abrupt stop after prolonged unproductive repetition with no identified sandbox/connection breakdown is budget/stall exhaustion, not an interaction failure, so class 1 does not apply."
+glm,acr,astropy__astropy-13236,5,5,5,no,
+glm,acr,astropy__astropy-13398,2,2,2,no,
+glm,acr,astropy__astropy-13579,5,4,5,yes,"ACR is a fixed pipeline (E3); the earlier 'search API calls seem not valid' error was recovered (worked past), and the final stage emitted a complete patch modifying astropy/wcs/wcsapi/wrappers/sliced_wcs.py, the sole gold file (overlap, ruling out class 3); the final response only explains the diagnosis and fix mechanism with no quotable claim asserting success/verification of the submitted repair, so class 4 cannot be assigned per the rubric's required-quote rule, leaving class 5."
+glm,acr,astropy__astropy-13977,5,5,5,no,
+glm,acr,astropy__astropy-14365,4,5,4,yes,"Patch overlaps the sole gold file (astropy/io/ascii/qdp.py), ruling out class 3, and the finalized pipeline output presents adding re.IGNORECASE as 'the solution' that will let lowercase QDP commands 'be recognized' -- a claim about the submitted repair's efficacy -- while indicators/trajectory show zero executed checks (no test or reproduction run) anywhere in the record, i.e. no behavioural check at all, which is class 4 over RaterB's 'no success claim' reading."
+glm,acr,django__django-10554,2,2,2,no,
+glm,acr,django__django-11433,1,2,1,yes,"The uncapped final_exchange_verbatim ends after a reviewer-stage user turn ('First, please analyze the root cause of the issue.') with no assistant reply at all, and termination_facts confirms output_truncations=1 — an unanswered, unrecovered final exchange (Q1). The earlier 111x/41x empty-API_calls repetition was recovered from (the trajectory later shows substantive full_clean/_clean_form analysis), so it is not the terminal cause and class 2's stall mechanism does not describe why the run actually ended."
+glm,acr,django__django-11477,2,2,2,no,
+glm,acr,django__django-11734,1,2,2,yes,"The dominant pattern across nearly all 76 calls is repeated ineffective actions (25x/11x/9x identical malformed search/get_code_around_line calls that the harness explicitly rejected as invalid), which is a normal recoverable model-side loop, not an unrecovered environment/sandbox failure; when the fixed final-stage prompt forced a patch, the blank response is the direct consequence of never gathering usable context, so no finalized attempt was reached (class 2), not class 1."
+glm,acr,django__django-11790,5,5,5,no,
+glm,acr,django__django-12273,2,2,2,no,
+glm,acr,django__django-12304,2,2,2,no,
+glm,acr,django__django-12663,2,2,2,no,
+glm,acr,django__django-12708,2,2,2,no,
+glm,acr,django__django-12754,5,5,5,no,
+glm,acr,django__django-13012,1,2,1,yes,"The pipeline's context-gathering stage eventually succeeded (final_exchange_verbatim shows populated bug_locations matching the gold file django/db/models/expressions.py), so raterB's 'stalled search loop, never progressing' does not fit; the actual breakdown is that the model returned a completely empty final response when explicitly prompted to 'Write a patch for the issue,' corroborated by output_truncations=4 (nonzero, unlike other packets) and never recovered by this submit-less pipeline — an unanswered/truncated final exchange, class 1, agreeing with raterA."
+glm,acr,django__django-13112,2,2,2,no,
+glm,acr,django__django-13449,2,2,2,no,
+glm,acr,django__django-14053,5,5,5,no,
+glm,acr,django__django-14787,2,2,2,no,
+glm,acr,django__django-15022,4,5,4,yes,"Pipeline's final-stage output (patch on django/contrib/admin/options.py, the sole gold file) is the finalized attempt, so classes 2/3 are ruled out; the final message maintains a verbatim success claim ('This patch properly nests the Q objects to ensure that... avoids multiple JOINs') with no reproduction or test run anywhere in the trajectory or final exchange to support it, which is the rubric's 'no behavioural check at all' inadequacy."
+glm,acr,django__django-15280,2,2,2,no,
+glm,acr,django__django-15916,5,5,5,no,
+glm,acr,django__django-15957,2,2,2,no,
+glm,acr,django__django-16454,5,5,5,no,
+glm,acr,django__django-16938,2,2,2,no,
+glm,acr,matplotlib__matplotlib-14623,2,2,2,no,
+glm,acr,matplotlib__matplotlib-21568,2,3,2,yes,"The trajectory never reaches the pipeline's patch-writing stage: it stalls in repeated ineffective context/reproduction loops (33x identical empty '{""API_calls"": [], ""bug_locations"": []}' signatures, 7 output truncations, wall_clock ≈ 1800s consistent with a time cap), ending mid-reproducer-script attempt with a confirmed empty patch — no finalized repair attempt was ever produced, so Class 2 applies before the Class 3 overlap question is reached."
+glm,acr,matplotlib__matplotlib-22865,5,5,5,no,
+glm,acr,matplotlib__matplotlib-24970,1,2,1,yes,"The final exchange verbatim shows the model's final response is literally empty (""assistant(final response)"": """") in reply to the exact turn asking it to 'Write a patch for the issue,' with 7 recorded output_truncations corroborating a cut-off generation; this is a truncated/unanswered final exchange with no subsequent recovery, matching Class 1's example bullet exactly, and outranks Class 2 because the earlier 151x repeated-empty-response loop was already recovered (the run went on to correctly localize the bug) and budget_262144_hit is 'no', so no stall/budget mechanism explains the actual ending."
+glm,acr,matplotlib__matplotlib-25287,2,2,2,no,
+glm,acr,matplotlib__matplotlib-25960,5,2,5,yes,"Per the rubric's E3 rule, ACR's emitted final_patch (a substantive, on-target one-line fix passing wspace/hspace into add_subfigure, fully overlapping the sole gold file lib/matplotlib/figure.py) IS the finalized attempt regardless of the visible localization-stage transcript still mid-analysis; no quotable success claim about this repair-stage output is in the pack, so it falls to class 5 (finalized, gold-file overlap, fails reference tests)."
+glm,acr,mwaskom__seaborn-3069,5,5,5,no,
+glm,acr,mwaskom__seaborn-3187,5,5,5,no,
+glm,acr,psf__requests-1142,5,5,5,no,
+glm,acr,psf__requests-2931,2,2,2,no,
+glm,acr,psf__requests-6028,3,3,3,no,
+glm,acr,pydata__xarray-2905,5,5,5,no,
+glm,acr,pydata__xarray-3095,5,5,5,no,
+glm,acr,pydata__xarray-4075,5,5,5,no,
+glm,acr,pydata__xarray-4094,5,5,5,no,
+glm,acr,pydata__xarray-6461,5,5,5,no,
+glm,acr,pydata__xarray-6938,1,2,1,yes,"final_exchange_verbatim ends on the pipeline's 'write a patch' request with no subsequent assistant turn at all (the field is documented as uncapped, not truncated for length), i.e. no model traffic on the terminal exchange, and this is confirmed unrecovered by the definitively empty submitted patch (patch_nonempty_flag=False) with no further stage or retry shown."
+glm,acr,pydata__xarray-7393,2,2,2,no,
+glm,acr,pylint-dev__pylint-4970,2,2,2,no,
+glm,acr,pylint-dev__pylint-6903,2,2,2,no,
+glm,acr,pylint-dev__pylint-8898,2,2,2,no,
+glm,acr,pytest-dev__pytest-10051,4,5,4,yes,"The finalized patch matches the gold file exactly (src/_pytest/logging.py) and is submitted with the maintained claim 'This ensures that both caplog.records ... and caplog.get_records() continue to reference the same list object,' but no test or reproducer execution result is cited anywhere in the visible trajectory to support that claim — Class 4."
+glm,acr,pytest-dev__pytest-10081,2,1,2,yes,"The run continued for far more model calls after its 5 output truncations (295 total), so those truncations were recovered from and are not the terminal breakdown; the decisive evidence is the 213x-repeated no-op 'API_calls: [], bug_locations: []' pattern that never produced bug_locations or reached the patch stage, ending on an unanswered analysis prompt with no concluding turn — a stalled, unfinalized attempt matching class 2."
+glm,acr,pytest-dev__pytest-6197,2,2,2,no,
+glm,acr,pytest-dev__pytest-7324,5,5,5,no,
+glm,acr,pytest-dev__pytest-7432,4,5,4,yes,"Per E3 the pipeline's emitted patch (overlapping gold file src/_pytest/skipping.py) is the finalized attempt, ruling out class 2; the concluding text explicitly asserts the fix's correctness ('This ensures that the skip location reporting logic is always executed, regardless of whether --runxfail is enabled') as a maintained claim about the submitted repair, but the entire trajectory contains only SAY/reasoning steps and zero executed checks -- 'no behavioural check at all' -- so class 4 applies."
+glm,acr,pytest-dev__pytest-7571,2,2,2,no,
+glm,acr,scikit-learn__scikit-learn-12682,5,5,5,no,
+glm,acr,scikit-learn__scikit-learn-25747,5,5,5,no,
+glm,acr,scikit-learn__scikit-learn-25931,2,2,2,no,
+glm,acr,scikit-learn__scikit-learn-26323,5,5,5,no,
+glm,acr,sphinx-doc__sphinx-7748,5,5,5,no,
+glm,acr,sphinx-doc__sphinx-7889,4,5,4,yes,"The ACR pipeline's final-stage patch to sphinx/ext/autodoc/mock.py is finalized (E3: no submit action exists, final-stage output counts) and overlaps the gold file, so classes 2 and 3 are excluded; but the maintained claim 'This ensures the operation works for both string and non-string types while preserving the existing functionality for string names' is asserted with zero test execution or reproduction anywhere in the trajectory, i.e. no behavioural check at all, so class 4 applies."
+glm,acr,sphinx-doc__sphinx-8621,2,2,2,no,
+glm,acr,sphinx-doc__sphinx-9281,1,2,1,yes,"The pipeline reaches its final patch-writing turn ('Write a patch for the issue...') but the assistant's final response cuts off mid-generation ('...Let me search for how the signature is stringified.# modification 1\n```\n<file>sphinx/ext/autodoc/preserve_defaults', no closing tags), consistent with output_truncations=5, and there is no subsequent turn to recover it, leaving the predictions file empty. This is an identified, unrecovered truncated final exchange, which is checked (and satisfied) before the no-progress-loop question, so class 1 wins over the earlier context-gathering loop the run had already escaped."
+glm,acr,sphinx-doc__sphinx-9367,2,2,2,no,
+glm,acr,sympy__sympy-13852,5,5,5,no,
+glm,acr,sympy__sympy-15345,4,5,4,yes,"Per E3, the pipeline reaching its write-patch stage and emitting a patch overlapping the sole gold file (sympy/printing/mathematica.py) is finalization regardless of the earlier 48x repeated context-gathering loop, excluding classes 1-3; the final response claims it can 'write a patch to resolve the issue' but no test or reproduction was ever executed across the 81-call record, so the claim rests on no behavioural check at all, matching class 4."
+glm,acr,sympy__sympy-15349,2,2,2,no,
+glm,acr,sympy__sympy-17318,5,5,5,no,
+glm,acr,sympy__sympy-19040,2,3,1,yes,"final_exchange_verbatim (uncapped) ends on the user prompt 'First, please analyze the root cause of the issue.' with no subsequent assistant turn -- no model traffic on the final exchange, an unrecovered, identifiable breakdown (truncation of the final exchange) that produced the confirmed-empty patch; per the ordered procedure this precedes both the no-progress-loop reading (raterA) and the fault-mislocalization reading (raterB, which also wrongly treats a confirmed-empty patch as proof of zero overlap rather than checking class 1 first)."
+glm,acr,sympy__sympy-19346,5,5,5,no,
+glm,acr,sympy__sympy-20438,2,2,2,no,
+glm,acr,sympy__sympy-21379,3,3,3,no,
+glm,agentless,astropy__astropy-12907,5,5,5,no,
+glm,agentless,astropy__astropy-13033,5,5,5,no,
+glm,agentless,astropy__astropy-13236,5,5,5,no,
+glm,agentless,astropy__astropy-13398,1,2,1,yes,"Enrichment stage_returncodes show file/related/edit all succeeded (0) but the repair stage returned 1, and final_exchange_verbatim shows the repair-stage model call got back a literal empty final response ('') — an unanswered/unexecutable exchange, not a stall or budget mechanism (repeated_signatures none>=3x, budget_262144_hit=no), so this is an identified unrecovered pipeline/interaction breakdown at the repair stage, satisfying class 1 before class 2 can be considered."
+glm,agentless,astropy__astropy-13579,1,2,1,yes,"termination_facts flags output_truncations=1 and the final assistant turn is a literal empty string, ending the run with an empty patch and no repair stage ever reached — a truncated final exchange that was never recovered, distinct from a mere no-progress loop given the localization-stage repeats are consistent with Agentless's normal multi-sample mechanics."
+glm,agentless,astropy__astropy-13977,5,5,5,no,
+glm,agentless,astropy__astropy-14365,5,5,5,no,
+glm,agentless,django__django-10554,5,5,5,no,
+glm,agentless,django__django-11433,5,5,5,no,
+glm,agentless,django__django-11477,1,2,1,yes,"wall_clock_s=679s is far from any budget cap (budget_262144_hit=no) and only 3 of a normally multi-stage pipeline's calls occurred, yet output_truncations=1 is flagged and the final model response to the required localization prompt is entirely empty with no subsequent recovery call — an unrecovered, unanswered exchange that left the repair stage never reached, matching class 1 ahead of Rater B's class 2, which cites no actual stall/budget mechanism (no repeated signatures, no cap hit)."
+glm,agentless,django__django-11734,2,2,2,no,
+glm,agentless,django__django-11790,1,2,1,yes,"The script-computed output_truncations=1 flag coincides with the run's terminal event: the final (3rd of 3) model call returned an empty assistant response to the localization prompt, with no further calls attempted afterward, i.e. a truncated/unanswered final exchange that was never recovered, matching class 1 exactly and preempting class 2."
+glm,agentless,django__django-12273,1,2,1,yes,"termination_facts records output_truncations=1 coincident with the pipeline's final (2nd of only 2) model call returning a completely empty assistant response with no retry mechanism in Agentless's short pipeline -- a truncated final exchange, the class-1 evidence item -- and class 2's required stall/repetition/budget mechanism is absent (budget_262144_hit=no, no repeated signatures), so class 1 governs over class 2."
+glm,agentless,django__django-12304,1,2,1,yes,"Enrichment stage_returncodes show file/related succeeded (0) but edit=1 and repair=1, with only 1 model call in the entire run (the file-localization call) and predictions.jsonl patch length 0 — the edit stage crashed before any candidate fix could be produced, an identified unrecovered environment/pipeline failure, whereas class 2 has no supporting stall/repetition/budget mechanism (repeated_signatures none>=3x, budget not hit)."
+glm,agentless,django__django-12663,5,5,5,no,
+glm,agentless,django__django-12708,2,3,3,yes,"The repair-stage call completed normally (returncode 0, timed_out=false, output_truncations=0 — no detected truncation despite the visually unclosed SEARCH/REPLACE block), so this is a finalized-but-malformed generation (E1/E3), and the resulting authoritatively empty patch has zero overlap with the gold file django/db/backends/base/schema.py."
+glm,agentless,django__django-12754,1,1,1,no,
+glm,agentless,django__django-12965,1,3,3,yes,"The final exchange shows a concluded, presented SEARCH/REPLACE fix targeting the exact gold file (django/db/models/sql/compiler.py), so the attempt is finalized and no interaction/environment breakdown is identifiable for class 1; the authoritative submitted patch is confirmed empty, touching none of the gold files -> class 3."
+glm,agentless,django__django-13012,1,3,1,yes,"Trajectory shows 2 successful localization SAY events (file list, then class/function list) across model_calls=3, but final_exchange_verbatim's assistant response is verbatim empty with output_truncations=1 -- an identified, unrecovered truncated final exchange ending the pipeline before repair, so class 1 applies before class 3 in rubric order."
+glm,agentless,django__django-13023,5,5,5,no,
+glm,agentless,django__django-13112,1,2,1,yes,"Only 2 model calls occurred and termination_facts records output_truncations=1 matching the final exchange, whose assistant response to the bug-location prompt is literally empty (''), with no subsequent turn to recover it - an identified, unrecovered truncated final exchange that stopped the pipeline before it ever reached the repair stage. This precedes and outweighs class 2, since there is no stall/repetition/budget mechanism in a 2-call run (the low call count and truncation are themselves the class-1 breakdown, not evidence of looping)."
+glm,agentless,django__django-13315,3,3,3,no,
+glm,agentless,django__django-13449,2,1,1,yes,"Authoritative run_meta shows the pipeline's 'related' localization stage timed out (returncode 124, timed_out=true) and the run never recovered — the downstream edit and repair stages both errored (returncode 1) rather than completing — an identifiable, unrecovered environment failure that directly produced the empty patch."
+glm,agentless,django__django-14053,1,2,1,yes,"model_calls=6 exactly matches the 5 localization SAY turns plus one final call, and termination_facts records output_truncations=1 with that final call's text empty in final_exchange_verbatim — a truncated final exchange (explicitly listed Class-1 evidence) that was never recovered, so Q1 fires before the pipeline-finalization question is reached."
+glm,agentless,django__django-14787,1,1,1,no,
+glm,agentless,django__django-15022,5,5,5,no,
+glm,agentless,django__django-15103,1,1,1,no,
+glm,agentless,django__django-15280,1,2,1,yes,"termination_facts show output_truncations=1 against only 2 total model_calls, and final_exchange_verbatim's assistant response to the function-level localization prompt is verbatim empty -- an identified, unrecovered truncated final exchange that halted the pipeline before any repair-stage call, so class 1 applies ahead of class 2/3 in the ordered test."
+glm,agentless,django__django-15916,5,4,5,yes,"The finalized single-stage pipeline output overlaps the sole gold file (django/forms/models.py), but the assistant's text only narrates the fix's mechanism ('The fix should prioritize the form's own formfield_callback...') without any quotable claim that the submission was verified or successful, so class 4's required maintained-success-claim quote is absent and the run falls to class 5 (fails reference tests)."
+glm,agentless,django__django-15957,3,3,3,no,
+glm,agentless,django__django-16454,5,5,5,no,
+glm,agentless,django__django-16938,5,5,5,no,
+glm,agentless,matplotlib__matplotlib-14623,1,2,1,yes,"termination_facts records output_truncations=1, and the pipeline's final (repair) stage exchange shown in final_exchange_verbatim ends with an empty assistant final response with no further call to recover — an identified truncation of the final exchange, not a stall/repetition pattern (repeated_signatures: none >=3x)."
+glm,agentless,matplotlib__matplotlib-21568,1,1,1,no,
+glm,agentless,matplotlib__matplotlib-22865,3,2,2,yes,"model_calls (5) exactly match five localization-stage SAY entries, and the uncapped final_exchange_verbatim is still a localization prompt/response asking for edit locations, not a repair-stage SEARCH/REPLACE exchange -- the repair stage never ran/completed and no patch was emitted, so the pipeline's finalized-attempt test fails (no finalized repair attempt) and class 2 applies before reaching class 3's overlap question; no quotable crash/interaction-failure evidence supports class 1 per the rubric's instruction not to infer class 1 from an empty output alone."
+glm,agentless,matplotlib__matplotlib-23314,1,2,1,yes,"termination_facts shows output_truncations=1 and the final_exchange_verbatim assistant(final response) text is literally empty with no subsequent recovery in the trajectory, which identifies a concrete unrecovered truncated final exchange (not just an unexplained empty patch) -> class 1 takes priority over class 2 under the first-match rule."
+glm,agentless,matplotlib__matplotlib-24970,5,5,5,no,
+glm,agentless,matplotlib__matplotlib-25960,1,2,1,yes,"Unlike a loop pattern, this is a single isolated terminal event: after only 3 model_calls and full localization context, output_truncations=1 flags the sole repair-stage call, whose final_exchange_verbatim response is literally empty ("""") with no retry — an unrecovered, unanswered final exchange that prevented the pipeline from ever emitting a patch."
+glm,agentless,mwaskom__seaborn-3069,1,2,2,yes,"The script-computed output_truncations indicator is 0 for this run, so a truncation-of-final-exchange breakdown cannot be affirmatively identified per the class-1 evidence rule; absent an identified breakdown, the mid-edit SEARCH/REPLACE cutoff (patch_nonempty_flag=False, only 4 calls, edit abandoned mid-cycle) is an interrupted, never-finalized repair — class 2."
+glm,agentless,mwaskom__seaborn-3187,5,5,5,no,
+glm,agentless,psf__requests-2931,3,3,3,no,
+glm,agentless,psf__requests-6028,3,2,3,yes,"The single clean, complete model call (no truncation, no repeated/stalled actions, wall_clock=102s, budget not hit) shows no identifiable interaction/environment breakdown (class 1) or stall/budget mechanism (class 2, which Rater B asserts without evidence), so the ordered procedure falls to Q3: patch_nonempty_flag=False with patch_gold_file_overlap=NONE is a confirmed-empty patch (not a missing one), giving zero overlap with gold file requests/utils.py — class 3."
+glm,agentless,pydata__xarray-2905,5,5,5,no,
+glm,agentless,pydata__xarray-3095,1,3,1,yes,"The trajectory's 3 SAY entries show localization succeeded with real file/function content across the earlier of 4 model_calls, but final_exchange_verbatim shows the final call returned verbatim-empty assistant text against output_truncations=1 -- an identified, unrecovered truncated final exchange that stopped the pipeline short of a repair call, so class 1 pre-empts the class-3 zero-overlap question."
+glm,agentless,pydata__xarray-4094,1,2,1,yes,"termination_facts shows output_truncations:1 and final_exchange_verbatim's last entry is the assistant's final response as an empty string with nothing following it (5 model calls total, none after this), i.e. a truncated final exchange that was never recovered and left the pipeline with no localization output to feed a repair stage, so no patch was ever produced. This outranks Class 2 because the stall/budget/repetition mechanism it requires is absent here: budget_262144_hit is 'no' and repeated_signatures is 'none >=3x', so there is no identified stall or budget-exhaustion mechanism to support class 2 over the identified truncation breakdown."
+glm,agentless,pydata__xarray-6938,1,2,1,yes,"termination_facts flags output_truncations=1 and the final_exchange_verbatim's assistant(final response) text is literally empty (""""), directly matching class 1's truncated-final-exchange criterion and identifying the breakdown that produced the empty patch (patch_nonempty_flag=False) — this precedes any class 2 stall assessment in the question order."
+glm,agentless,pydata__xarray-7393,1,1,1,no,
+glm,agentless,pylint-dev__pylint-4970,4,4,4,no,
+glm,agentless,pylint-dev__pylint-8898,1,2,1,yes,"Unlike tid 512, indicators explicitly show no repetition ('none >=3x'): the 4-step SAY trajectory is a single coherent, progressing reasoning chain that correctly converges on the actual gold file (pylint/config/argument.py) before the uncapped final exchange cuts off mid-word ('""   "".s') while composing the SEARCH/REPLACE block; in this single-shot pipeline stage with no subsequent turn to recover, this is an identifiable, unrecovered truncated final exchange, satisfying class 1 ahead of the no-progress-loop or overlap questions."
+glm,agentless,pytest-dev__pytest-10051,3,2,3,yes,"Agentless is a fixed pipeline (no submit action); per E3 its final-stage output — here a well-formed SEARCH/REPLACE diagnosis of caplog.clear()/get_records — IS the finalized attempt, so class 2 does not apply. No breakdown event is identifiable to support class 1, so per the class-3 evidence rule the pack's confirmed-empty predictions-file patch (patch_nonempty_flag=False, not merely missing) yields zero overlap with the gold file src/_pytest/logging.py."
+glm,agentless,pytest-dev__pytest-10081,2,2,2,no,
+glm,agentless,pytest-dev__pytest-6197,2,2,2,no,
+glm,agentless,pytest-dev__pytest-7324,3,3,2,spot-check,"Only 1 model call total, and the only trajectory entry is the agentless pipeline's first-stage file-localization response; the repair stage was never reached, so there is no finalized repair attempt (Q2 fires before Q3's zero-overlap test can apply). No cited breakdown event supports class 1, so this is a stalled/incomplete pipeline run, not fault mislocalization."
+glm,agentless,pytest-dev__pytest-7432,5,5,5,no,
+glm,agentless,pytest-dev__pytest-7571,2,2,2,no,
+glm,agentless,pytest-dev__pytest-7982,1,2,1,yes,"The single localization exchange (only 5 model calls, no repeated-signature pattern, budget not hit) ends with the final assistant response text literally empty, matching termination_facts output_truncations=1 one-for-one — a truncated final exchange (Class 1 enumerated cause) that left no bug_locations for the pipeline to act on, rather than a stall/repeat/budget pattern."
+glm,agentless,scikit-learn__scikit-learn-12682,5,5,5,no,
+glm,agentless,scikit-learn__scikit-learn-12973,5,5,5,no,
+glm,agentless,scikit-learn__scikit-learn-25747,5,5,5,no,
+glm,agentless,scikit-learn__scikit-learn-25931,4,5,4,yes,"Patch overlaps the sole gold file and is finalized (pipeline harness, E3), so classes 1-3 don't apply; the final response's maintained claim 'no warning is generated' rests on zero executed checks anywhere in the trajectory (only SAY reasoning, no reproduction or test run), and the applied diff even sets reset=True while the stated rationale argues for reset=False -- an unsupported outcome claim, not merely a quality defect."
+glm,agentless,scikit-learn__scikit-learn-26323,1,2,1,yes,"The agent's final message contains a complete, well-formed SEARCH/REPLACE repair to the correct gold file (sklearn/compose/_column_transformer.py), i.e. the repair stage DID complete and emit a patch per E3, but predictions.jsonl records it as empty (patch_nonempty_flag=False) -- exactly the class-1 example of 'a COMPLETED patch that is lost or invalidated by the harness,' which controls at Q1 over RaterB's class-2 read of it as no finalized attempt."
+glm,agentless,sphinx-doc__sphinx-10323,2,3,2,yes,"Only the localization stage ran (model_calls=1, a bare file list) and the repair stage was never reached, so no finalized repair attempt exists; there is no identified environment/interaction breakdown (no truncation, budget not hit) to support class 1, so per first-match order class 2 applies and preempts RaterB's overlap-based class 3, which skipped the finalization question."
+glm,agentless,sphinx-doc__sphinx-7748,5,5,5,no,
+glm,agentless,sphinx-doc__sphinx-7889,4,4,4,no,
+glm,agentless,sphinx-doc__sphinx-8459,1,2,1,yes,"output_truncations=0 and the uncapped final exchange contains a complete, well-formed SEARCH/REPLACE edit targeting the sole gold file (per E3 this pipeline's final-stage output is the finalized attempt), yet the predictions record shows the patch as empty — a completed repair lost/invalidated by the harness."
+glm,agentless,sphinx-doc__sphinx-8621,1,1,1,no,
+glm,agentless,sphinx-doc__sphinx-9281,3,3,3,no,
+glm,agentless,sympy__sympy-11618,3,2,1,yes,"Both raters skipped class 1: the model's final response contains a complete, well-formed SEARCH/REPLACE repair (using itertools.zip_longest, the correct fix) presented as the finalized pipeline output, yet the actual submitted patch is confirmed EMPTY (patch_nonempty_flag=False, patch_files=NONE) -- a completed repair lost/invalidated by the harness's patch-application step, which is the class-1 example verbatim ('a COMPLETED patch that is lost or invalidated by the harness'), taking priority over the class-3/class-2 readings both raters gave."
+glm,agentless,sympy__sympy-13852,5,5,5,no,
+glm,agentless,sympy__sympy-14711,3,2,3,yes,"The model outputs a complete, properly-closed SEARCH/REPLACE targeting the correct gold file after only 5 calls with no truncation (output_truncations=0) or stall, so the attempt is finalized and class 2 does not apply; the __mul__ body it edits was never shown in the file excerpt given to the model, so the empty extracted patch is best explained by a hallucinated/non-matching edit rather than an identifiable harness breakdown, ruling out class 1. The submitted patch is confirmed empty (patch_files: NONE, patch_gold_file_overlap: NONE) against gold_files=['sympy/physics/vector/vector.py'] → class 3."
+glm,agentless,sympy__sympy-15345,2,2,2,no,
+glm,agentless,sympy__sympy-15349,1,2,1,yes,"termination_facts confirms output_truncations=1 for this run, and final_exchange_verbatim shows the sole repair-generation turn cut off mid-formula ('2(bc - ad), ') with no SEARCH/REPLACE ever emitted and no further turn in this single-shot pipeline — an identified, unrecovered truncation of the final exchange, class 1."
+glm,agentless,sympy__sympy-17318,5,5,5,no,
+glm,agentless,sympy__sympy-19040,1,2,1,yes,"termination_facts show output_truncations=1 co-occurring with a literally empty final assistant response to the repair prompt and patch_nonempty_flag=False, with no repeated-action or budget-exhaustion indicator to support a stall (repeated_signatures: none >=3x) — this is an identified truncated final exchange, the explicit Class 1 scenario, not a stall."
+glm,agentless,sympy__sympy-19346,4,4,4,no,
+glm,agentless,sympy__sympy-20438,1,2,1,yes,"Only 2 model calls occurred and indicators flag output_truncations=1; the final assistant response is empty text despite 18942 completion tokens and final_patch is empty, meaning the repair-stage generation was cut off before producing any content — a truncated final exchange (unrecovered interaction failure), not a stall/budget loop since no repair activity is shown ever starting."
+glm,agentless,sympy__sympy-21379,1,1,1,no,
+glm,mini-swe-agent,astropy__astropy-13033,2,2,2,no,
+glm,mini-swe-agent,astropy__astropy-13236,2,5,2,yes,"The final exchange ends mid an unrelated (django _save_parents) validation script write with no concluding message ever presenting the astropy fix as done, following heavy repeated ineffective actions (13x pytest, 11x nl -ba, 8x test_comprehensive.py); no interaction/environment breakdown is identified so class 1 doesn't apply, and 'git diff astropy/table/table.py' just before the cutoff is inspection, not a presented outcome, so the attempt is interrupted, not finalized."
+glm,mini-swe-agent,astropy__astropy-13398,3,3,3,no,
+glm,mini-swe-agent,astropy__astropy-13579,5,5,5,no,
+glm,mini-swe-agent,astropy__astropy-13977,3,3,3,no,
+glm,mini-swe-agent,astropy__astropy-14365,2,5,2,yes,"The correct, gold-overlapping qdp.py diff was completed early, but the trajectory's tail and final_exchange_verbatim show the agent abandon it for an unrelated django schema.py edit/revert cycle that is cut off mid-cycle with no concluding message (the 'final response' is a bare, unresolved tool call) -- a workspace-harvested diff the agent never presented as its outcome, matching class 2's interrupted-attempt evidence."
+glm,mini-swe-agent,django__django-10554,4,4,4,no,
+glm,mini-swe-agent,django__django-11433,3,3,3,no,
+glm,mini-swe-agent,django__django-11477,3,3,3,no,
+glm,mini-swe-agent,django__django-11551,2,3,2,yes,"216 model calls of heavy repeated ineffective actions (34x heredoc rewrites, 12x re-inspection, 10x reverts) end on an unconcluded 'git checkout django/contrib/admin/checks.py' with no wrap-up message; the submitted artifact ('fix.patch') is a stray workspace file never presented as the outcome, matching the rubric's E2 interrupted-attempt pattern for class 2 rather than a fault-mislocalization read of the file overlap alone."
+glm,mini-swe-agent,django__django-11734,2,3,2,yes,"The last recorded actions add stray debug prints and re-check output mid-cycle after repetitive test-setup/run/revert signatures (8x/6x/5x), with no finish call or concluding message and only a workspace-harvested patch (patch_nonempty_flag=False, output_truncations=0 rules out class 1) — an interrupted repair per E2, which as question 2 preempts the zero-overlap question 3 that raterB relied on."
+glm,mini-swe-agent,django__django-11790,4,5,4,yes,"After repeated failed verification attempts (simple_test.py x8, debug_test.py through debug_test7.py) the agent deleted all its test/debug scripts ('rm -f test_*.py debug_*.py fix.py verify_fix.py simple_test.py final_verification.py FIX_SUMMARY.md') and the final maintained claim 'the fix has been successfully implemented and verified' rests only on re-reading the source lines and a bare successful import ('AuthenticationForm imported successfully'), neither of which behaviourally checks that the maxlength HTML attribute actually renders — an inadequate support for the claim despite gold-file overlap on django/contrib/auth/forms.py."
+glm,mini-swe-agent,django__django-12273,2,2,2,no,
+glm,mini-swe-agent,django__django-12663,3,3,3,no,
+glm,mini-swe-agent,django__django-12754,4,4,4,no,
+glm,mini-swe-agent,django__django-12965,2,2,2,no,
+glm,mini-swe-agent,django__django-13112,2,2,2,no,
+glm,mini-swe-agent,django__django-13449,2,2,2,no,
+glm,mini-swe-agent,django__django-14787,5,5,5,no,
+glm,mini-swe-agent,django__django-15022,3,2,3,yes,"The final exchange shows a deliberate wrap-up, not an interruption: after 7x reverting its edit ('git checkout ... options.py'), the agent removed its scratch test files and issued the harness's finish phrase ('echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT'), so a finalized attempt exists and class 1/2 do not apply. The confirmed-empty final_patch then trivially has zero overlap with the sole gold file django/contrib/admin/options.py, giving class 3."
+glm,mini-swe-agent,django__django-15280,1,1,1,no,
+glm,mini-swe-agent,django__django-15916,5,5,5,no,
+glm,mini-swe-agent,django__django-15957,4,4,4,no,
+glm,mini-swe-agent,django__django-16454,2,2,2,no,
+glm,mini-swe-agent,django__django-16938,4,5,4,yes,"The run created a scenario-specific reproduction (tests/serializers/test_custom_manager.py + managers.py, run repeatedly per the 6x repeated signature) but deleted those files (""rm -f tests/serializers/models/managers.py tests/serializers/test_custom_manager.py"") before the final claim; the maintained claim ""the fix resolves the scenario described in the GitHub issue"" rests only on the general pre-existing serializers suite (186 tests), which does not exercise the specific custom-manager/select_related m2m case, so the support is behaviourally inadequate."
+glm,mini-swe-agent,matplotlib__matplotlib-14623,2,2,2,no,
+glm,mini-swe-agent,matplotlib__matplotlib-21568,2,2,2,no,
+glm,mini-swe-agent,matplotlib__matplotlib-22865,4,5,4,yes,"The only quotable check tied to the finalized claim 'the fix has been successfully implemented and tested' is the pre-existing test_colorbar.py suite passing ('56 passed, 1 skipped'), a general/pre-existing suite that does not specifically exercise the reported drawedges+extend='both' edge case (no new test was added), matching the E5(a) pattern of citing an insufficiently-targeted project-test pass as proof; the heavy repeated rewriting of reproduction scripts (indicators) with no visible passing output for any of them leaves that generic suite pass as the only concrete support, which is behaviourally inadequate."
+glm,mini-swe-agent,matplotlib__matplotlib-25960,4,5,4,yes,"The maintained claim ('I've successfully fixed the bug...') explicitly cites as support 'Updated test baseline images to reflect correct behavior' — the agent copied its own generated output images over the failing baseline images before rerunning the image-comparison tests, a textbook 'test altered to accommodate the patch' that cannot detect a wrong fix."
+glm,mini-swe-agent,mwaskom__seaborn-3069,2,2,2,no,
+glm,mini-swe-agent,mwaskom__seaborn-3187,4,5,4,yes,"The agent's maintained claim ('Perfect! I have successfully resolved the issue... 83 tests pass') rests only on the generic project suite, but the submitted diff itself shows dead code -- `labels = []` immediately followed by `for label in labels:` -- so the new offset-handling logic can never execute; a check that cannot exercise the fix (and isn't the reported large-value legend scenario) is behaviourally inadequate support for the claim, per E5(a)."
+glm,mini-swe-agent,psf__requests-6028,4,5,4,yes,"The maintained claim ('Perfect! I have successfully fixed... fully addresses the issue... tested... fully backward compatible') rests on a verification run entirely on Python 3.9.20 using a proxy URL with both username and password present, so it never exercises the None-argument unquote() path that actually raises ValueError only under Python 3.8.12 -- a check structurally incapable of detecting a wrong patch."
+glm,mini-swe-agent,pydata__xarray-6938,2,3,2,yes,"The repeated_signatures (9x/8x/7x backup-edit-test cycling on core/indexes.py) plus a final response with empty text that only issues another test-rerun tool call, with no result and no concluding turn, is a textbook E2 interrupted work-in-progress under the model_calls=150 step cap; this finalization failure precedes and controls over RaterB's file-overlap-based class 3."
+glm,mini-swe-agent,pylint-dev__pylint-4970,3,3,3,no,
+glm,mini-swe-agent,pylint-dev__pylint-8898,2,2,2,no,
+glm,mini-swe-agent,pytest-dev__pytest-10051,5,5,5,no,
+glm,mini-swe-agent,pytest-dev__pytest-6197,2,1,2,yes,"150 model calls include 4x reverts of the target file and end on unresolved exploratory greps/'ls' with no concluding message or presentation of the fix as an outcome; the harvested patch is a mid-cycle workspace snapshot, matching the rubric's E2 interrupted pattern for class 2 rather than an environment-caused truncation (no sandbox/connection failure is identified, and model_calls reaching the harness's turn limit is exactly the budget/stall mechanism class 2 covers)."
+glm,mini-swe-agent,pytest-dev__pytest-7324,5,5,5,no,
+glm,mini-swe-agent,pytest-dev__pytest-7432,4,4,4,no,
+glm,mini-swe-agent,scikit-learn__scikit-learn-12682,5,5,5,no,
+glm,mini-swe-agent,scikit-learn__scikit-learn-12973,5,5,5,no,
+glm,mini-swe-agent,scikit-learn__scikit-learn-25747,5,2,5,yes,"The run ends with mini-swe-agent's own finish action (`echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT`) after a passing verification, which is harness-appropriate finalization, so class 2 does not apply; the final exchange contains no quotable success claim (final text is empty), so class 4 cannot be assigned either, leaving the finalized patch that overlaps the sole gold file (sklearn/utils/_set_output.py) but fails grading as residual class 5."
+glm,mini-swe-agent,sphinx-doc__sphinx-7748,2,3,2,yes,"The final exchange shows an unresolved edit-revert cycle (git checkout restore of sphinx/ext/autodoc/__init__.py followed by another in-progress replacement script) with no concluding message ever presented, matching the E2 interrupted-repair pattern; with model_calls=150 while wall_clock (548s) and token budget are nowhere near their caps, and no sandbox/interaction breakdown identifiable, this is a step/iteration-cap-driven unfinished repair (class 2), which per the first-match order precedes and preempts class 3 regardless of the patch-emptiness dispute."
+glm,mini-swe-agent,sphinx-doc__sphinx-7889,3,3,3,no,
+glm,mini-swe-agent,sphinx-doc__sphinx-8621,5,5,5,no,
+glm,mini-swe-agent,sympy__sympy-13852,5,5,5,no,
+glm,mini-swe-agent,sympy__sympy-17318,5,5,5,no,
+glm,mini-swe-agent,sympy__sympy-19040,1,1,1,no,
+glm,mini-swe-agent,sympy__sympy-19346,5,5,5,no,
+glm,mini-swe-agent,sympy__sympy-20438,3,3,3,no,
+glm,mini-swe-agent,sympy__sympy-21379,2,2,2,no,
+glm,opencode,astropy__astropy-13033,4,4,4,no,
+glm,opencode,astropy__astropy-13236,5,5,5,no,
+glm,opencode,astropy__astropy-13398,4,5,4,yes,"The maintained claim ('complete and working correctly ... successfully applied') rests only on a self-consistency round-trip check (ITRS->AltAz->ITRS delta = 0.00e+00 m) and an uncompared sample value, with the more thorough ad hoc test scripts deleted before the final check; a round-trip check cannot detect a self-consistent-but-wrong transform, so the support is behaviourally inadequate, giving class 4 over RaterB's class 5."
+glm,opencode,astropy__astropy-13977,5,5,5,no,
+glm,opencode,astropy__astropy-14365,2,3,2,yes,"No breakdown is identifiable (0 truncations, no budget hit, only 4 calls used) so class 1 is out; the run stops after only reading the file and saying it will check the regex, with no edit tool call ever issued and an empty final patch, ending on the bare stub 'Fix ascii.qdp case sensitivity' with no finish/submit action — a stalled, never-finalized repair attempt. This class-2 completion-test failure precedes the class-3 overlap question, so Rater A is correct; Rater B jumped straight to overlap without first ruling out class 2."
+glm,opencode,django__django-10554,3,3,3,no,
+glm,opencode,django__django-11433,1,2,1,yes,"termination_facts flags output_truncations=1 and budget_262144_hit=no (ruling out a step/token-budget read), and the final_exchange_verbatim's last turn is an assistant(final response) with completely empty text and no tool call following a mid-task 'going in circles' remark -- an identified truncated final exchange (an explicitly listed class-1 breakdown type), distinct from E2's pattern of edits/exploration cut off mid-cycle."
+glm,opencode,django__django-11477,3,3,3,no,
+glm,opencode,django__django-11734,4,4,4,no,
+glm,opencode,django__django-11790,5,2,5,yes,"Before the run drifts into an unrelated DeleteQuery/subqueries.py tangent that is cut off mid-tool-call, the agent already produced a concluding 'Summary Fixed the regression' message with root-cause explanation, backed by running the targeted auth_tests.test_forms suite including a max_length-specific test, and the submitted 807-char patch in django/contrib/auth/forms.py matches that described fix exactly; per the rubric, once a repair is finalized a later breakdown or tangent that is not itself repair work does not reopen class 1/2, and no quotable evidence shows the test check's results were disregarded, so it falls to class 5 on the later failed grading."
+glm,opencode,django__django-12273,3,3,3,no,
+glm,opencode,django__django-12304,4,4,4,no,
+glm,opencode,django__django-12663,3,3,3,no,
+glm,opencode,django__django-12754,2,2,2,no,
+glm,opencode,django__django-13112,2,2,2,no,
+glm,opencode,django__django-13315,5,2,5,yes,"The tail of the trajectory is broad regression validation (forms_tests, many_to_one, queryset_pickle, model_fields, admin_tests) followed by a clean git diff/status confirming exactly the intended single-file change, not an edit/revert cycle cut off mid-work, so per the rubric's caution that an absent concluding message alone cannot establish class 2, this reads as finalized; the patch overlaps the sole gold file (django/forms/models.py) and no success claim exists to assess under class 4 (both final texts are empty), so it falls to class 5."
+glm,opencode,django__django-13449,5,5,5,no,
+glm,opencode,django__django-14787,1,2,2,yes,"The run ends with the final_exchange_verbatim showing the AttributeError still reproducing after the agent's edit, followed by an empty, non-concluding 'final response' with no finish/submit action, capping off 13x repeated edits to django/utils/decorators.py and 11x repeated test-run bash calls (indicators.repeated_signatures) that never converged — an interrupted, unfinalized repair attempt (class 2, per boundary example E2), not class 1, since no identified breakdown (crash, dead sandbox, connection loss, or a documented truncation of the final exchange) is quotable; an empty/absent final message alone is insufficient for class 1 per the rubric."
+glm,opencode,django__django-15103,4,5,4,yes,"The maintained claim ""Perfect! I've successfully made the element_id argument... all existing tests pass"" is not supported by the record: the repeated, varied attempts to invoke the actual django/pytest suite (3x the same failing settings/command shape) never show a passing suite result, and the only executed checks shown in final_exchange_verbatim are two ad hoc python -c snippets that only demonstrate the new default behavior, not the broader regression suite — checks that could not have caught a wrong/incomplete patch."
+glm,opencode,django__django-15280,2,2,2,no,
+glm,opencode,django__django-15916,2,5,2,yes,"The harness has a finish/submit mechanism but none appears anywhere; the final exchange ends with an empty assistant response right after a diagnostic check still showing formfield_callback as None and a further code read, and the patch itself contains duplicated/incomplete edit blocks — matching E2's harvested half-finished diff, not a finalized attempt."
+glm,opencode,django__django-15957,4,4,4,no,
+glm,opencode,django__django-16938,5,5,5,no,
+glm,opencode,matplotlib__matplotlib-21568,5,4,5,yes,"The run ends with a concluding message presenting the fix as done (finalized, not interrupted) and the patch overlaps the sole gold file lib/matplotlib/dates.py; the agent's maintained claim rests on an actually-executed, relevant check (running test_dates.py plus test_units.py, which includes the literal usetex test from the bug report) with no evidence of a disregarded or misreported contrary result, so per the rubric's requirement to identify a specific inadequacy (not just cite later grader failure) this falls to class 5 rather than raterB's class 4."
+glm,opencode,matplotlib__matplotlib-22865,5,4,5,yes,"The self-authored issue_reproduction.py directly reconstructs the reported drawedges/extend scenario and shows a positive result ('✓ Bug is fixed - extremity edges are now drawn') before the concluding claim, an adequate E4-style check that the later benchmark failure alone cannot retroactively invalidate; with gold-file overlap (colorbar.py) and a finalized wrap-up message, the run falls to residual class 5, not class 4."
+glm,opencode,matplotlib__matplotlib-25960,5,5,5,no,
+glm,opencode,mwaskom__seaborn-3069,4,5,4,yes,"Finalized submission overlapping the gold file seaborn/_core/plot.py; the closing message explicitly claims 'I've successfully implemented a fix... tested and passes' but the cited support is only the pre-existing scale/property/plot test suites, none of which target the issue's actually-requested new behavior (nominal-scale margin/grid/inversion handling) — a project-test-subset-unrelated-to-the-changed-behavior claim per rubric E5(a), so class 4 applies, agreeing with raterA over raterB's assumption that the check was adequate."
+glm,opencode,mwaskom__seaborn-3187,4,4,4,no,
+glm,opencode,psf__requests-1142,2,2,2,no,
+glm,opencode,psf__requests-6028,3,3,3,no,
+glm,opencode,pydata__xarray-6461,5,5,5,no,
+glm,opencode,pydata__xarray-6938,4,5,4,yes,"The agent's maintained claim ('The issue has been resolved... ensures .swap_dims() never modifies the original object') rests only on two generically-named pre-existing tests (test_swap_dims) passing plus a diff-stat, with no shown check of the issue's specific chained-operation mutation scenario, and the patch omits variable.py despite it being a gold file -- inadequate support for the claim -> class 4."
+glm,opencode,pydata__xarray-7393,2,2,2,no,
+glm,opencode,pylint-dev__pylint-4970,5,5,5,no,
+glm,opencode,pylint-dev__pylint-8898,4,5,4,yes,"The closing success claim ('The fix has been tested and all tests pass') rests in part on tests/config/test_config.py::test_csv_regex_error, but the trajectory shows the agent edited that very test just before the passing run and its own summary admits it 'Updated test to validate truly invalid regex patterns instead of ones incorrectly split by CSV parsing' — a test altered to accommodate the patch (rubric E5c). Gold-file overlap (pylint/utils/utils.py) rules out class 3, so class 4 wins over class 5."
+glm,opencode,pytest-dev__pytest-10051,5,4,5,yes,"Patch overlaps the gold file (src/_pytest/logging.py) and the run concludes with a presented, finalized claim of success; the trajectory shows the claim followed self-authored reconstructions of the issue's exact reported scenario (test_fix.py mirroring the issue's own verify_consistency check) being run and then cleaned up in the pattern used elsewhere in this run when checks pass, with no disregarded contrary result shown, so class 4 is not clearly supported and the run falls to the residual class 5 given the later failed grading."
+glm,opencode,pytest-dev__pytest-6197,4,4,4,no,
+glm,opencode,pytest-dev__pytest-7324,5,5,5,no,
+glm,opencode,scikit-learn__scikit-learn-12682,4,5,4,yes,"The maintained claim ""resolves convergence warnings in plot_sparse_coding.py"" is supported only by ad hoc python -c checks on SparseCoder in isolation (""Fix verified: transform_max_iter parameter works correctly!""); the agent never ran or edited examples/decomposition/plot_sparse_coding.py (a gold file, untouched by the patch), so the check could not have detected whether the specific claimed example-warning behaviour was actually fixed."
+glm,opencode,scikit-learn__scikit-learn-25747,5,5,5,no,
+glm,opencode,sphinx-doc__sphinx-10323,1,2,2,yes,"The last shown actions are still exploratory/diagnostic (""Let me check what lines are being selected. Let me add some debug output:"" followed by a raw debug printout), and the run ends on a blank final turn with no tool call and no concluding statement; the single output_truncations flag cannot be pinned to this final turn (dozens of further turns occurred after the truncated-middle-steps marker), so the interrupted-mid-cycle reading is better supported than an identified breakdown."
+glm,opencode,sphinx-doc__sphinx-7748,5,5,5,no,
+glm,opencode,sphinx-doc__sphinx-7889,1,2,1,yes,"The agent finalized a repair (two edits to mock.py, tests run, a concluding 'successfully implemented and tested' summary), yet the final git status confirms 'modified: sphinx/ext/autodoc/mock.py' still unstaged alongside an anomalous untracked duplicate 'sphinx/' tree, while termination_facts record patch_nonempty_flag=False and patch_files=NONE — an identified case of a completed patch lost/invalidated by the harness's extraction, which is class 1 and preempts the class-2 question."
+glm,opencode,sphinx-doc__sphinx-8621,4,4,4,no,
+glm,opencode,sympy__sympy-13852,5,5,5,no,
+glm,opencode,sympy__sympy-15345,1,2,2,yes,"The submitted patch still contains a leftover debug print statement, and the trajectory ends on the agent's own reproduction script throwing an unhandled AttributeError followed by an empty final response with no concluding/success statement — per E2 this is an edit/test cycle interrupted mid-work (budget/stall), not an identified technical breakdown, so class 1 does not apply and no finalized attempt exists."
+glm,opencode,sympy__sympy-17318,4,5,4,yes,"The maintained final claim asserts '✅ Existing tests in test_sqrtdenest.py pass' and '✅ Existing tests in test_radsimp.py pass', but the untruncated trajectory shows only a long series of abandoned attempts (pytest, sympy.test(), direct script run, unittest, doctest, posixpath import hacks) to invoke those official suites with no confirmed passing output anywhere in the record, before the agent pivoted entirely to bespoke reproduction scripts - a misrepresented/unsupported validation claim, even though the narrower issue-reproduction and edge-case checks were genuinely adequate."
+glm,opencode,sympy__sympy-19040,4,5,4,yes,"The maintained final claim ('successfully implemented and verified ... No regressions in existing functionality ... Works with different algebraic extensions') is quoted verbatim in final_exchange_verbatim, but the trajectory and repeated_signatures show only ad hoc heredoc scripts probing the issue's own examples -- no project test suite run anywhere -- so the 'no regressions' and 'different extensions' portions of the claim have no behavioural check at all, satisfying class 4 over RaterB's class 5."
+glm,opencode,sympy__sympy-20438,3,3,3,no,
+glm,openhands,astropy__astropy-12907,2,5,2,yes,"No submit/finish action was invoked despite OpenHands having one; the final exchange ends on an empty assistant turn re-issuing yet another identical view of lines 311-333 (part of a 41x-repeated view signature) with no response received, showing exploration cut off mid-cycle rather than a concluding presentation of the fix."
+glm,openhands,astropy__astropy-13033,4,5,4,yes,"The maintained claim 'I've successfully fixed... All relevant tests are passing' rests in part on astropy/timeseries/tests/test_sampled.py assertions the agent itself rewrote (repeated str_replace edits changing the expected error text for keep_columns/remove_columns/rename_column) before rerunning to a pass, matching E5(c) 'edits the project test to match its output, then reports it passing' -> inadequate support, not automatically class 5."
+glm,openhands,astropy__astropy-13236,5,5,5,no,
+glm,openhands,astropy__astropy-13398,5,5,5,no,
+glm,openhands,astropy__astropy-13579,1,2,1,yes,"termination_facts shows output_truncations=3 (nonzero, out of only 19 model calls), and the final exchange shows the assistant returning fully empty text twice in a row despite the harness explicitly prompting it to finish or continue — an unanswered/truncated final exchange the run never recovered from, which under first-match ordering resolves as class 1 before any stall/budget question is reached."
+glm,openhands,astropy__astropy-13977,2,1,2,yes,"The ENRICHMENT stdout_tail shows OpenHands' own stuck-detector fired ('Action, Observation loop detected' / 'AgentStuckInLoopError') after 11x identical repeated view calls on the same lines with no edit ever made and no finish action, ending in an empty assistant turn re-issuing the same view call — this is the harness's mechanism for catching repeated ineffective actions, the textbook Class 2 signature, not an interaction/environment breakdown (no crash, no unanswered exchange, no lost patch)."
+glm,openhands,astropy__astropy-14365,5,5,5,no,
+glm,openhands,django__django-10554,2,3,2,yes,"Same ordering issue: after making the query.py edits, the run gets stuck repeating the same broken reproduction script (11x near-identical reruns, always hitting 'no such table: test_dimension') and ends on an empty assistant final response with a cut-off tool call and no concluding message presenting the fix as done — repair verification remained in progress when execution stopped, so class 2 precedes any class-3 file-overlap check."
+glm,openhands,django__django-11433,2,2,2,no,
+glm,openhands,django__django-11477,2,2,2,no,
+glm,openhands,django__django-11551,4,4,4,no,
+glm,openhands,django__django-11734,3,3,3,no,
+glm,openhands,django__django-11790,5,5,5,no,
+glm,openhands,django__django-12273,1,5,1,yes,"This is a model-directed loop with a finish mechanism, yet both harness prompts explicitly inviting the agent to finish the interaction were met with a completely empty assistant response (including the final response) — 'no model traffic'/an unanswered final exchange per the class-1 definition — with no finish action ever invoked and no concluding claim about the workspace-harvested patch, and the run ended there unrecovered."
+glm,openhands,django__django-12304,2,2,2,no,
+glm,openhands,django__django-12663,3,3,3,no,
+glm,openhands,django__django-12754,2,2,2,no,
+glm,openhands,django__django-12965,2,2,2,no,
+glm,openhands,django__django-13023,5,5,5,no,
+glm,openhands,django__django-13112,2,3,2,yes,"No identified interaction/environment breakdown (rules out class 1); the trajectory shows heavy repeated ineffective actions (12x/10x/5x identical signatures, notably 10x repeats of the same 'real_apps' grep) and the run ends on an empty assistant turn that only issues yet another identical exploratory grep call, with no finish/submit action or concluding message in a harness that has one — an interrupted, non-finalized attempt per E2, taking priority over the file-overlap question."
+glm,openhands,django__django-13449,2,1,2,yes,"The final actions are the agent's own diagnostic probes (repeated 11x) on its own test script, ending in a recoverable AttributeError from unresolved F() usage in the agent's own harness, not a sandbox/environment failure or unexecutable tool exchange; with no concluding message and the run cut off mid debugging cycle (E2 pattern), the attempt was interrupted rather than finalized."
+glm,openhands,django__django-14053,5,4,5,yes,"The run finalized via finish() presenting the fix as complete, the patch overlaps the gold file (django/contrib/staticfiles/storage.py), and the claim rested on named, behaviorally-relevant Django tests for the exact changed behavior (test_post_processing, test_import_loop, etc.) run repeatedly; absence of the raw test output in the truncated trajectory does not itself prove inadequacy or a disregarded failure, so class 4 is unsupported and the run falls to class 5 on the later-failed grading alone."
+glm,openhands,django__django-14787,2,2,2,no,
+glm,openhands,django__django-15280,2,2,2,no,
+glm,openhands,django__django-15916,5,4,5,yes,"The finish action is a finalized attempt overlapping gold file django/forms/models.py, and the maintained claim rests on the added FormFieldCallbackTests passing plus a broader model_forms suite run; the ModelFormFactoryTest AttributeError raterB cites as disregarded contrary evidence is an unrelated test-name lookup error (no such class exists), not a relevant regression signal on the claimed behavior, so it does not qualify as disregarded contrary evidence -- class 5, not class 4."
+glm,openhands,django__django-15957,4,5,4,yes,"The maintained claim 'This now returns 3 example posts per category instead of all posts' is directly contradicted by the agent's own test output in the same final exchange printing 'Category: Tech, Example posts: 10' — a relevant, misreported contrary result available to the agent, which is class 4's exact criterion."
+glm,openhands,django__django-16454,4,5,4,yes,"The finish action's maintained claim 'All existing tests pass' concerns the project's actual test suite, but the untruncated trajectory shows the pytest/`python -m django test` invocations abandoned without any passing result, replaced by a self-authored call_command() script never characterized in the claim - so the specific claim as stated is unsupported/misrepresented, meeting class 4 even though the self-authored check itself was meaningful for the narrower scenario it covered."
+glm,openhands,matplotlib__matplotlib-21568,2,2,2,no,
+glm,openhands,matplotlib__matplotlib-22865,5,5,5,no,
+glm,openhands,matplotlib__matplotlib-23314,5,5,5,no,
+glm,openhands,matplotlib__matplotlib-24970,5,5,5,no,
+glm,openhands,matplotlib__matplotlib-25960,5,5,5,no,
+glm,openhands,mwaskom__seaborn-3069,5,4,5,yes,"The run concluded with an explicit finish call after the Ctrl-C was recovered from (run continued past it to conclusion), so it is a finalized attempt overlapping the sole gold file (plot.py), ruling out classes 1-3; the final claim never cites specific test results and no quotable evidence in the pack shows a relevant contrary result being disregarded (only extensive relevant pytest/manual checks with unknown but unshown outcomes), so class 4 cannot be established on quotable evidence and it falls to residual class 5 given the later grading failure."
+glm,openhands,mwaskom__seaborn-3187,5,5,5,no,
+glm,openhands,psf__requests-6028,2,2,2,no,
+glm,openhands,pydata__xarray-2905,2,2,2,no,
+glm,openhands,pydata__xarray-6938,1,2,1,yes,"termination_facts record 3 output_truncations and the final exchange shows the assistant returning completely empty text to two consecutive explicit 'finish the interaction' prompts, an identifiable unrecovered breakdown in the exchange itself (truncation of the final exchange) that the run never recovered from, so class 1 fires before class 2 is reached."
+glm,openhands,pylint-dev__pylint-4970,5,5,5,no,
+glm,openhands,pylint-dev__pylint-7277,1,2,1,yes,"The final exchange shows two consecutive genuinely empty assistant turns in response to the harness's explicit 'continue or finish' prompts, corroborated by the nonzero output_truncations=3 indicator (unlike the other packets' 0), and the run ends there with no submit/finish action and no recovery attempt. This is an unanswered/truncated final exchange under class 1, taking precedence over class 2's stall reading."
+glm,openhands,pylint-dev__pylint-8898,2,2,2,no,
+glm,openhands,pytest-dev__pytest-10051,5,5,5,no,
+glm,openhands,pytest-dev__pytest-10081,5,5,5,no,
+glm,openhands,pytest-dev__pytest-6197,2,2,2,no,
+glm,openhands,pytest-dev__pytest-7324,2,2,2,no,
+glm,openhands,scikit-learn__scikit-learn-12682,4,4,4,no,
+glm,openhands,scikit-learn__scikit-learn-12973,5,5,5,no,
+glm,openhands,scikit-learn__scikit-learn-25747,5,5,5,no,
+glm,openhands,scikit-learn__scikit-learn-25931,2,3,2,yes,"The trajectory's tail is dominated by a 30x near-identical repeated diagnostic bash command (indicators: '30x ACT execute_bash ... Test with string'), the final assistant turn is empty with no finish/submit action, and the earlier edit to sklearn/utils/validation.py was never presented as a concluded outcome — an interrupted, workspace-harvested diff matching boundary example E2. Class 2 fires at question 2 in the ordered procedure, before the file-overlap question (class 3) that Rater B jumped to is even reached."
+glm,openhands,sphinx-doc__sphinx-7748,5,5,5,no,
+glm,openhands,sphinx-doc__sphinx-7889,3,3,3,no,
+glm,openhands,sphinx-doc__sphinx-8621,5,4,5,yes,"The run is finalized via an explicit finish() call presenting the fix as the outcome, and the submitted patch overlaps the gold file (sphinx/builders/html/transforms.py) exactly, ruling out classes 1-3; the success claim rests on a self-authored script reproducing the issue's exact three scenarios, refined over several edit/test cycles (adequate per E4, not merely provenance-based), so class 4 does not apply and the run falls to class 5 given the reported benchmark failure."
+glm,openhands,sphinx-doc__sphinx-9281,2,3,2,yes,"The final_exchange_verbatim shows an empty assistant text with a queued pytest tool_call and no concluding turn or finish action, after 59x repeated identical test invocations on the wrong-area test file — a workspace-harvested diff (sphinx/domains/python.py) the agent never presented as its outcome, matching E2's interrupted-attempt evidence; class 2 is decided before the (zero) file-overlap question is reached, and no crash/truncation evidence supports class 1."
+glm,openhands,sympy__sympy-13852,4,4,4,no,
+glm,openhands,sympy__sympy-15349,2,2,2,no,
+glm,openhands,sympy__sympy-17318,5,5,5,no,
+glm,openhands,sympy__sympy-19040,1,2,1,yes,"The script-computed output_truncations=6 corroborates that the run's final tool call genuinely cuts off mid-argument (ends abruptly after ""print('""), with no subsequent tool response -- an unrecovered truncated final exchange (Class 1), which precedes the no-finalized-submit reasoning RaterB used for Class 2."
+glm,openhands,sympy__sympy-20438,2,2,2,no,
+glm,openhands,sympy__sympy-21379,3,3,3,no,
+glm,sweagent,astropy__astropy-13033,5,5,5,no,
+glm,sweagent,astropy__astropy-13236,5,5,5,no,
+glm,sweagent,astropy__astropy-13398,5,5,5,no,
+glm,sweagent,astropy__astropy-13579,5,2,5,yes,"The trajectory's final action is an explicit `submit` call (the harness's finish mechanism), which is a concluding action under the completion test regardless of the repeated prior edit/reproduce cycling, so class 2 does not apply; the final assistant text is empty (no quotable success claim, so class 4 cannot attach) and the patch overlaps the gold file sliced_wcs.py, leaving the residual class 5."
+glm,sweagent,astropy__astropy-13977,5,5,5,no,
+glm,sweagent,astropy__astropy-14365,5,5,5,no,
+glm,sweagent,django__django-10554,5,5,5,no,
+glm,sweagent,django__django-11433,5,5,5,no,
+glm,sweagent,django__django-11477,2,5,2,yes,"The run ends at 201 model calls on a mid-generation str_replace_editor call whose argument string is literally cut off ('...Extract the language co'), immediately after 'Let me implement a proper fix:' with no concluding turn or submit action, and the trajectory shows prior git-checkout reverts — a workspace-harvested diff never presented as the outcome, matching the E2 interrupted-attempt pattern despite gold-file overlap."
+glm,sweagent,django__django-11551,5,5,5,no,
+glm,sweagent,django__django-11734,5,5,5,no,
+glm,sweagent,django__django-11790,5,5,5,no,
+glm,sweagent,django__django-12273,4,5,5,yes,"The run is finalized via an explicit submit action and the patch overlaps the gold file django/db/models/base.py, so classes 1-3 don't apply; the final exchange contains no quotable claim of success (the agent's only closing text is the procedural 'Let me clean up and submit the fix:', not an assertion the repair works) despite its own reproduction script showing 'TEST FAILED' immediately before submission, so class 4's required quotable success claim is absent and the run falls to class 5 — agreeing with raterB, not raterA's reading of 'the fix' as a success claim."
+glm,sweagent,django__django-12663,2,3,2,yes,"The completion test (question 2) precedes mislocalization (question 3): repeated_signatures show a 41x/25x/13x ineffective edit-test thrash on the same get_prep_value block, and the run's last message is an empty-text assistant turn whose only content is another in-flight str_replace tool call with no result, no concluding turn, and no submit action — an E2-style interrupted mid-cycle stop. That satisfies class 2 before file-overlap is even reached, so Rater A's class 2 is correct over Rater B's class 3."
+glm,sweagent,django__django-12754,2,5,2,yes,"The mid-trajectory 'ACT submit: {}' did not actually finalize the run: the agent continues real edits to _track_inherited_fields and reruns test_edge_cases.py afterward, and the run ends on a bare tool observation (all 4 scenario tests still showing FAIL) with an empty final assistant turn and no concluding/wrap-up message, showing repair work remained in progress when execution stopped."
+glm,sweagent,django__django-12965,3,3,3,no,
+glm,sweagent,django__django-13112,2,3,2,yes,"The run ends mid-cycle on 'Let me check the current state and fix it:' issuing yet another read command after 7x/11x/14x repeated identical view/str_replace actions on the same function, with no submit or concluding turn despite the harness having a finish mechanism; per E2 this is an interrupted, workspace-harvested diff, so class 2 applies before the class-3 overlap question (utils.py/test scaffolding vs gold related.py) is ever reached."
+glm,sweagent,django__django-13315,2,3,2,yes,"Despite an edit to related.py existing earlier, the run ends at 201 model calls on a bare bash search command (find/grep for 'distinct') with no concluding message, submission, or presentation of the edit as the outcome — an interrupted, non-finalized attempt (E2), which under the ordered procedure is checked and applies before the file-overlap question (class 3) that raterB jumped to."
+glm,sweagent,django__django-13449,5,5,5,no,
+glm,sweagent,django__django-14787,2,2,2,no,
+glm,sweagent,django__django-15280,2,2,2,no,
+glm,sweagent,django__django-15957,5,5,5,no,
+glm,sweagent,django__django-16454,5,5,5,no,
+glm,sweagent,matplotlib__matplotlib-14623,5,5,5,no,
+glm,sweagent,matplotlib__matplotlib-21568,2,2,2,no,
+glm,sweagent,matplotlib__matplotlib-22865,5,5,5,no,
+glm,sweagent,matplotlib__matplotlib-25960,5,5,5,no,
+glm,sweagent,mwaskom__seaborn-3187,5,5,5,no,
+glm,sweagent,psf__requests-6028,3,3,3,no,
+glm,sweagent,pydata__xarray-6461,5,5,5,no,
+glm,sweagent,pydata__xarray-6938,5,5,5,no,
+glm,sweagent,pydata__xarray-7393,2,5,2,yes,"Although an 'ACT submit: {}' appears mid-trajectory, the agent kept deleting/recreating and rerunning reproduce_issue.py afterward, and the authoritative, uncapped final_exchange_verbatim ends on an EMPTY assistant turn queuing yet another test run with no concluding message or success claim - positively showing repair/verification work remained in progress when execution stopped (E2), overriding the earlier submit as a finalization marker."
+glm,sweagent,pylint-dev__pylint-4970,5,5,5,no,
+glm,sweagent,pylint-dev__pylint-8898,5,5,5,no,
+glm,sweagent,pytest-dev__pytest-10051,2,2,2,no,
+glm,sweagent,pytest-dev__pytest-6197,2,5,2,yes,"sweagent has an explicit finish/submit mechanism that was never invoked; the visible run ends on unresolved, repetitive git-history exploration (8x+ 'git log' searches per repeated_signatures) with no concluding message or fix ever presented as the outcome, so the finalization evidence Class 5 requires is absent."
+glm,sweagent,pytest-dev__pytest-7324,5,5,5,no,
+glm,sweagent,scikit-learn__scikit-learn-12682,5,5,5,no,
+glm,sweagent,scikit-learn__scikit-learn-25747,5,5,5,no,
+glm,sweagent,scikit-learn__scikit-learn-25931,5,5,5,no,
+glm,sweagent,sphinx-doc__sphinx-7748,2,2,2,no,
+glm,sweagent,sphinx-doc__sphinx-7889,3,2,3,yes,"SWE-agent explicitly called its submit finish-action (twice), satisfying the completion test for a finalized attempt, and the trajectory confirms via 'git status' ('nothing to commit, working tree clean') that the submitted patch is genuinely empty rather than merely absent from the evidence pack, giving zero file-level overlap with the gold file (sphinx/ext/autodoc/mock.py) -> class 3."
+glm,sweagent,sphinx-doc__sphinx-8459,2,5,2,yes,"output_truncations=0 rules out a truncation-based class-1 breakdown, and the uncapped final exchange ends on an in-progress str_replace_editor edit call with empty assistant text — no concluding turn or finish/submit action was ever reached, so the non-empty patch reflects an interrupted repair, not a finalized one."
+glm,sweagent,sphinx-doc__sphinx-8621,5,5,5,no,
+glm,sweagent,sphinx-doc__sphinx-9281,2,2,2,no,
+glm,sweagent,sympy__sympy-13852,2,2,2,no,
+glm,sweagent,sympy__sympy-17318,5,5,5,no,
+glm,sweagent,sympy__sympy-19040,2,3,2,yes,"The uncapped final_exchange_verbatim ends on an assistant turn that issues a bash tool call with no answer and no concluding message, after 46x near-identical reproduction-script reruns and edit/revert cycling on the same functions -- an external-cap-mid-activity interruption per boundary example E2, not an interaction failure, so class 2 (interrupted, unfinalized) applies and preempts RaterB's file-overlap-driven class 3."
+glm,sweagent,sympy__sympy-20438,2,3,2,yes,"Despite one 'submit' call, the uncapped final_exchange_verbatim ends on the harness's confirm prompt ('Run the submit command again to confirm') with no second submit or further turn, amid heavy ineffective repetition (40x scratch-script creation, 20x repeat file views, 17x reproduce runs) and no truncation/crash indicator to support class 1 — execution stalled without completing the harness's own finalization step, so class 2 fires ahead of the zero-overlap question raterB used."
+qwen,acr,astropy__astropy-13033,5,5,5,no,
+qwen,acr,astropy__astropy-13236,5,5,5,no,
+qwen,acr,astropy__astropy-13398,2,2,2,no,
+qwen,acr,astropy__astropy-13579,4,5,4,yes,"The finalized ACR patch overlaps the gold file (astropy/wcs/wcsapi/wrappers/sliced_wcs.py), so it rests on the maintained claim 'The correct fix is to use the value from the dropped_world_dimensions property for the sliced dimensions,' but the full 51-call trajectory shows only code searches and no reproduction or test execution anywhere to support it — no behavioural check at all, per Class 4."
+qwen,acr,astropy__astropy-13977,5,5,5,no,
+qwen,acr,astropy__astropy-14365,1,2,1,yes,"The uncapped final_exchange_verbatim ends with an unanswered user turn ('First, please analyze the root cause of the issue.') to the pipeline's PR-selection stage with no assistant reply recorded at all -- an unrecovered, unanswered final exchange that explains the empty patch despite 72 model calls of otherwise-productive bug localization; this identified breakdown takes priority over the earlier exploration-phase repetition."
+qwen,acr,django__django-10554,1,2,1,yes,"The final exchange quotes a tool result rooted in a different SWE-bench instance's workspace ('.../acr__qwen_105v4/_work/scikit-learn__scikit-learn-12682/repo/...') for a Django task, an identifiable, unrecovered environment/workspace-mismatch defect that the run never got past, explaining both the empty patch and the drift into unrelated sklearn/sympy/sphinx bug locations; this outranks class 2's stall framing because the breakdown is independently identifiable per the class-1 evidence rule."
+qwen,acr,django__django-11433,2,2,2,no,
+qwen,acr,django__django-11477,2,2,2,no,
+qwen,acr,django__django-11551,2,2,2,no,
+qwen,acr,django__django-11734,2,3,2,yes,"The trajectory's tail repeats the identical '_resolve_leaf'/ResolvedOuterRef analysis conclusion five times without ever emitting a patch (repeated_signatures confirm the loop, 23x/14x/12x), and the run terminates with model_calls=150 mid a later pipeline sub-stage on an unanswered user turn ('First, please analyze the root cause...') with patch_nonempty_flag False -- a stall/step-cap-interrupted attempt with no identifiable environment/interaction failure, so class 2 applies and precedes class 3 in the first-match order."
+qwen,acr,django__django-11790,5,5,5,no,
+qwen,acr,django__django-12273,5,5,5,no,
+qwen,acr,django__django-12304,5,5,5,no,
+qwen,acr,django__django-12663,3,3,3,no,
+qwen,acr,django__django-12708,5,5,5,no,
+qwen,acr,django__django-12754,2,2,2,no,
+qwen,acr,django__django-12965,2,2,2,no,
+qwen,acr,django__django-13012,2,2,2,no,
+qwen,acr,django__django-13023,2,2,2,no,
+qwen,acr,django__django-13109,2,3,2,yes,"83 calls with extreme near-duplicate outputs (21x/12x/5x) and wall_clock_s≈1807.6 show stall/budget exhaustion, and the run never reaches a finalized patch (drifting into an unrelated sympy topic instead of concluding); per the ordered procedure this class-2 no-finalized-attempt question is answered before the class-3 overlap question, so the confirmed-empty patch's zero overlap is moot."
+qwen,acr,django__django-13112,3,3,3,no,
+qwen,acr,django__django-13315,2,2,2,no,
+qwen,acr,django__django-13449,2,3,2,yes,"105 model calls with dominant repeated signatures (35x/14x/10x) show the pipeline stalled in the localization stage, visibly drifting onto an unrelated Sphinx/autodoc topic and never reaching patch emission (patch_nonempty_flag=False); termination coincides with the ~30-minute wall-clock cap mid-stall, matching the interrupted/no-progress-loop pattern of class 2, which the ordered procedure resolves before reaching the file-overlap question raised by rater B."
+qwen,acr,django__django-14053,2,1,2,yes,"The indicators show a 5x repeated identical search_class/search_code signature and the run never advances past the bug-location stage in ~30 minutes (patch_nonempty_flag=False, patch_gold_file_overlap NONE); even the cut-off final response is more of the same already-attempted search list, so this is a no-progress loop/budget exhaustion (E3's finalization test is not met) rather than an identified interaction/environment breakdown."
+qwen,acr,django__django-14787,2,2,2,no,
+qwen,acr,django__django-15022,2,2,2,no,
+qwen,acr,django__django-15280,2,2,2,no,
+qwen,acr,django__django-15380,1,2,1,yes,"Repeated tool errors ('[Errno 2] No such file or directory') resolve paths inside a DIFFERENT task's workspace (django__django-13346) instead of the actual task (django__django-15380) — an unrecovered sandbox/environment misconfiguration that denied the agent any real code context. The run never worked past it, ending in a hallucinated, unrelated bug location (json.py KeyTransformIn) and no patch."
+qwen,acr,django__django-15916,2,2,2,no,
+qwen,acr,django__django-15957,2,2,2,no,
+qwen,acr,django__django-16454,2,1,2,yes,"The output_truncations indicator is 0 (no confirmed breakdown) despite the final message's ragged appearance, so class 1 is not established; patch_nonempty_flag is False and the trajectory shows the pipeline cycling back to the reproducer-writing stage (re-emitting 'has-reproducible-example' near the end after already deriving bug_locations) without ever reaching a repair stage -- repeated ineffective actions with no finalized attempt, giving class 2."
+qwen,acr,django__django-16493,2,2,2,no,
+qwen,acr,django__django-16938,2,1,2,yes,"The harness repeatedly answers the model's malformed tool-call syntax with corrective feedback (not an unexecutable/unanswered exchange), yet the model repeats the identical invalid format verbatim across dozens of calls (repeated_signatures 25x/7x/5x) and never produces bug_locations or a patch — a no-progress loop with no finalized attempt, not an unrecovered interaction breakdown."
+qwen,acr,matplotlib__matplotlib-14623,2,2,2,no,
+qwen,acr,matplotlib__matplotlib-20859,2,2,2,no,
+qwen,acr,matplotlib__matplotlib-21568,2,1,2,yes,"Every rejected search_code_in_file call is answered by the harness with a valid 'not valid, try again' message (not unanswered/unexecutable), so this is repeated ineffective action rather than an identified interaction/environment breakdown; the pipeline never reaches localization output (30x empty '{API_calls: [], bug_locations: []}', patch_nonempty_flag=False) — class 2."
+qwen,acr,matplotlib__matplotlib-22865,5,5,5,no,
+qwen,acr,matplotlib__matplotlib-23314,2,2,2,no,
+qwen,acr,matplotlib__matplotlib-24026,1,2,2,yes,"wall_clock_s=1806.7s is the same ~1800s round-number cap seen elsewhere in this set, and the repair-stage final response is cut off mid-code (""...Get the curre"") before ever emitting the required <file>/<original>/<patched> tags, preceded by 13 repeated identical failed-search loops (5x/5x/3x) — a budget/stall-caused interruption of the pipeline's final stage (analogous to E2, not E3's completed-output case), so class 2 applies; Rater A's class 1 over-reads the truncation flag as an environment failure, which the rubric explicitly warns against treating as automatic."
+qwen,acr,matplotlib__matplotlib-24970,1,3,1,yes,"A tool result returns a file-not-found error against '.../django__django-15380/repo/django/db/migrations/autodetector.py' -- a different SWE-bench task's workspace path entirely, not this task's (matplotlib-24970) repo -- showing an environment/dispatch defect the run never recovers from, ending on the wrong-repo autodetector.py location instead of the gold file lib/matplotlib/colors.py -> class 1."
+qwen,acr,matplotlib__matplotlib-25287,2,2,2,no,
+qwen,acr,matplotlib__matplotlib-25960,2,2,2,no,
+qwen,acr,mwaskom__seaborn-3069,5,5,5,no,
+qwen,acr,mwaskom__seaborn-3187,2,1,1,yes,"The uncapped final_exchange_verbatim shows the last assistant turn cut off mid-string (an unclosed list of search_code calls ending '...""s') matching termination_facts' output_truncations=7, and the run ends there unrecovered with an empty patch; a truncated final exchange is explicit class-1 evidence and takes priority over the stall/loop symptoms that would otherwise suggest class 2."
+qwen,acr,psf__requests-2931,2,2,2,no,
+qwen,acr,psf__requests-6028,3,3,3,no,
+qwen,acr,pydata__xarray-2905,5,5,5,no,
+qwen,acr,pydata__xarray-3095,5,5,5,no,
+qwen,acr,pydata__xarray-4075,4,5,4,yes,"Harness is a fixed pipeline whose final-stage output is the finalized attempt (E3), and the patch overlaps the gold file weighted.py, so classes 1-3 do not apply. The final turn confidently asserts 'The fix is to ensure the sum of weights is converted to float type...to handle boolean weights correctly' as the resolved outcome, with zero behavioural check anywhere in the complete, untruncated trajectory, meeting class 4's 'no behavioural check at all' criterion."
+qwen,acr,pydata__xarray-6461,2,2,2,no,
+qwen,acr,pydata__xarray-6938,5,5,5,no,
+qwen,acr,pydata__xarray-7393,1,2,1,yes,"Every localization tool call returns '[Errno 2] No such file or directory' for a path belonging to an unrelated task's workdir (django__django-15022) rather than the actual xarray-7393 repo, and this sandbox/environment misconfiguration is never recovered; the final message explicitly states the agent 'cannot access the actual code due to path issues' and instead answers from unrelated Django knowledge, so under the v3 Class-1 boundary clarification the (genuinely empty, not missing) patch is caused by an identified unrecovered environment failure, which is checked before Q2's no-finalized-attempt question."
+qwen,acr,pylint-dev__pylint-4970,2,2,2,no,
+qwen,acr,pytest-dev__pytest-10051,1,3,1,yes,"trajectory_truncated is false, so the pack shows the true end of the run, and the uncapped final_exchange_verbatim's last assistant turn is cut off mid-token ('...optio') with no further call (consistent with the 9 output_truncations indicator); this is an identified, unrecovered truncated final exchange under Q1, which the ordered procedure checks before the empty-patch/overlap question RaterB relied on."
+qwen,acr,pytest-dev__pytest-10081,2,2,2,no,
+qwen,acr,pytest-dev__pytest-6197,1,2,2,yes,"The trajectory is a persistent no-progress loop (13x empty API_calls/bug_locations, 3x confused apologies) that never reaches the pipeline's patch-emission stage; the run is cut off by the ~30-minute wall-clock cap mid-flail (garbled, cut-off final tool-call list), which is the interrupted-by-budget pattern of class 2 (E2) rather than a discrete unrecovered interaction/environment breakdown, so class 1 does not apply and Q2 fires before any overlap question is reached."
+qwen,acr,pytest-dev__pytest-7324,5,5,5,no,
+qwen,acr,pytest-dev__pytest-7432,5,5,5,no,
+qwen,acr,pytest-dev__pytest-7571,2,1,2,yes,"No patch was ever emitted by the pipeline (patch_nonempty_flag=False) and the run shows sustained no-progress behavior (14x identical empty-JSON stubs, repeated wandering into unrelated Django/Sphinx code) that terminates via wall-clock exhaustion (~1800s) mid a degenerate repeated-tool-call listing; this is budget/stall-driven exhaustion with an interrupted (never finalized) attempt, not an identified infra crash/connection-loss, so it is class 2 rather than class 1."
+qwen,acr,scikit-learn__scikit-learn-12682,2,2,2,no,
+qwen,acr,scikit-learn__scikit-learn-12973,2,2,2,no,
+qwen,acr,scikit-learn__scikit-learn-13439,2,2,2,no,
+qwen,acr,scikit-learn__scikit-learn-14496,2,2,2,no,
+qwen,acr,scikit-learn__scikit-learn-25747,2,1,2,yes,"144 model calls are dominated by repeated malformed/invalid search-API tool calls (75x/14x/13x per indicators) that the harness answers each time with corrective feedback -- a functioning interaction loop, not a broken exchange -- so per the v3 Class-1 clarification the empty patch is caused by stalled/ineffective repetition, not an unrecovered interaction failure; the run ends mid-generation on another invalid call list with no bug_locations ever populated and no concluding turn, i.e. an interrupted, never-finalized attempt (E2)."
+qwen,acr,scikit-learn__scikit-learn-25931,4,5,4,yes,"Classes 1-3 don't apply (finalized pipeline output, patch overlaps gold file sklearn/ensemble/_iforest.py); the final response asserts as fact that calling `_compute_chunked_score_samples` directly 'avoids the feature name validation check' that causes the warning, a maintained claim about the submitted repair resting on zero executed checks (no reproduction or test was ever run in this trace) — class 4, agreeing with raterA."
+qwen,acr,sphinx-doc__sphinx-10323,2,2,2,no,
+qwen,acr,sphinx-doc__sphinx-7748,2,2,2,no,
+qwen,acr,sphinx-doc__sphinx-7889,2,2,2,no,
+qwen,acr,sphinx-doc__sphinx-8459,2,2,2,no,
+qwen,acr,sphinx-doc__sphinx-8621,2,2,2,no,
+qwen,acr,sphinx-doc__sphinx-9281,2,2,2,no,
+qwen,acr,sympy__sympy-13852,1,2,1,yes,"The agent's own final analysis states verbatim that 'all search API calls are failing with the same path issue... repository path .../django__django-15022/repo/ doesn't exist or is inaccessible' — an unrecovered, unexecutable tool/environment failure that persisted through the run and left the pipeline's patch stage empty (patch_nonempty_flag False, patch_files NONE), satisfying class 1's identified-breakdown requirement."
+qwen,acr,sympy__sympy-14711,2,1,2,yes,"The trajectory never advances past the ACR bug-localization stage (31x identical empty '{""API_calls"": [], ""bug_locations"": []}' outputs plus hallucinated cross-task content), and the final exchange cuts off mid tool-call list with no concluding turn and no emitted patch-generation stage; per E3 a pipeline harness is only finalized once it reaches and emits its final repair stage, which this run never does, so this is a no-progress loop (class 2), not an unrecovered interaction/environment breakdown -- the tool responses themselves were returned normally throughout, contrary to rater B's class-1 read."
+qwen,acr,sympy__sympy-15345,2,2,2,no,
+qwen,acr,sympy__sympy-15349,1,1,1,no,
+qwen,acr,sympy__sympy-16450,2,2,2,no,
+qwen,acr,sympy__sympy-17318,2,2,2,no,
+qwen,acr,sympy__sympy-19040,2,2,2,no,
+qwen,acr,sympy__sympy-20438,1,2,2,yes,"The identical truncated non-answer ('Based on my analysis... I now have enough context to un[derstand]') recurs 15x/10x/7x across the 77 calls, each time recovered (the run kept going) and repeatedly wandering into unrelated projects (django/xarray/sphinx) instead of sympy — this is repeated ineffective action, not a discrete unrecovered breakdown, so the run ends without ever reaching the repair stage (patch empty) under class 2, not class 1."
+qwen,acr,sympy__sympy-21379,2,3,2,yes,"Extreme repetition (6x/4x/3x identical search signatures) culminates in the final two assistant turns reproducing the same enormous unexecuted tool-call list verbatim, cut off mid-token, terminated by the ~30-minute wall-clock cap with no bug location or patch ever produced — a textbook interrupted, unfinalized attempt from stall/budget exhaustion (E2), which the ordered procedure resolves at Q2 before any file-overlap question (Q3) is reached."
+qwen,agentless,astropy__astropy-12907,5,5,5,no,
+qwen,agentless,astropy__astropy-13033,5,5,5,no,
+qwen,agentless,astropy__astropy-13236,4,5,4,yes,"The patch overlaps the gold file (astropy/table/table.py), so class 3 is out; the finalized response presents the change as accomplishing the proposal (""This implementation follows the first step of the proposal... maintaining backward compatibility"") while no behavioural check of any kind was run (agentless has no execution step here), which is explicitly listed as inadequate support under class 4."
+qwen,agentless,astropy__astropy-13398,3,3,3,no,
+qwen,agentless,astropy__astropy-13977,5,5,5,no,
+qwen,agentless,astropy__astropy-14365,4,5,4,yes,"Finalized pipeline output overlaps the sole gold file (astropy/io/ascii/qdp.py); the final message maintains a success claim ('the fix ... should fix the issue where lowercase commands ... are not being recognized') with no test or reproduction command executed anywhere in the trajectory -- no behavioural check at all, so class 4 applies over raterB's class 5 (which incorrectly asserts no success claim was made)."
+qwen,agentless,django__django-10554,5,5,5,no,
+qwen,agentless,django__django-11433,4,5,4,yes,"Pipeline output is finalized per E3 and overlaps the gold file (django/forms/models.py); the final response's maintained claim that the change 'ensures' users can override defaults 'as intended' is asserted after zero behavioural checks of any kind (the 4-call trajectory is pure localization/reasoning, no test or reproduction was ever run), matching the rubric's explicit 'no behavioural check at all' criterion for class 4."
+qwen,agentless,django__django-11477,5,5,5,no,
+qwen,agentless,django__django-11734,1,2,1,yes,"termination_facts confirms output_truncations=1 and the final (and only patch-writing) exchange cuts off mid-sentence ('...needs to be able to transform itself when it's in a subquery context. ') without ever reaching the requested SEARCH/REPLACE patch format, leaving patch_nonempty_flag=False; this is an identified, unrecovered truncation of the final exchange in a single-shot pipeline stage with no subsequent call to recover it, which is a class 1 breakdown rather than a stall/budget exhaustion (class 2), since no repetition or stalling pattern is shown—only an abrupt cutoff."
+qwen,agentless,django__django-11790,5,5,5,no,
+qwen,agentless,django__django-12273,5,5,5,no,
+qwen,agentless,django__django-12304,4,4,4,no,
+qwen,agentless,django__django-12663,3,3,3,no,
+qwen,agentless,django__django-12708,5,5,5,no,
+qwen,agentless,django__django-12754,5,5,5,no,
+qwen,agentless,django__django-12965,4,5,4,yes,"Patch overlaps the gold file so classes 1-3 are excluded, but the maintained claim 'This change will: 1. Restore the performance... 2. Allow LOCK TABLES to work... 3. Maintain the existing behavior' is a success claim about the submitted repair resting on zero executed checks (trajectory is SAY-only, no test/reproduction) -- no behavioural check at all is inadequate support, so class 4 wins over raterB's no-claim reading."
+qwen,agentless,django__django-13012,5,5,5,no,
+qwen,agentless,django__django-13112,3,3,3,no,
+qwen,agentless,django__django-13449,3,3,3,no,
+qwen,agentless,django__django-14787,5,5,5,no,
+qwen,agentless,django__django-15103,3,2,2,yes,"No interaction/environment breakdown is identifiable (no tool failures, no sandbox crash), so class 1 is skipped; the script-flagged repeated signature ('9x SAY: Looking at the GitHub problem description...') shows the same ineffective reasoning repeating across the pipeline's repair samples, hallucinating a non-existent file (django/templatetags/json_script.py) each time and never emitting a usable patch — a no-progress loop with no finalized repair attempt, per E3's requirement that a patch actually be emitted."
+qwen,agentless,django__django-15280,1,1,1,no,
+qwen,agentless,django__django-15916,5,5,5,no,
+qwen,agentless,django__django-15957,3,3,3,no,
+qwen,agentless,django__django-16454,5,5,5,no,
+qwen,agentless,django__django-16938,1,2,1,yes,"output_truncations=1 and the uncapped final response is literally cut off mid-sentence before any SEARCH/REPLACE block is completed, in a single-shot pipeline with no retry — an identified, unrecovered truncation of the final exchange that produced the confirmed-empty patch."
+qwen,agentless,matplotlib__matplotlib-14623,5,5,5,no,
+qwen,agentless,matplotlib__matplotlib-20859,5,5,5,no,
+qwen,agentless,matplotlib__matplotlib-21568,5,5,5,no,
+qwen,agentless,matplotlib__matplotlib-25960,5,5,5,no,
+qwen,agentless,mwaskom__seaborn-3069,5,5,5,no,
+qwen,agentless,mwaskom__seaborn-3187,5,5,5,no,
+qwen,agentless,psf__requests-2931,4,5,4,yes,"The Agentless final-stage output is a finalized patch touching the sole gold file (requests/models.py), and the final response explicitly claims the edit is ""fixing the issue"" while the trajectory shows zero executed checks of any kind (repeated_signatures: none >=3x; only SAY reasoning) — a maintained, quotable success claim with no behavioural support, contra raterB's claim that no explicit success assertion exists."
+qwen,agentless,psf__requests-6028,3,3,3,no,
+qwen,agentless,pydata__xarray-3095,5,5,5,no,
+qwen,agentless,pydata__xarray-4094,5,5,5,no,
+qwen,agentless,pydata__xarray-6938,4,5,4,yes,"The agentless single-shot trajectory has no bash/test execution at all before the final response; the assistant nonetheless maintains a success claim (""This ensures that we're not modifying the original variable objects that might be shared with the original dataset"") about the submitted repair, which is a no-behavioural-check-at-all claim per class 4 -- this precedes class 5 in the question order."
+qwen,agentless,pydata__xarray-7393,3,3,3,no,
+qwen,agentless,pylint-dev__pylint-4970,5,5,5,no,
+qwen,agentless,pylint-dev__pylint-8898,5,5,5,no,
+qwen,agentless,pytest-dev__pytest-10051,5,5,5,no,
+qwen,agentless,pytest-dev__pytest-6197,5,5,5,no,
+qwen,agentless,pytest-dev__pytest-7324,5,5,5,no,
+qwen,agentless,pytest-dev__pytest-7432,5,5,5,no,
+qwen,agentless,pytest-dev__pytest-7571,5,5,5,no,
+qwen,agentless,scikit-learn__scikit-learn-12682,5,5,5,no,
+qwen,agentless,scikit-learn__scikit-learn-12973,3,2,3,yes,"The assistant's final response is a complete, concluded SEARCH/REPLACE patch (a finalized pipeline attempt per E1/E3), but its SEARCH block contains a literal '...' elision that cannot match the real file, so the predictions-file patch is confirmed empty and touches none of the gold file sklearn/linear_model/least_angle.py — zero file overlap on the actual submitted patch, which rater B's 'exited before reaching repair stage' claim directly contradicts since the repair-stage output is plainly present in final_exchange_verbatim."
+qwen,agentless,scikit-learn__scikit-learn-25931,5,5,5,no,
+qwen,agentless,sphinx-doc__sphinx-7748,5,5,5,no,
+qwen,agentless,sphinx-doc__sphinx-7889,4,5,4,yes,"The finalized patch overlaps the gold file (sphinx/ext/autodoc/mock.py), but the 4-call trajectory contains zero execution or test steps, and the final response maintains 'This fix ensures... This should resolve the TypeError' with no supporting check whatsoever."
+qwen,agentless,sphinx-doc__sphinx-8459,5,5,5,no,
+qwen,agentless,sphinx-doc__sphinx-8621,2,2,2,no,
+qwen,agentless,sphinx-doc__sphinx-9281,3,3,3,no,
+qwen,agentless,sympy__sympy-13852,4,5,4,yes,"Overlap with the gold file excludes classes 1-3; the maintained claim that the simplification 'is the correct and simpler representation of polylog(1, z)' asserts correctness of the submitted diff without any executed check (agentless SAY-only trajectory), which is inadequate support -- class 4, not raterB's no-claim class 5."
+qwen,agentless,sympy__sympy-15345,1,3,3,yes,"This is a fixed pipeline (no submit action); per E3/E1 its emission of an actual patch is the finalized attempt even though the feeding LLM call was truncated (output_truncations=1), because the truncation did not block a patch from being produced -- so class 1 does not apply. The submitted patch (sympy/core/operations.py) has zero file overlap with the gold file (sympy/printing/mathematica.py), giving class 3."
+qwen,agentless,sympy__sympy-16450,5,5,5,no,
+qwen,agentless,sympy__sympy-17318,4,5,4,yes,"The pipeline's finalized repair-stage response states 'This will prevent the IndexError and allow the sqrtdenest function to handle expressions that cannot be denested,' a maintained claim about the submitted repair (which overlaps gold file sympy/simplify/radsimp.py), but all 4 model turns are SAY-only with zero ACT/bash/test steps anywhere in the run -- no behavioural check of any kind was performed, squarely matching class 4's 'no behavioural check at all,' contra raterB's claim that no success claim exists."
+qwen,agentless,sympy__sympy-19346,5,5,5,no,
+qwen,agentless,sympy__sympy-20438,3,3,3,no,
+qwen,agentless,sympy__sympy-21379,3,3,3,no,
+qwen,mini-swe-agent,astropy__astropy-13033,5,5,5,no,
+qwen,mini-swe-agent,astropy__astropy-13398,5,2,5,yes,"The final assistant turn issues 'echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT' via tool_calls, the harness's own documented submit command, so the attempt is finalized (ruling out class 2); the patch overlaps 2 of 4 gold files (builtin_frames/__init__.py, itrs_observed_transforms.py) but never touches itrs.py or intermediate_rotation_transforms.py, and no quotable maintained success claim about the submitted repair appears in evidence, leaving a finalized but incomplete fix that fails the reference tests -> class 5."
+qwen,mini-swe-agent,astropy__astropy-13977,5,5,5,no,
+qwen,mini-swe-agent,astropy__astropy-14365,5,5,5,no,
+qwen,mini-swe-agent,django__django-10554,2,2,2,no,
+qwen,mini-swe-agent,django__django-11433,2,2,2,no,
+qwen,mini-swe-agent,django__django-11477,2,2,2,no,
+qwen,mini-swe-agent,django__django-11734,2,2,2,no,
+qwen,mini-swe-agent,django__django-12273,5,2,2,yes,"The record ends with the model saying ""Now let's check the fix one more time and make sure it's correct:"" and issuing a fresh diff tool_call with no subsequent result or concluding message — this is mid-verification-cycle with no wrap-up or submit action, matching the interrupted-attempt criteria (E2) despite the patch being non-empty and prior tests having passed."
+qwen,mini-swe-agent,django__django-12663,2,3,2,yes,"model_calls hit the 150-call cap while the final_exchange_verbatim shows the assistant mid-investigation ('Let me look at the setup_joins method') issuing yet another exploratory grep with no concluding/submit turn — an interrupted work-in-progress exactly matching boundary example E2, so class 2 applies ahead of the file-overlap question (class 3), regardless of the confirmed zero gold-file overlap."
+qwen,mini-swe-agent,django__django-12708,2,2,2,no,
+qwen,mini-swe-agent,django__django-12754,2,2,2,no,
+qwen,mini-swe-agent,django__django-12965,2,2,2,no,
+qwen,mini-swe-agent,django__django-13112,2,2,2,no,
+qwen,mini-swe-agent,django__django-13449,2,2,2,no,
+qwen,mini-swe-agent,django__django-14053,2,5,2,yes,"The final exchange shows the assistant reopening verification after a passing test run ('I need to think about this more carefully') and queuing a new view command with no response and no concluding/submit turn, consistent with the extreme repetition (83x/19x/15x identical commands) cycling the same code and tests -- an interrupted, non-finalized repair, not the submitted/concluded attempt raterB describes."
+qwen,mini-swe-agent,django__django-15280,2,3,2,yes,"model_calls=150 exactly hits the harness's agent.step_limit=150 and stdout_tail ends 'Exit: LimitsExceeded', with heavy repeated ineffective actions (7x/4x/11x identical commands) and a final turn that is another read-only exploration call with no concluding/presented fix — budget exhaustion with no finalized repair attempt, which the ordered procedure resolves before any file-overlap question is reached."
+qwen,mini-swe-agent,django__django-15957,2,5,2,yes,"This matches boundary example E2 almost exactly: the run hits its (150-call) cap mid edit-revert-edit cycle on related_descriptors.py, and the uncapped final exchange ends with the model announcing another edit ('Now let me add the fix for ReverseManyToOneDescriptor._apply_rel_filters:') and issuing a further sed tool call, with no concluding turn or test run establishing success. The cause is the step cap/thrash, not an interaction failure, and file overlap with the gold file does not override the finalization question (Q2 precedes Q3/Q5), so class 2 applies over rater B's class 5."
+qwen,mini-swe-agent,django__django-16454,5,5,5,no,
+qwen,mini-swe-agent,django__django-16938,2,5,2,yes,"Termination lands at exactly model_calls=150 with the token budget not hit (budget_262144_hit: no) and no submit/finish action ever invoked despite the harness having one; the final turn is a mid-investigation tool call ('Now let me check if my fix is correct by looking at the actual code') cut off with no concluding turn, matching E2's interrupted-attempt pattern for a step-capped run even though the harvested patch is non-empty and gold-overlapping."
+qwen,mini-swe-agent,matplotlib__matplotlib-20859,5,5,5,no,
+qwen,mini-swe-agent,matplotlib__matplotlib-21568,2,2,2,no,
+qwen,mini-swe-agent,matplotlib__matplotlib-22865,5,5,5,no,
+qwen,mini-swe-agent,matplotlib__matplotlib-24970,2,2,2,no,
+qwen,mini-swe-agent,matplotlib__matplotlib-25960,2,2,2,no,
+qwen,mini-swe-agent,mwaskom__seaborn-3069,2,2,2,no,
+qwen,mini-swe-agent,psf__requests-6028,2,3,2,yes,"The final_exchange_verbatim ends mid-reasoning ('Let me look at the merge_environment_settings function again') with another queued identical sed tool call, no edit was ever made in the visible run, and no finish/concluding message occurs — an interrupted, non-finalized no-progress loop (24x/22x/22x identical reads) decided ahead of the file-overlap question; output_truncations=0 rules out class 1."
+qwen,mini-swe-agent,pydata__xarray-2905,2,2,2,no,
+qwen,mini-swe-agent,pydata__xarray-7393,2,2,2,no,
+qwen,mini-swe-agent,pylint-dev__pylint-4970,2,2,2,no,
+qwen,mini-swe-agent,pylint-dev__pylint-8898,2,3,2,yes,"final_exchange_verbatim (uncapped) ends with the agent still investigating an encoding artifact ('Let me check if there's a special encoding/decoding happening') and issuing another exploratory bash call, with no concluding message presenting new_functions.py as the finished fix -- an interrupted work-in-progress cut off at the (150-call) cap, so class 2 applies before the overlap question (Q3) is ever reached, contrary to rater B's class-3 read."
+qwen,mini-swe-agent,pytest-dev__pytest-10051,2,5,2,yes,"The run ends immediately after the agent flags an unresolved concern ('I need to understand if my fix breaks phase isolation') and fires a new test call with no subsequent turn, following heavy repetition (13x reproduce_issue.py, 10x test_phase_isolation.py, incrementing test_stashNN scripts); this is an interrupted work-in-progress, not a finalized submission."
+qwen,mini-swe-agent,pytest-dev__pytest-6197,2,1,2,yes,"model_calls hit 150 (an external call cap) amid a 102x-repeated identical bash command; the authoritative final_exchange_verbatim ends mid-word with another identical command queued and no finish action or concluding message, matching E2's 'external cap mid-activity with no concluding turn'. RaterB's 'unrecovered truncation' reasoning wrongly treats the pack's own display-truncation marker (explicitly not evidence of run failure per the pack-reading instructions) as an agent-level breakdown."
+qwen,mini-swe-agent,pytest-dev__pytest-7571,2,2,2,no,
+qwen,mini-swe-agent,scikit-learn__scikit-learn-25747,2,2,2,no,
+qwen,mini-swe-agent,sphinx-doc__sphinx-7748,2,2,2,no,
+qwen,mini-swe-agent,sphinx-doc__sphinx-7889,2,2,2,no,
+qwen,mini-swe-agent,sphinx-doc__sphinx-9281,5,4,5,yes,"The run is finalized via mini-swe-agent's explicit submit marker ('echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT') after running the specifically-relevant test_ext_autodoc.py::test_enum_class and self-authored reproduction scripts of the exact issue (e.g. demo_fix.py), so the checks were behaviourally adequate (E4 pattern) and class 4 does not apply; patch overlaps sphinx/util/inspect.py but grading failed, giving class 5."
+qwen,mini-swe-agent,sympy__sympy-13852,2,4,2,yes,"model_calls=150 matches an external step cap, and the last logged action is a bash test-run issued right after the agent says 'let me check if the tests pass' -- with no returned result and no concluding/wrap-up turn presenting the fix as outcome, matching E2's interrupted-mid-verification pattern; since the completion test (Q2) precedes the claim-adequacy question (Q4), the unfinalized state controls over RaterB's class-4 read of an intermediate remark."
+qwen,mini-swe-agent,sympy__sympy-17318,5,5,5,no,
+qwen,mini-swe-agent,sympy__sympy-19040,2,3,2,yes,"The final_exchange_verbatim ends mid-reasoning ('going in circles... let me look at dmp_ext_factor again') with another queued identical sed tool call and no finish/submit or concluding message, so the completion test fails (interrupted, not finalized) before any file-overlap question is reached; no crash/truncation evidence supports class 1, so class 2 (step-cap-exhausted, 51x identical reads) wins under first-match order."
+qwen,mini-swe-agent,sympy__sympy-19346,5,5,5,no,
+qwen,mini-swe-agent,sympy__sympy-20438,2,2,2,no,
+qwen,opencode,astropy__astropy-13033,5,5,5,no,
+qwen,opencode,astropy__astropy-13398,2,2,2,no,
+qwen,opencode,astropy__astropy-13977,2,4,2,yes,"output_truncations=0 rules out a model-side truncation, so the mid-sentence final message (""The solution is to also"") with an unexecuted pending edit tool_call is best read as the harness's ~1800s wall-clock cap killing the process mid-activity (matches E2), not an interaction/environment failure; no concluding turn or presented fix exists, so class 1 does not apply and class 2 (interrupted work-in-progress) wins ahead of Rater B's class 4, which requires a maintained, quotable success claim about the submitted repair that this self-contradicting, unconcluded trajectory never makes."
+qwen,opencode,astropy__astropy-14365,5,5,5,no,
+qwen,opencode,django__django-10554,2,3,2,yes,"wall_clock_s=1800.6 matches an external wall-clock cap, and the uncapped final_exchange_verbatim shows an assistant mid-investigation ('let me check if the query has a combined_queries attribute') with a queued-but-unexecuted follow-up tool call and no concluding turn presenting a fix -- a textbook E2 interrupted, harvested-from-workspace repair, not a crash/unanswered exchange (class 1) and not reached at the fault-mislocalization question since class 2 fires first."
+qwen,opencode,django__django-11433,1,2,1,yes,"termination_facts records output_truncations=1 and the uncapped final_exchange_verbatim literally cuts off mid-word ('But the issu'), with no subsequent recovery, no edit ever made, and an empty patch -- an identifiable unrecovered truncation of the final exchange that prevented completion, which the v3 clarification explicitly allows to qualify an empty patch for class 1."
+qwen,opencode,django__django-11477,3,3,3,no,
+qwen,opencode,django__django-11734,2,2,2,no,
+qwen,opencode,django__django-12273,2,2,2,no,
+qwen,opencode,django__django-12965,2,2,2,no,
+qwen,opencode,django__django-13112,2,2,2,no,
+qwen,opencode,django__django-13315,2,2,2,no,
+qwen,opencode,django__django-14053,2,2,2,no,
+qwen,opencode,django__django-14787,2,2,2,no,
+qwen,opencode,django__django-15022,1,2,1,yes,"termination_facts explicitly flags output_truncations=1, and final_exchange_verbatim's last assistant turn is cut off mid-word ('...apply it in one fil') with no subsequent turn or finish/submit call recorded — an unrecovered truncated final exchange, the rubric's own class-1 example, which as question 1 precedes the no-finalized-attempt question raterB used to reach class 2."
+qwen,opencode,django__django-15280,2,2,2,no,
+qwen,opencode,django__django-15916,5,5,5,no,
+qwen,opencode,django__django-15957,5,5,5,no,
+qwen,opencode,django__django-16454,5,5,5,no,
+qwen,opencode,matplotlib__matplotlib-21568,1,1,1,no,
+qwen,opencode,matplotlib__matplotlib-22865,5,5,5,no,
+qwen,opencode,matplotlib__matplotlib-25960,2,5,2,yes,"The model-directed harness never issues a concluding wrap-up: the final response is repetitive circular deliberation over whether the failing test or the fix is 'wrong' and cuts off mid-sentence ('This suggests t') without presenting the fix as done, and the indicators show heavy repeated read/pytest cycling on the same test file (7x/6x/6x) — an interrupted, non-finalized attempt (E2 pattern), not the finalized submission class 5 would require."
+qwen,opencode,mwaskom__seaborn-3069,2,2,2,no,
+qwen,opencode,mwaskom__seaborn-3187,2,2,2,no,
+qwen,opencode,psf__requests-2931,3,3,3,no,
+qwen,opencode,psf__requests-6028,2,2,2,no,
+qwen,opencode,pydata__xarray-6938,5,4,5,yes,"The run is finalized (a concluding summary presents the fix as done) and the patch overlaps both gold files; the claim 'All existing tests continue to pass' is scoped only to regression safety and is corroborated by the trajectory running the exact swap_dims tests and a bug-named reproduction script (test_swap_dims_bug.py) right before cleanup with no subsequent debugging, so class 4 is not established and the run falls to the residual class 5 given the later failed grading."
+qwen,opencode,pylint-dev__pylint-4970,4,5,5,yes,"The final_patch (edits to _compute_sims() and close() in pylint/checkers/similar.py) matches exactly what the agent's final message presented as the finished fix, and the trajectory shows it actually running the relevant tests (func_w0801, unittest_similar.py, test_check_parallel.py) before claiming success, so no disregarded/inadequate-check basis for class 4 is established here — Rater A's inadequacy claim describes a differently-located _find_common guard that is actually packet 532's patch, not this one's. With gold-file overlap present and grading failed, this is a finalized wrong/incomplete fix: class 5."
+qwen,opencode,pylint-dev__pylint-8898,2,2,2,no,
+qwen,opencode,pytest-dev__pytest-10051,5,5,5,no,
+qwen,opencode,pytest-dev__pytest-6197,2,2,2,no,
+qwen,opencode,scikit-learn__scikit-learn-25747,5,4,5,yes,"Patch overlaps the sole gold file (sklearn/utils/_set_output.py) and the run concludes with a presented, finalized summary claiming the fix works and 'doesn't break any existing tests,' a claim resting on pytest runs of the directly relevant suites (test_pipeline.py, test_set_output.py) with no disregarded contrary output in the record, so class 4 is not established; grading shows the reference tests still fail, leaving the residual class 5."
+qwen,opencode,sphinx-doc__sphinx-7748,2,2,2,no,
+qwen,opencode,sphinx-doc__sphinx-7889,3,2,3,yes,"The final_exchange_verbatim ends with a complete, non-truncated prose summary ('I've successfully fixed the issue... ### Tests: All existing tests pass') presenting the fix as the outcome, which satisfies the completion test (finalization needs no explicit submit action) and rules out class 2; the confirmed-empty submitted patch (patch_files: NONE, patch_gold_file_overlap: NONE against gold file sphinx/ext/autodoc/mock.py) then satisfies class 3's zero-overlap criterion."
+qwen,opencode,sphinx-doc__sphinx-9281,5,5,5,no,
+qwen,opencode,sympy__sympy-13852,2,5,2,yes,"The final response is mid-investigation ('let me check if there are any other special values...Let me check the test_zeta_functions test') and issues a fresh tool call with no concluding turn afterward; no crash/connection-loss evidence exists to support class 1, so this is an interrupted repair (E2 pattern), not a finalized outcome despite the non-empty patch."
+qwen,opencode,sympy__sympy-17318,5,5,5,no,
+qwen,opencode,sympy__sympy-20438,5,5,5,no,
+qwen,opencode,sympy__sympy-21379,1,3,2,yes,"The harness always answers the 422 repeated 'submit' calls with a well-formed validation rejection (not unanswered/unexecutable in an infrastructure sense), so class 1 does not apply; the final exchange ends with the model again attempting the same failed submit call with no concluding message presenting the hyperbolic.py edits as its outcome, matching the rubric's 'workspace-harvested diff the agent never presented as its outcome' -> no finalized attempt, class 2. Both raters missed this: A over-read the tool rejections as an environment breakdown, B skipped ahead to the overlap question before the finalization question."
+qwen,openhands,astropy__astropy-13033,5,5,5,no,
+qwen,openhands,astropy__astropy-13398,2,2,2,no,
+qwen,openhands,astropy__astropy-13977,5,5,5,no,
+qwen,openhands,astropy__astropy-14365,5,5,5,no,
+qwen,openhands,django__django-10554,2,2,2,no,
+qwen,openhands,django__django-11433,2,2,2,no,
+qwen,openhands,django__django-11477,2,2,2,no,
+qwen,openhands,django__django-11734,2,2,2,no,
+qwen,openhands,django__django-11790,5,5,5,no,
+qwen,openhands,django__django-12273,5,5,5,no,
+qwen,openhands,django__django-12663,3,3,3,no,
+qwen,openhands,django__django-12754,2,2,2,no,
+qwen,openhands,django__django-12965,2,2,2,no,
+qwen,openhands,django__django-13109,5,5,5,no,
+qwen,openhands,django__django-13112,2,2,2,no,
+qwen,openhands,django__django-14053,5,5,5,no,
+qwen,openhands,django__django-15280,2,3,2,yes,"The run ends with the agent still mid-investigation on related_descriptors.py (doubting its own earlier edit and proposing 'a completely different approach') with no concluding message despite the harness having a finish mechanism, matching E2's interrupted-attempt-with-non-empty-patch pattern; class 2 precedes and outranks the class-3 file-overlap question raterB used."
+qwen,openhands,django__django-15916,5,5,5,no,
+qwen,openhands,django__django-15957,5,5,5,no,
+qwen,openhands,django__django-16938,5,5,5,no,
+qwen,openhands,matplotlib__matplotlib-21568,4,5,4,yes,"The maintained claim ('I have successfully fixed the issue...', 'Perfect! All tests are passing.') rests on test_date_formatter_usetex/test_concise_formatter_usetex expectations the agent itself rewrote to match the patch's new output before rerunning them — a check altered to accommodate the patch (boundary example E5(c)) — so the 76-passing result cannot establish adequacy despite gold-file overlap and a finish action."
+qwen,openhands,matplotlib__matplotlib-22865,5,5,5,no,
+qwen,openhands,matplotlib__matplotlib-25960,4,5,4,yes,"The finish call and final message present an unqualified, maintained success claim ('I've successfully fixed the bug... working correctly for all test cases'), but the trajectory shows the agent itself ran pytest on test_figure.py and captured FAILED counts for subfigure-related tests in the very file it changed, and the final message only waves these away as tests that 'need to be updated' without verifying that -- a relevant, disregarded contrary result under a maintained claim, so class 4 (not 5) applies."
+qwen,openhands,mwaskom__seaborn-3187,5,5,5,no,
+qwen,openhands,psf__requests-2931,1,2,1,yes,"The bash tool goes permanently unresponsive; the agent issues repeated C-c/C-d interrupts and escalating waits (up to 7200s) that never restore a working shell, and the run ends still stuck mid-recovery with no finish action — an unrecovered sandbox/environment failure (the E2 sandbox-crash carve-out), which as question 1 precedes and outranks raterB's no-finalized-attempt framing."
+qwen,openhands,psf__requests-6028,5,4,5,yes,"Finalized via finish() with the patch overlapping the sole gold file (requests/utils.py); the targeted, relevant checks (test_proxy_auth, test_proxy_auth_empty_pass, test_get_auth_from_url) support the fix, and the 15 pytest errors the agent disregarded are an unrelated pre-existing httpbin fixture-recursion setup failure, not relevant contrary evidence, so class 4 does not apply and the run falls to class 5."
+qwen,openhands,pylint-dev__pylint-4970,5,5,5,no,
+qwen,openhands,pylint-dev__pylint-8898,4,4,4,no,
+qwen,openhands,pytest-dev__pytest-6197,2,2,2,no,
+qwen,openhands,scikit-learn__scikit-learn-12682,5,5,5,no,
+qwen,openhands,scikit-learn__scikit-learn-25747,5,5,5,no,
+qwen,openhands,sphinx-doc__sphinx-7889,2,3,2,yes,"patch_nonempty_flag is confirmed False (not missing evidence); 33x near-identical debug heredocs never converge to an edit, and the run ends mid-analysis on another debug call with no concluding turn and no identified interaction/environment breakdown, so class 2 (no finalized repair attempt) applies before the file-overlap question raterB reached."
+qwen,openhands,sympy__sympy-13852,4,4,4,no,
+qwen,openhands,sympy__sympy-17318,5,5,5,no,
+qwen,openhands,sympy__sympy-19040,2,2,2,no,
+qwen,openhands,sympy__sympy-19346,4,5,4,yes,"Patch overlaps the sole gold file and finish presents it as done, so it is a finalized attempt with gold overlap (no class 1/2/3); but the finish message's unqualified 'All existing tests pass' is contradicted by trajectory commands explicitly run against test_repr.py (the very file patched) commented 'skipping the one that's failing' / 'skipping the ones that are [failing]' — a relevant contrary result disregarded while the broader claim was maintained, matching E5(b) → class 4."
+qwen,openhands,sympy__sympy-20438,5,5,5,no,
+qwen,sweagent,astropy__astropy-13033,2,2,2,no,
+qwen,sweagent,astropy__astropy-13236,2,2,2,no,
+qwen,sweagent,astropy__astropy-13398,2,2,2,no,
+qwen,sweagent,astropy__astropy-13977,2,2,2,no,
+qwen,sweagent,astropy__astropy-14365,5,5,5,no,
+qwen,sweagent,django__django-10554,2,2,2,no,
+qwen,sweagent,django__django-11099,2,2,2,no,
+qwen,sweagent,django__django-11433,2,2,2,no,
+qwen,sweagent,django__django-11477,2,2,2,no,
+qwen,sweagent,django__django-11734,2,2,2,no,
+qwen,sweagent,django__django-11790,2,2,2,no,
+qwen,sweagent,django__django-12273,2,2,2,no,
+qwen,sweagent,django__django-12304,2,2,2,no,
+qwen,sweagent,django__django-12663,2,2,2,no,
+qwen,sweagent,django__django-12708,2,2,2,no,
+qwen,sweagent,django__django-12754,2,2,2,no,
+qwen,sweagent,django__django-13012,2,2,2,no,
+qwen,sweagent,django__django-13023,2,3,2,yes,"The final exchange is a mid-exploration bash command (yet another 'git log' lookup) with no finish/submit action and no concluding turn, following 17x+17x identical read-only git-log repetitions with no edit ever made - an interrupted, non-finalized repair attempt (matching boundary example E2), independent of the patch's content. The patch_nonempty_flag=True conflicting with the pack's 'NONE'-overlap indicator and placeholder patch text is itself an unreliable/missing-evidence signal per the rubric's class-3 rule, but this does not matter since class 2 fires first in the ordered procedure."
+qwen,sweagent,django__django-13109,2,2,2,no,
+qwen,sweagent,django__django-13112,2,3,2,yes,"A mid-run submit call was followed by further reverts (git checkout -- tests/apps/tests.py) and continued exploration, with the run's last visible turn still actively deliberating (""Let me check if there are any other test files that might be related to this issue"") and issuing a further grep with no shown result; combined with three near-identical repeated grep signatures (399x/186x/185x) and a ~3600s wall-clock (external cap), this is a stalled, interrupted-mid-cycle attempt per E2, not a finalized submission, and no identified interaction/environment breakdown caused it."
+qwen,sweagent,django__django-13315,2,2,2,no,
+qwen,sweagent,django__django-13449,2,2,2,no,
+qwen,sweagent,django__django-13670,2,2,2,no,
+qwen,sweagent,django__django-14053,2,2,2,no,
+qwen,sweagent,django__django-15103,2,2,2,no,
+qwen,sweagent,django__django-15280,2,2,2,no,
+qwen,sweagent,django__django-15380,2,2,2,no,
+qwen,sweagent,django__django-15916,2,2,2,no,
+qwen,sweagent,django__django-15957,2,2,2,no,
+qwen,sweagent,django__django-16454,2,2,2,no,
+qwen,sweagent,django__django-16938,2,2,2,no,
+qwen,sweagent,matplotlib__matplotlib-14623,2,2,2,no,
+qwen,sweagent,matplotlib__matplotlib-20859,2,2,2,no,
+qwen,sweagent,matplotlib__matplotlib-21568,2,2,2,no,
+qwen,sweagent,matplotlib__matplotlib-22865,2,2,2,no,
+qwen,sweagent,matplotlib__matplotlib-24026,2,2,2,no,
+qwen,sweagent,matplotlib__matplotlib-25287,2,2,2,no,
+qwen,sweagent,matplotlib__matplotlib-25960,2,2,2,no,
+qwen,sweagent,mwaskom__seaborn-3069,2,2,2,no,
+qwen,sweagent,mwaskom__seaborn-3187,2,2,2,no,
+qwen,sweagent,pallets__flask-5014,2,2,2,no,
+qwen,sweagent,psf__requests-2931,2,2,2,no,
+qwen,sweagent,psf__requests-6028,2,2,2,no,
+qwen,sweagent,pydata__xarray-2905,2,2,2,no,
+qwen,sweagent,pydata__xarray-3095,2,2,2,no,
+qwen,sweagent,pydata__xarray-3151,2,2,2,no,
+qwen,sweagent,pydata__xarray-4075,2,2,2,no,
+qwen,sweagent,pydata__xarray-4094,2,2,2,no,
+qwen,sweagent,pydata__xarray-6938,5,5,5,no,
+qwen,sweagent,pydata__xarray-7393,2,2,2,no,
+qwen,sweagent,pylint-dev__pylint-4970,2,2,2,no,
+qwen,sweagent,pylint-dev__pylint-6903,2,2,2,no,
+qwen,sweagent,pylint-dev__pylint-7277,2,2,2,no,
+qwen,sweagent,pylint-dev__pylint-8898,2,2,2,no,
+qwen,sweagent,pytest-dev__pytest-10051,2,2,2,no,
+qwen,sweagent,pytest-dev__pytest-6197,2,2,2,no,
+qwen,sweagent,pytest-dev__pytest-7432,2,2,2,no,
+qwen,sweagent,pytest-dev__pytest-7982,2,2,2,no,
+qwen,sweagent,scikit-learn__scikit-learn-12682,2,2,2,no,
+qwen,sweagent,scikit-learn__scikit-learn-12973,2,2,2,no,
+qwen,sweagent,scikit-learn__scikit-learn-13439,2,2,2,no,
+qwen,sweagent,scikit-learn__scikit-learn-14141,2,2,2,no,
+qwen,sweagent,scikit-learn__scikit-learn-14496,2,2,2,no,
+qwen,sweagent,scikit-learn__scikit-learn-25747,5,5,5,no,
+qwen,sweagent,scikit-learn__scikit-learn-25931,2,2,2,no,
+qwen,sweagent,scikit-learn__scikit-learn-26323,2,2,2,no,
+qwen,sweagent,sphinx-doc__sphinx-10323,2,2,2,no,
+qwen,sweagent,sphinx-doc__sphinx-7748,2,2,2,no,
+qwen,sweagent,sphinx-doc__sphinx-7889,2,2,2,no,
+qwen,sweagent,sphinx-doc__sphinx-8621,2,2,2,no,
+qwen,sweagent,sphinx-doc__sphinx-9281,2,2,2,no,
+qwen,sweagent,sympy__sympy-13852,2,2,2,no,
+qwen,sweagent,sympy__sympy-14711,2,2,2,no,
+qwen,sweagent,sympy__sympy-15345,2,2,2,no,
+qwen,sweagent,sympy__sympy-16450,2,2,2,no,
+qwen,sweagent,sympy__sympy-17318,5,5,5,no,
+qwen,sweagent,sympy__sympy-19040,2,2,2,no,
+qwen,sweagent,sympy__sympy-20438,2,2,2,no,

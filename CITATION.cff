@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this research artifact, please cite this record."
+type: dataset
+title: "Pairing Matters: Performance, Failures, and Efficiency in Lightweight Coding Agents — Research Artifact"
+authors:
+  - family-names: Zhao
+    given-names: Lu
+    affiliation: Singapore Management University
+  - family-names: Poskitt
+    given-names: Christopher M.
+    affiliation: Singapore Management University
+  - family-names: Lo
+    given-names: David
+    affiliation: Singapore Management University
+version: 1.0.0
+doi: 10.6084/m9.figshare.34744362
+url: https://doi.org/10.6084/m9.figshare.34744362
+repository-code: https://github.com/lisazhao-gz/pairing-matters
+keywords:
+  - coding agents
+  - harness-model pairing
+  - software engineering
+  - token efficiency
+  - failure analysis
+  - SWE-bench Verified

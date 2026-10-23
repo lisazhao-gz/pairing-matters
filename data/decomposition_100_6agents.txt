@@ -1,0 +1,3 @@
+# 6-agent (goose-excluded) variant of decomposition_100.txt; same method/seed.
+100 tasks x 6 agents x 3 models = 1800 runs. Factor-explained shares: agent 56.1%, model 9.6%, agent x model interaction 34.3%. Interaction F=11.28
+Permutation test (model labels shuffled within task x agent, 2000 draws): p = 0.0005

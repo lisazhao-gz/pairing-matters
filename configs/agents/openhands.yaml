@@ -1,0 +1,65 @@
+model: served-model
+# CANONICAL CAP POLICY (2026-07-28, all cells, all models): token-based limiter.
+# The proxy's --run-token-budget 262144 is the real per-instance cap; wall clock and
+# iterations are generous hang-catchers only (see docs/CANONICAL_CAP_CONFIG_2026-07-28.md).
+# 14400s (4h) so the 262K token budget binds first (256K completion tok ~= 90+ min decode).
+# Effective wall clock = min(this, runner --timeout), so the sweep must pass --timeout 14400.
+timeout_s: 14400
+# OpenHands headless (VALIDATED): pin openhands-ai==1.6.0 (has `openhands.core.main`
+# CLI; 1.8.0 is an SDK restructure with no one-shot CLI). Adapter passes -d <workspace>
+# and -i OPENHANDS_MAX_ITER.
+#
+# DOCKER-ERA (2026-07-11): use openhands' native DockerRuntime, NOT LocalRuntime.
+# LocalRuntime failed in the container (creates an openhands:1000 user whose init
+# bash commands assert-fail; UID 1000 clash with the ubuntu base user; can't force
+# root). DockerRuntime spins a sibling sandbox from a PREBUILT runtime image (the
+# pip pkg can't BUILD one — missing skills/), talking to the host docker via the
+# mounted socket. REQUIRES (set by the launch cmd / run_agent_docker.sh):
+#   * docker socket mounted into the runner container
+#   * WORKDIR on a HOST path bind-mounted at the SAME path in the runner (docker-out
+#     -of-docker: openhands tells the HOST docker to mount the workspace, so the path
+#     must be identical inside & outside) -> runner --workdir /home/ubuntu/oh_work
+#   * SANDBOX_RUNTIME_CONTAINER_IMAGE = the prebuilt runtime for THIS openhands version
+# FINAL EVALUATED CONFIGURATION (environment-corrected):
+#   * The sandbox for each task is that task's PRE-INSTALLED era image
+#     (effbench/oh-sweb:<instance_id>, EFFBENCH_OH_SWEB=1 in the sweep env), so
+#     every command resolves the task's own preinstalled testbed interpreter
+#     rather than a generic system Python. This is the environment correction
+#     described in the paper's Study Design; the generic runtime image below is
+#     the client-side runtime only.
+#   * SANDBOX_TIMEOUT=300 (OH's default sandbox.timeout=120s crashes on slow
+#     sandbox init; the adapter sets 300s with a fast-crash retry).
+#   * Wall clock 14400s + OPENHANDS_MAX_ITER 500 are non-binding hang-catchers;
+#     the shared 262,144 completion-token budget is the real per-run limiter.
+env:
+  # SANDBOX_TIMEOUT: sandbox init allowance (see note above; adapter default 300).
+  SANDBOX_TIMEOUT: "300"
+  # LOG_ALL_EVENTS=true so the agent's action/observation trajectory is captured.
+  LOG_ALL_EVENTS: "true"
+  OPENHANDS_PYTHON: /workspace/oh-venv/bin/python
+  OPENHANDS_MODULE: openhands.core.main
+  RUNTIME: docker
+  # Force NATIVE tool calling (vLLM qwen3_xml parser, as goose uses). Without this,
+  # openhands falls back to its prompt-based fn_call_converter, which STRICTLY validates
+  # a `security_risk` enum param that Qwen never emits -> every action rejected
+  # ("Parameter 'security_risk' is expected to be one of [LOW,MEDIUM,HIGH]") -> 0 edits ->
+  # all-empty patches. With native tools, a missing security_risk just defaults to UNKNOWN
+  # and the action executes. (2026-07-11: this was why the first openhands 25b run was 0/25.)
+  LLM_NATIVE_TOOL_CALLING: "true"
+  # Skip the sandbox playwright browser (not needed for SWE-bench; avoids a chromium
+  # dependency the swebench-based combined image lacks). -> server gets --no-enable-browser.
+  ENABLE_BROWSER: "false"
+  # Prebuilt runtime image for openhands-ai 1.6.0 (pulled from ghcr; skips the broken
+  # in-pkg build). Recompute if the openhands version changes:
+  #   python -c "from openhands.core.config.sandbox_config import SandboxConfig; from openhands.runtime.utils.runtime_build import get_runtime_image_repo_and_tag as g; c=SandboxConfig(); r,t=g(c.base_container_image); print(r+':'+t)"
+  SANDBOX_RUNTIME_CONTAINER_IMAGE: "ghcr.io/openhands/runtime:oh_v1.6.0_image_nikolaik_s_python-nodejs_tag_python3.12-nodejs22-slim"
+  # 40 truncated openhands (astropy/django hit exactly 40 -> empty). 100 also too low in
+  # the Docker-era: the FRESH sandbox spends many iterations on repo setup (pip install /
+  # build) + repro + test cycles, then reverts fixes when tests fail, and hits the cap
+  # empty — 6/7 instances hit 100 (incl pod-solved django-12304, whose enums.py fix was
+  # reverted by the cap). Raised to 200 (2026-07-11) to give room to finalize a fix.
+  # Token-based policy (2026-07-28): raised 200 -> 500 so the 262K proxy token budget is
+  # what ends the episode, not the iteration cap (200 could bind before 262K on short-call
+  # nothink models; for think models the budget binds in ~30-50 calls regardless). 500 is a
+  # runaway-loop backstop the token budget already covers.
+  OPENHANDS_MAX_ITER: "500"

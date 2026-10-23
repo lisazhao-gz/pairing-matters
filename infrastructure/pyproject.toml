@@ -1,0 +1,17 @@
+[project]
+name = "agent-effbench"
+version = "0.1.0"
+description = "Efficiency vs. accuracy benchmark for CLI coding agents under a fixed local model on vLLM"
+requires-python = ">=3.10"
+dependencies = [
+  # Pin fastapi/starlette: unpinned, the resolver pulled fastapi 0.137 / starlette 1.x,
+  # whose changed routing API crashes vLLM's OpenAI server (prometheus_fastapi_
+  # instrumentator: "'_IncludedRouter' object has no attribute 'path'"). This pair
+  # is compatible with vLLM 0.11/0.21's `fastapi>=0.115`.
+  "fastapi==0.115.6", "starlette==0.41.3", "uvicorn", "httpx",
+  "datasets", "pyyaml", "pandas", "matplotlib",
+  "swebench>=2.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
