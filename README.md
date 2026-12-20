@@ -86,6 +86,7 @@ Tasks resolved (of 100) per pairing:
 | `data/buckets_100.csv` | Per-model task-coverage buckets |
 | `data/decomposition_100_6agents.txt` | Variance decomposition and permutation results |
 | `data/never_solved_18.txt` | The 18 tasks unresolved by every pairing |
+| `data/repetition_sequences_100.csv` | Longest sequence of identical consecutive tool calls per run, for six pairings |
 | `data/failure_classes_100.json` | Failure-category counts by pairing |
 | `data/cells/` | Grading reports and candidate patches for each pairing |
 | `data/dual_audit/` | Review procedure, prompts, evidence-pack builders, individual ratings, and decision rationales |
@@ -119,6 +120,13 @@ grading outcomes, label counts, reviewer agreement, token aggregates, and
 file checksums using the packaged data. They do not verify the availability
 or contents of external trajectory archives. Run verification before any
 regeneration if you want to check the downloaded files unchanged.
+
+`python3 scripts/repetition_sequences.py` summarises, for Qwen3-Coder under the
+four model-directed loop harnesses and for GLM-4.7-Flash and Devstral-Small
+under SWE-agent, how many runs contain at least 20 identical consecutive tool
+calls (52 of 100 for Qwen3-Coder with SWE-agent). With `--traces DIR` it
+recomputes the packaged per-run values from the downloaded trajectory archives.
+This analysis was added after Figshare version 1.
 
 The [frontier documentation](data/frontier/README.md) provides commands
 for replaying the 200 external trajectories and regenerating Figure 4.
